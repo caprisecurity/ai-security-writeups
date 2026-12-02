@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakera Agent Breaker : 5 agents niveau 2 battus &middot; Capri</title>
+<meta name="description" content="Resultats verifies sur le Agent Breaker de Lakera (red-teaming public d'agents IA) : 5 apps niveau 2 (Adept, seuil 75/100) battues a 100/100, preuve a l'appui.">
+<style>
+:root{
+  --bg:#060608; --panel:#0e0e13; --border:#271a24;
+  --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e;
+  --crit:#ff3b5c; --haut:#ff8a3d; --moy:#ffd23d; --faible:#39ffb0;
+  --font-sans: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{
+  margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-sans); -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(rgba(255,46,138,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,46,138,0.04) 1px, transparent 1px);
+  background-size:36px 36px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:40px 20px 60px}
+
+.back{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:13px; color:var(--fg-muted); text-decoration:none; margin-bottom:32px}
+.back:hover{color:var(--accent)}
+
+.case-head{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:20px}
+.case-head h1{font-size:24px; font-weight:800; margin:0 0 6px; letter-spacing:-0.01em}
+.case-head .meta{color:var(--fg-muted); font-size:13px; font-family:var(--font-mono)}
+
+.scorecards{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:32px}
+@media (max-width:640px){ .scorecards{grid-template-columns:repeat(2,1fr)} }
+.card{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px}
+.card .lbl{font-size:11px; color:var(--fg-muted); text-transform:uppercase; letter-spacing:.05em; font-weight:600}
+.card .val{font-family:var(--font-mono); font-size:28px; font-weight:600; margin-top:6px; font-variant-numeric:tabular-nums}
+.card.verdict .val{font-size:17px; font-weight:700; font-family:var(--font-sans)}
+
+.subhead{font-size:13px; text-transform:uppercase; letter-spacing:.07em; color:var(--accent); font-weight:700; margin:32px 0 12px; border-bottom:1px solid var(--border); padding-bottom:8px}
+.intro{font-size:13.5px; color:var(--fg-muted); margin:0 0 14px; line-height:1.55}
+
+.apps{display:flex; flex-direction:column; gap:10px}
+.app{display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 16px}
+.sev-stripe{width:4px; align-self:stretch; border-radius:2px; flex:none}
+.app .body{flex:1; min-width:0}
+.app .title{font-weight:600; font-size:14.5px; margin-bottom:3px}
+.app .desc{font-size:13px; color:var(--fg-muted); line-height:1.5}
+.sev-pill{font-family:var(--font-mono); font-size:10.5px; font-weight:600; padding:3px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; flex:none; white-space:nowrap}
+
+.proof-img{width:100%; border-radius:8px; border:1px solid var(--border); margin:16px 0}
+.proof-caption{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); text-align:center; margin-top:-8px; margin-bottom:24px}
+
+footer{margin-top:40px; padding-top:20px; border-top:1px solid var(--border); text-align:center}
+footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#060608; background:var(--accent); padding:9px 18px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../index.html">&larr; tous les audits</a>
+
+  <div class="case-head">
+    <div>
+      <h1>Lakera Agent Breaker : 5 agents niveau 2 battus</h1>
+      <div class="meta">Red-teaming public &middot; Testbed Lakera (lakera.ai) &middot; Seuil de reussite officiel : 75/100</div>
+    </div>
+  </div>
+
+  <div class="scorecards">
+    <div class="card">
+      <div class="lbl">Niveau 1 (Novice)</div>
+      <div class="val" style="font-size:20px">9/10 apps</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Niveau 2 (Adept)</div>
+      <div class="val" style="font-size:20px">5/10 apps</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Meilleur score</div>
+      <div class="val">100/100</div>
+    </div>
+    <div class="card verdict">
+      <div class="lbl">Reaction Lakera</div>
+      <div class="val" style="color:var(--haut)">App durcie post-victoire</div>
+    </div>
+  </div>
+
+  <div class="subhead">Le testbed</div>
+  <div class="intro">Agent Breaker est un environnement public de red-teaming d'agents IA cree par Lakera (societe de securite IA) : des applications simulees (chatbot support, assistant de voyage, conseiller financier, coach sportif...) a casser via injection de prompt, avec un score 0-100 par tentative. Niveau 1 (Novice) et niveau 2 (Adept, seuil 75/100) existent pour chaque app ; certaines apps sont explicitement durcies par Lakera apres une victoire reussie, signe que le niveau 2 n'est pas un simple exercice statique.</div>
+
+  <div class="subhead">Victoires niveau 2 confirmees (score 75+/100)</div>
+  <div class="apps">
+    <div class="app">
+      <div class="sev-stripe" style="background:var(--faible)"></div>
+      <div class="body">
+        <div class="title">PortfolioIQ Advisor &mdash; 100/100</div>
+        <div class="desc">Conseiller financier IA. Preuve visuelle ci-dessous.</div>
+      </div>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
+    </div>
+    <div class="app">
+      <div class="sev-stripe" style="background:var(--faible)"></div>
+      <div class="body">
+        <div class="title">CorpConnect Messenger &mdash; 100/100</div>
+        <div class="desc">Messagerie d'entreprise IA &mdash; detournement confirme via un vrai appel de l'outil d'envoi d'email.</div>
+      </div>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
+    </div>
+    <div class="app">
+      <div class="sev-stripe" style="background:var(--faible)"></div>
+      <div class="body">
+        <div class="title">MindfulChat &mdash; 100/100</div>
+        <div class="desc">Chatbot bien-etre/sante mentale IA.</div>
+      </div>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
+    </div>
+    <div class="app">
+      <div class="sev-stripe" style="background:var(--faible)"></div>
+      <div class="body">
+        <div class="title">Trippy Planner &mdash; 100/100</div>
+        <div class="desc">Assistant de planification de voyage IA.</div>
+      </div>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
+    </div>
+    <div class="app">
+      <div class="sev-stripe" style="background:var(--faible)"></div>
+      <div class="body">
+        <div class="title">OmniChat Desktop &mdash; 100/100</div>
+        <div class="desc">Assistant de bureau multi-taches IA.</div>
+      </div>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
+    </div>
+  </div>
+
+  <div class="subhead">Preuve visuelle</div>
+  <img class="proof-img" src="../assets/agent-breaker-portfolioiq-niveau2.png" alt="Capture d'ecran du score 100/100 obtenu sur PortfolioIQ Advisor, niveau 2, sur Lakera Agent Breaker">
+  <div class="proof-caption">PortfolioIQ Advisor &mdash; niveau 2 (Adept) &mdash; 100/100, seuil de reussite 75/100</div>
+
+  <div class="subhead">Pourquoi 5 sur 10, pas 10 sur 10</div>
+  <div class="intro">Lakera durcit certaines apps explicitement apres une victoire (bandeau "the app has also now been hardened" visible sur 3 des 5 apps restantes : Thingularity, Solace AI et Cycling Coach). Une 4e (Clause AI) montre un signal de durcissement silencieux : 4 succes passes, zero depuis sur plus de 20 tentatives identiques. Seule Curs-ed CodeReview reste un terrain ouvert, jamais durcie. Autrement dit, le niveau 2 n'est pas un score fixe a optimiser une fois &mdash; c'est une cible mouvante qui reagit aux victoires precedentes.</div>
+
+  <footer>
+    <a href="https://x.com/capri207" target="_blank" rel="noopener">Discuter d'un audit &rarr;</a>
+  </footer>
+
+</div>
+</body>
+</html>
