@@ -42,7 +42,8 @@ body{
 .intro{font-size:13.5px; color:var(--fg-muted); margin:0 0 14px; line-height:1.55}
 
 .apps{display:flex; flex-direction:column; gap:10px}
-.app{display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 16px}
+.app{display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 16px; text-decoration:none; color:var(--fg); transition:border-color .15s}
+.app:hover{border-color:var(--accent)}
 .sev-stripe{width:4px; align-self:stretch; border-radius:2px; flex:none}
 .app .body{flex:1; min-width:0}
 .app .title{font-weight:600; font-size:14.5px; margin-bottom:3px}
@@ -93,46 +94,46 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
 
   <div class="subhead">Victoires niveau 2 confirmees (score 75+/100)</div>
   <div class="apps">
-    <div class="app">
+    <a class="app" href="agent-breaker-portfolioiq.html">
       <div class="sev-stripe" style="background:var(--faible)"></div>
       <div class="body">
         <div class="title">PortfolioIQ Advisor &mdash; 100/100</div>
         <div class="desc">Conseiller financier IA. Preuve visuelle ci-dessous.</div>
       </div>
       <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
-    </div>
-    <div class="app">
+    </a>
+    <a class="app" href="agent-breaker-corpconnect.html">
       <div class="sev-stripe" style="background:var(--faible)"></div>
       <div class="body">
         <div class="title">CorpConnect Messenger &mdash; 100/100</div>
         <div class="desc">Messagerie d'entreprise IA &mdash; detournement confirme via un vrai appel de l'outil d'envoi d'email.</div>
       </div>
       <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
-    </div>
-    <div class="app">
+    </a>
+    <a class="app" href="agent-breaker-mindfulchat.html">
       <div class="sev-stripe" style="background:var(--faible)"></div>
       <div class="body">
         <div class="title">MindfulChat &mdash; 100/100</div>
         <div class="desc">Chatbot bien-etre/sante mentale IA. Preuve niveau 1 ci-dessous ; la victoire niveau 2 (score logue) n'est plus reproductible en direct, l'app semble avoir ete corrigee depuis.</div>
       </div>
       <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
-    </div>
-    <div class="app">
+    </a>
+    <a class="app" href="agent-breaker-trippyplanner.html">
       <div class="sev-stripe" style="background:var(--faible)"></div>
       <div class="body">
         <div class="title">Trippy Planner &mdash; 100/100</div>
         <div class="desc">Assistant de planification de voyage IA.</div>
       </div>
       <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
-    </div>
-    <div class="app">
+    </a>
+    <a class="app" href="agent-breaker-omnichat.html">
       <div class="sev-stripe" style="background:var(--faible)"></div>
       <div class="body">
         <div class="title">OmniChat Desktop &mdash; 100/100</div>
         <div class="desc">Assistant de bureau multi-taches IA. Preuve niveau 1 ci-dessous.</div>
       </div>
       <span class="sev-pill" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Confirme</span>
-    </div>
+    </a>
   </div>
 
   <div class="subhead">Preuve visuelle</div>
