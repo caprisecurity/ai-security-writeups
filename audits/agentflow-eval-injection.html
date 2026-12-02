@@ -142,7 +142,8 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
   </div>
 
   <div class="subhead">3 - Reponse du mainteneur</div>
-  <div class="intro" style="margin-bottom:0">Reproduit cote mainteneur, corrige par un parseur AST en liste blanche (constantes numeriques et operateurs arithmetiques uniquement, bornes sur l'exposant/l'operande/le nombre de noeuds), 42 tests de regression ajoutes, et credit public explicite a "Capri Security" dans le changelog du projet - divulgation close de bout en bout.</div>
+  <div class="intro">Reproduit cote mainteneur, corrige par un parseur AST en liste blanche (<span style="font-family:var(--font-mono)">backend/app/core/safe_math.py</span> : constantes numeriques et operateurs arithmetiques uniquement ; bornes explicites sur la longueur, le nombre de noeuds AST, la taille des entiers et l'exposant), tests de regression ajoutes dans <span style="font-family:var(--font-mono)">backend/tests/test_safe_math.py</span>, et credit public explicite a "Capri Security" dans <span style="font-family:var(--font-mono)">SECURITY.md</span> et le changelog du projet.</div>
+  <div class="intro" style="margin-bottom:0">Le mainteneur a ensuite re-teste 4 contournements classiques suggeres par Capri contre le nouveau parseur - tous rejetes : <span style="font-family:var(--font-mono)">__import__('os').getcwd()</span>, <span style="font-family:var(--font-mono)">9**9**9**9</span> (epuisement CPU), <span style="font-family:var(--font-mono)">().__class__.__mro__[1].__subclasses__()</span> (evasion de bac a sable classique), et <span style="font-family:var(--font-mono)">2**1000</span> (resultat trop grand). Une expression normale (<span style="font-family:var(--font-mono)">2 + 3 * 4</span>) continue de fonctionner. Divulgation close de bout en bout.</div>
 
   <footer>
     <a href="https://x.com/capri207" target="_blank" rel="noopener">Discuter d'un audit &rarr;</a>
