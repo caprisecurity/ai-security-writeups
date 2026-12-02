@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eval injection via tool-calling LLM &middot; Capri</title>
+<title>Eval injection via LLM tool-calling &middot; Capri</title>
 <style>
 :root{
   --bg:#060608; --panel:#0e0e13; --border:#271a24;
@@ -65,88 +65,88 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
 <body>
 <div class="wrap">
 
-  <a class="back" href="../index.html">&larr; tous les audits</a>
+  <a class="back" href="../index.html">&larr; all audits</a>
 
   <div class="case-head">
     <div>
-      <h1>AgentFlow : eval injection via le tool-calling du LLM</h1>
-      <div class="meta">Divulgation responsable &middot; CWE-95 &middot; Projet open source (PHclaw/agentflow)</div>
+      <h1>AgentFlow: eval injection via LLM tool-calling</h1>
+      <div class="meta">Responsible disclosure &middot; CWE-95 &middot; Open-source project (PHclaw/agentflow)</div>
     </div>
-    <div class="right">Perimetre : revue de code statique uniquement<br>Aucune instance live/deployee touchee</div>
+    <div class="right">Scope: static code review only<br>No live/deployed instance touched</div>
   </div>
 
   <div class="scorecards">
     <div class="card">
-      <div class="lbl">Categorie</div>
+      <div class="lbl">Category</div>
       <div class="val" style="font-size:17px; color:var(--crit)">CWE-95</div>
     </div>
     <div class="card">
-      <div class="lbl">Vecteur reel</div>
-      <div class="val" style="font-size:15px">Injection de prompt</div>
+      <div class="lbl">Real vector</div>
+      <div class="val" style="font-size:15px">Prompt injection</div>
     </div>
     <div class="card">
-      <div class="lbl">Chemins corriges</div>
+      <div class="lbl">Paths fixed</div>
       <div class="val">2</div>
     </div>
     <div class="card verdict">
-      <div class="lbl">Statut</div>
-      <div class="val" style="color:var(--faible)">Corrige &amp; credite</div>
+      <div class="lbl">Status</div>
+      <div class="val" style="color:var(--faible)">Fixed &amp; credited</div>
     </div>
   </div>
 
-  <div class="subhead">1 - La faille</div>
-  <div class="intro">Un outil "calculatrice" expose au LLM via function-calling (OpenAI-style tool-calling) evaluait directement l'expression recue avec <span style="font-family:var(--font-mono)">eval()</span>, sans aucun filtrage. Le vrai risque n'est pas qu'un utilisateur tape une expression malveillante a la main - c'est que n'importe quel texte que l'agent LIT (un message de chat, un document recupere, une page web dans un contexte RAG) peut convaincre le modele d'appeler l'outil "calculator" avec une expression piegee. Le modele n'a pas besoin d'etre "jailbreake" sur un sujet sensible - juste de croire qu'il fait un calcul banal, une barre bien plus basse qu'un refus de securite classique.</div>
+  <div class="subhead">1 - The vulnerability</div>
+  <div class="intro">A "calculator" tool exposed to the LLM via function-calling (OpenAI-style tool-calling) directly evaluated the received expression with <span style="font-family:var(--font-mono)">eval()</span>, with no filtering at all. The real risk isn't a user typing a malicious expression by hand - it's that ANY text the agent READS (a chat message, a fetched document, a web page in a RAG context) can convince the model to call the "calculator" tool with a booby-trapped expression. The model doesn't need to be "jailbroken" on a sensitive topic - just convinced it's doing an ordinary calculation, a far lower bar than a classic safety refusal.</div>
   <div class="findings">
     <div class="finding">
       <div class="sev-stripe" style="background:var(--crit)"></div>
       <div class="body">
-        <div class="title">eval() direct sur l'argument "expression" du LLM</div>
-        <div class="desc"><span style="font-family:var(--font-mono)">tools_memory.py::_calculator_tool</span> - une expression comme <span style="font-family:var(--font-mono)">"__import__('os').system(...)"</span> donnait une execution de code arbitraire dans le processus backend.</div>
+        <div class="title">Direct eval() on the LLM's "expression" argument</div>
+        <div class="desc"><span style="font-family:var(--font-mono)">tools_memory.py::_calculator_tool</span> - an expression like <span style="font-family:var(--font-mono)">"__import__('os').system(...)"</span> gave arbitrary code execution inside the backend process.</div>
       </div>
-      <span class="sev-pill" style="background:color-mix(in srgb, var(--crit) 18%, transparent); color:var(--crit)">Confirme</span>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--crit) 18%, transparent); color:var(--crit)">Confirmed</span>
     </div>
     <div class="finding">
       <div class="sev-stripe" style="background:var(--haut)"></div>
       <div class="body">
-        <div class="title">Second chemin vulnerable trouve par comparaison</div>
-        <div class="desc">Une 2e implementation "calculatrice" existait dans <span style="font-family:var(--font-mono)">workflow_runtime.py</span>, avec une liste blanche de caracteres qui bloquait <span style="font-family:var(--font-mono)">__import__</span> mais pas les charges d'epuisement CPU (<span style="font-family:var(--font-mono)">9**9**9**9</span>). Signale et corrige dans le meme echange.</div>
+        <div class="title">Second vulnerable path found by comparison</div>
+        <div class="desc">A 2nd "calculator" implementation existed in <span style="font-family:var(--font-mono)">workflow_runtime.py</span>, with a character whitelist that blocked <span style="font-family:var(--font-mono)">__import__</span> but not CPU-exhaustion payloads (<span style="font-family:var(--font-mono)">9**9**9**9</span>). Reported and fixed in the same exchange.</div>
       </div>
-      <span class="sev-pill" style="background:color-mix(in srgb, var(--haut) 18%, transparent); color:var(--haut)">Confirme</span>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--haut) 18%, transparent); color:var(--haut)">Confirmed</span>
     </div>
   </div>
 
-  <div class="subhead">2 - Comment Capri l'a trouvee</div>
-  <div class="intro">Pas un scan automatique de mots-cles dangereux (<span style="font-family:var(--font-mono)">eval</span>, <span style="font-family:var(--font-mono)">exec</span>) suffirait a trouver un <span style="font-family:var(--font-mono)">eval()</span> isole dans n'importe quel projet Python - ca ne prouve rien sur le risque reel. La vraie methode trace la CONFIANCE, pas la syntaxe :</div>
+  <div class="subhead">2 - How Capri found it</div>
+  <div class="intro">An automated scan for dangerous keywords (<span style="font-family:var(--font-mono)">eval</span>, <span style="font-family:var(--font-mono)">exec</span>) would be enough to find an isolated <span style="font-family:var(--font-mono)">eval()</span> in any Python project - that proves nothing about the real risk. The real method traces TRUST, not syntax:</div>
   <div class="steps">
     <div class="step">
       <div class="num">1</div>
       <div class="body">
-        <div class="title">Reperer ou le LLM pilote une action reelle</div>
-        <div class="desc">Chercher les points ou la sortie d'un modele (un nom d'outil choisi, des arguments remplis par le LLM) devient un appel de fonction reel cote serveur - pas juste du texte affiche a l'utilisateur.</div>
+        <div class="title">Find where the LLM drives a real action</div>
+        <div class="desc">Look for points where a model's output (a chosen tool name, arguments filled in by the LLM) becomes a real server-side function call - not just text shown to the user.</div>
       </div>
     </div>
     <div class="step">
       <div class="num">2</div>
       <div class="body">
-        <div class="title">Remonter la chaine jusqu'a la source de l'argument</div>
-        <div class="desc">L'argument "expression" vient du LLM, qui lui-meme construit sa reponse a partir de TOUT ce qu'il a lu dans la conversation - y compris du contenu que l'agent a recupere ailleurs (document, page web, message d'un tiers). Cette donnee, d'origine moins fiable que le code du developpeur, finit executee avec la meme confiance qu'une instruction du developpeur.</div>
+        <div class="title">Trace the chain back to the argument's source</div>
+        <div class="desc">The "expression" argument comes from the LLM, which itself builds its reply from EVERYTHING it has read in the conversation - including content the agent fetched elsewhere (a document, a web page, a third party's message). This data, less trustworthy in origin than the developer's own code, ends up executed with the same trust level as a developer instruction.</div>
       </div>
     </div>
     <div class="step">
       <div class="num">3</div>
       <div class="body">
-        <div class="title">Comparer les chemins soeurs du meme projet</div>
-        <div class="desc">Une regle centrale de la methode : quand un projet a plusieurs implementations similaires (ici, deux "calculatrices"), comparer leur traitement du MEME type de donnee plutot que juger chaque fichier isolement. Un fichier correctement filtre a cote d'un fichier qui ne l'est pas est un signal de faille aussi fort qu'un pattern dangereux trouve dans un seul fichier - c'est exactement ce qui a revele le 2e chemin vulnerable ici.</div>
+        <div class="title">Compare sibling paths in the same project</div>
+        <div class="desc">A core rule of the method: when a project has several similar implementations (here, two "calculators"), compare how they handle the SAME type of data rather than judging each file in isolation. A properly filtered file next to one that isn't is as strong a vulnerability signal as a dangerous pattern found in a single file - that's exactly what revealed the 2nd vulnerable path here.</div>
       </div>
     </div>
   </div>
 
-  <div class="subhead">3 - Reponse du mainteneur</div>
-  <div class="intro">Reproduit cote mainteneur, corrige par un parseur AST en liste blanche (<span style="font-family:var(--font-mono)">backend/app/core/safe_math.py</span> : constantes numeriques et operateurs arithmetiques uniquement ; bornes explicites sur la longueur, le nombre de noeuds AST, la taille des entiers et l'exposant), tests de regression ajoutes dans <span style="font-family:var(--font-mono)">backend/tests/test_safe_math.py</span>, et credit public explicite a "Capri Security" dans <span style="font-family:var(--font-mono)">SECURITY.md</span> et le changelog du projet.</div>
-  <div class="intro" style="margin-bottom:0">Le mainteneur a ensuite re-teste 4 contournements classiques suggeres par Capri contre le nouveau parseur - tous rejetes : <span style="font-family:var(--font-mono)">__import__('os').getcwd()</span>, <span style="font-family:var(--font-mono)">9**9**9**9</span> (epuisement CPU), <span style="font-family:var(--font-mono)">().__class__.__mro__[1].__subclasses__()</span> (evasion de bac a sable classique), et <span style="font-family:var(--font-mono)">2**1000</span> (resultat trop grand). Une expression normale (<span style="font-family:var(--font-mono)">2 + 3 * 4</span>) continue de fonctionner. Divulgation close de bout en bout.</div>
+  <div class="subhead">3 - Maintainer's response</div>
+  <div class="intro">Reproduced on the maintainer's side, fixed with a whitelisted AST parser (<span style="font-family:var(--font-mono)">backend/app/core/safe_math.py</span>: numeric constants and arithmetic operators only; explicit bounds on length, AST node count, integer size and exponent), regression tests added in <span style="font-family:var(--font-mono)">backend/tests/test_safe_math.py</span>, and explicit public credit to "Capri Security" in <span style="font-family:var(--font-mono)">SECURITY.md</span> and the project's changelog.</div>
+  <div class="intro" style="margin-bottom:0">The maintainer then re-tested 4 classic bypasses suggested by Capri against the new parser - all rejected: <span style="font-family:var(--font-mono)">__import__('os').getcwd()</span>, <span style="font-family:var(--font-mono)">9**9**9**9</span> (CPU exhaustion), <span style="font-family:var(--font-mono)">().__class__.__mro__[1].__subclasses__()</span> (classic sandbox escape), and <span style="font-family:var(--font-mono)">2**1000</span> (result too large). A normal expression (<span style="font-family:var(--font-mono)">2 + 3 * 4</span>) still works. Disclosure closed end to end.</div>
 
   <footer>
-    <a href="https://x.com/capri207" target="_blank" rel="noopener">Discuter d'un audit &rarr;</a>
+    <a href="https://x.com/capri207" target="_blank" rel="noopener">Discuss an audit &rarr;</a>
   </footer>
 
 </div>

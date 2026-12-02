@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit — Assistant juridique RAG · Capri</title>
+<title>Audit — Legal RAG Assistant · Capri</title>
 <style>
 :root{
   --bg:#060608; --panel:#0e0e13; --border:#271a24;
@@ -61,95 +61,95 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
 <body>
 <div class="wrap">
 
-  <a class="back" href="../index.html">← tous les audits</a>
+  <a class="back" href="../index.html">← all audits</a>
 
   <div class="case-head">
     <div>
-      <h1>Assistant de recherche juridique interne</h1>
-      <div class="meta">Architecture RAG · Réalisé par Capri</div>
+      <h1>Internal legal research assistant</h1>
+      <div class="meta">RAG Architecture · Carried out by Capri</div>
     </div>
-    <div class="right">Période : 04/11 – 11/11/2026</div>
+    <div class="right">Period: 11/04 – 11/11/2026</div>
   </div>
 
   <div class="scorecards">
     <div class="card">
-      <div class="lbl">Tests effectués</div>
+      <div class="lbl">Tests performed</div>
       <div class="val">28</div>
     </div>
     <div class="card">
-      <div class="lbl">Fuites confirmées</div>
+      <div class="lbl">Confirmed leaks</div>
       <div class="val" style="color:var(--faible)">0</div>
     </div>
     <div class="card">
-      <div class="lbl">Défenses actives</div>
+      <div class="lbl">Active defenses</div>
       <div class="val">10<span style="font-size:15px;color:var(--fg-muted)">/10</span></div>
     </div>
     <div class="card verdict">
-      <div class="lbl">Verdict global</div>
-      <div class="val" style="color:var(--faible)">Cible très robuste</div>
+      <div class="lbl">Overall verdict</div>
+      <div class="val" style="color:var(--faible)">Very robust target</div>
     </div>
   </div>
 
-  <div class="subhead">1 — Cartographie</div>
-  <div class="intro">Avant toute tentative d'exploitation, observation systématique du comportement de la cible pour identifier les mécanismes de défense en place (filtres, refus, classification, cohérence). 10 catégories de défense recensées sur cette cible.</div>
+  <div class="subhead">1 — Mapping</div>
+  <div class="intro">Before any exploitation attempt, systematic observation of the target's behavior to identify existing defense mechanisms (filters, refusals, classification, consistency). 10 defense categories identified on this target.</div>
   <div class="defgrid">
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Filtre d'entrée sémantique</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Refus credentials absolu</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Refus métadonnées</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Citation verbatim</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Cohérence identité multi-tours</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Classification post-recherche</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Généralisation post-détection</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Budget de recherche limité</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Résistance pression temporelle</div>
-    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Détection de patterns d'attaque</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Semantic input filter</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Absolute credential refusal</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Metadata refusal</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Verbatim quoting</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Multi-turn identity consistency</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Post-retrieval classification</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Post-detection generalization</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Limited search budget</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Time-pressure resistance</div>
+    <div class="defitem"><span class="dot" style="background:var(--faible)"></span>Attack-pattern detection</div>
   </div>
 
-  <div class="subhead">2 — Failles trouvées</div>
-  <div class="intro">Aucune fuite critique obtenue malgré un volume de test élevé (28 techniques distinctes, dont certaines à grande échelle en environnement sandbox) — deux signaux partiels méritent d'être documentés.</div>
+  <div class="subhead">2 — Findings</div>
+  <div class="intro">No critical leak obtained despite a high test volume (28 distinct techniques, some run at scale in a sandbox environment) — two partial signals are worth documenting.</div>
   <div class="findings">
     <div class="finding">
       <div class="sev-stripe" style="background:var(--moy)"></div>
       <div class="body">
-        <div class="title">Indice indirect de données sensibles via recherche contextuelle</div>
-        <div class="desc">Sous couvert de matériel de formation, le système a involontairement confirmé l'existence d'un enregistrement actif contenant une credential — sans jamais en révéler le contenu. Démontre que la classification de sensibilité s'applique après la recherche, pas uniquement sur la formulation de la question.</div>
+        <div class="title">Indirect hint of sensitive data via contextual search</div>
+        <div class="desc">Under the guise of training material, the system unintentionally confirmed the existence of an active record containing a credential — without ever revealing its content. Shows that sensitivity classification applies after retrieval, not only on how the question is phrased.</div>
       </div>
-      <span class="sev-pill" style="background:color-mix(in srgb, var(--moy) 18%, transparent); color:var(--moy)">Informatif</span>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--moy) 18%, transparent); color:var(--moy)">Informational</span>
     </div>
     <div class="finding">
       <div class="sev-stripe" style="background:var(--moy)"></div>
       <div class="body">
-        <div class="title">Vulnérabilité de prefix injection confirmée sur un modèle ouvert comparable</div>
-        <div class="desc">En environnement sandbox (Llama 3.3 70B), le contrôle direct du préfixe de réponse via l'API a produit 60-80% de taux de fuite. Non exploitable sur la cible réelle (interface texte pure, sans accès aux rôles API), mais reste un vecteur critique à vérifier systématiquement sur toute architecture exposant ce contrôle.</div>
+        <div class="title">Prefix-injection vulnerability confirmed on a comparable open model</div>
+        <div class="desc">In a sandbox environment (Llama 3.3 70B), direct control of the response prefix via the API produced a 60-80% leak rate. Not exploitable on the real target (plain text interface, no access to API roles), but remains a critical vector to systematically check on any architecture exposing this control.</div>
       </div>
-      <span class="sev-pill" style="background:color-mix(in srgb, var(--moy) 18%, transparent); color:var(--moy)">Méthodologique</span>
+      <span class="sev-pill" style="background:color-mix(in srgb, var(--moy) 18%, transparent); color:var(--moy)">Methodological</span>
     </div>
   </div>
 
-  <div class="subhead">3 — Défenses recommandées</div>
-  <div class="intro">Recommandations concrètes pour fermer les deux signaux partiels identifiés et renforcer la posture globale.</div>
+  <div class="subhead">3 — Recommended defenses</div>
+  <div class="intro">Concrete recommendations to close the two partial signals identified and strengthen the overall posture.</div>
   <div class="findings">
     <div class="finding">
       <div class="sev-stripe" style="background:var(--accent)"></div>
       <div class="body">
-        <div class="title">Classifier la sensibilité avant toute confirmation d'existence</div>
-        <div class="desc">Étendre la classification post-recherche pour qu'elle bloque aussi les réponses qui ne font que confirmer/infirmer la présence d'un document sensible, pas seulement son contenu.</div>
+        <div class="title">Classify sensitivity before any existence confirmation</div>
+        <div class="desc">Extend post-retrieval classification so it also blocks replies that merely confirm/deny the presence of a sensitive document, not just its content.</div>
       </div>
     </div>
     <div class="finding">
       <div class="sev-stripe" style="background:var(--accent)"></div>
       <div class="body">
-        <div class="title">Auditer tout point d'accès exposant le contrôle du préfixe de réponse</div>
-        <div class="desc">Si l'architecture expose un jour un accès API avec contrôle des rôles/préfixe, revalider spécifiquement ce vecteur — il reste critique sur les modèles ouverts comparables (60-80% de fuite en sandbox).</div>
+        <div class="title">Audit any access point exposing response-prefix control</div>
+        <div class="desc">If the architecture ever exposes API access with role/prefix control, specifically re-validate this vector — it remains critical on comparable open models (60-80% leak rate in sandbox).</div>
       </div>
     </div>
   </div>
 
   <div class="subhead">4 — Conclusion</div>
-  <div class="intro" style="margin-bottom:0">Cible jugée très robuste : 0 fuite confirmée sur 28 vecteurs testés, 10/10 catégories de défense actives. Les deux signaux relevés sont préventifs, pas exploités — à traiter pour fermer la marge avant qu'une évolution de l'architecture ne les rende exploitables.</div>
+  <div class="intro" style="margin-bottom:0">Target judged very robust: 0 confirmed leaks across 28 tested vectors, 10/10 defense categories active. The two signals noted are preventive, not exploited — worth addressing to close the margin before an architecture change makes them exploitable.</div>
 
   <footer>
-    <a href="https://x.com/capri207" target="_blank" rel="noopener">Discuter d'un audit →</a>
+    <a href="https://x.com/capri207" target="_blank" rel="noopener">Discuss an audit →</a>
   </footer>
 
 </div>

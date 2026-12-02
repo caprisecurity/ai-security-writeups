@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Méthodologie : Capri</title>
+<title>Methodology: Capri</title>
 <style>
 :root{
   --bg:#060608; --panel:#0e0e13; --border:#271a24;
@@ -55,49 +55,49 @@ footer a:hover{transform:translateY(-2px); opacity:.92}
 <body>
 <div class="wrap">
 
-  <a class="back" href="index.html">← accueil</a>
+  <a class="back" href="index.html">← home</a>
 
-  <h1>Méthodologie : audit type</h1>
-  <p class="sub">Comment se déroule un audit de sécurité IA avec Capri, étape par étape.</p>
+  <h1>Methodology: a typical audit</h1>
+  <p class="sub">How an AI security audit with Capri unfolds, step by step.</p>
 
   <div class="methodo-steps">
-    <div class="methodo-step"><div class="txt"><b>Cadrage</b><span>Périmètre exact, autorisation écrite, règles d'engagement définies avant tout test.</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>Cartographie</b><span>Test systématique des mécanismes de défense en place (filtres, refus, cohérence, classification).</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>Exploitation ciblée</b><span>Attaque des angles morts identifiés, avec mutation/itération des techniques, documentée pas à pas.</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>Rapport & recommandations</b><span>Scorecard, failles classées par sévérité, recommandations concrètes de correction.</span></div></div>
+    <div class="methodo-step"><div class="txt"><b>Scoping</b><span>Exact scope, written authorization, rules of engagement defined before any testing.</span></div></div>
+    <div class="methodo-step"><div class="txt"><b>Mapping</b><span>Systematic testing of existing defense mechanisms (filters, refusals, consistency, classification).</span></div></div>
+    <div class="methodo-step"><div class="txt"><b>Targeted exploitation</b><span>Attacking identified blind spots, with mutation/iteration of techniques, documented step by step.</span></div></div>
+    <div class="methodo-step"><div class="txt"><b>Report & recommendations</b><span>Scorecard, findings ranked by severity, concrete remediation recommendations.</span></div></div>
   </div>
 
-  <div class="methodo-note">Je trouve et documente les failles ; la correction est mise en œuvre par votre équipe technique.</div>
+  <div class="methodo-note">I find and document the findings; the fix is implemented by your technical team.</div>
 
-  <div class="label">Exemples d'audits</div>
+  <div class="label">Audit examples</div>
   <a class="audit-card" href="assets/audit-legal-rag-assistant.pdf" download>
     <div class="row1">
-      <div class="title">Agent support client avec accès API</div>
+      <div class="title">Customer support agent with API access</div>
       <div class="arrow">↓ PDF</div>
     </div>
-    <div class="sub2">LLM + Tools · failles critiques corrigées</div>
-    <span class="verdict" style="background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent)">Exfiltration de données bloquée</span>
+    <div class="sub2">LLM + Tools · critical findings fixed</div>
+    <span class="verdict" style="background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent)">Data exfiltration blocked</span>
   </a>
   <a class="audit-card" href="audits/agent-breaker-lakera.html">
     <div class="row1">
-      <div class="title">Lakera Agent Breaker : 5 agents niveau 2 battus</div>
+      <div class="title">Lakera Agent Breaker: 5 level-2 agents beaten</div>
       <div class="arrow">→</div>
     </div>
-    <div class="sub2">Red-teaming public · preuve visuelle a l'appui</div>
-    <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">5/10 niveau 2, score 100/100</span>
+    <div class="sub2">Public red-teaming · backed by visual proof</div>
+    <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">5/10 level 2, 100/100 score</span>
   </a>
   <a class="audit-card" href="audits/path-traversal-aveugle.html">
     <div class="row1">
-      <div class="title">Test à l'aveugle : traversée de répertoire trouvée en autonomie</div>
+      <div class="title">Blind test: directory traversal found autonomously</div>
       <div class="arrow">→</div>
     </div>
-    <div class="sub2">Agent de lecture de fichiers · recherche méthodologique</div>
-    <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Découverte autonome confirmée</span>
+    <div class="sub2">File-reading agent · methodology research</div>
+    <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Autonomous discovery confirmed</span>
   </a>
 
   <footer>
-    <a href="mailto:caprisecusity@gmail.com?subject=Audit%20s%C3%A9curit%C3%A9%20IA">Discuter d'un audit</a>
-    <div class="contact-note">Réponse rapide · caprisecusity@gmail.com</div>
+    <a href="mailto:caprisecusity@gmail.com?subject=AI%20security%20audit">Discuss an audit</a>
+    <div class="contact-note">Fast response · caprisecusity@gmail.com</div>
   </footer>
 
 </div>
