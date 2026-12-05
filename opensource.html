@@ -59,13 +59,35 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   </div>
 
   <div class="liens">
-    <a class="lien-card" href="https://x.com/oadrianolucas/status/1927000000000000000" target="_blank" rel="noopener">
+    <a class="lien-card" href="https://github.com/concilium-mcp/web-server/security/advisories/GHSA-x5hg-rfj7-4g4f" target="_blank" rel="noopener">
       <div style="display:flex; align-items:center">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">concilium-mcp (adriano lucas)</div>
-          <div class="desc">Approval bypass: propose_agent_update() skips review_agent_update() when auto_apply_updates=true — exploitable via indirect prompt injection to silently rewrite the system prompt</div>
-          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fix incoming &amp; publicly credited</span>
+          <div class="titre">concilium-mcp/web-server — GHSA-x5hg-rfj7-4g4f</div>
+          <div class="desc">Approval bypass: propose_agent_update() skips human review when auto_apply_updates=true — exploitable via indirect prompt injection to silently rewrite the agent's system_prompt (CWE-862, Moderate). Fixed 2026-12-05.</div>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+    <a class="lien-card" href="https://github.com/concilium-mcp/web-server/security/advisories/GHSA-wh6h-xxg4-6269" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">concilium-mcp/web-server — GHSA-wh6h-xxg4-6269</div>
+          <div class="desc">Any agent with write scope could plant shared memories readable by every other agent — exploitable via indirect prompt injection to poison cross-agent context (CWE-862, Moderate). Fixed 2026-12-05.</div>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+    <a class="lien-card" href="https://github.com/concilium-mcp/server/security/advisories/GHSA-g3xr-v7r2-8xwv" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">concilium-mcp/server — GHSA-g3xr-v7r2-8xwv</div>
+          <div class="desc">KB_AUTH_DISABLED=true exposed the server as admin on 0.0.0.0 with no warning that blocks deployment — no authentication required for any API call (CWE-306 + CWE-1188, Moderate). Fixed 2026-12-05.</div>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
         </div>
       </div>
       <div class="arrow">↗</div>
