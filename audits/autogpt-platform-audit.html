@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoGPT Platform Security Audit</title>
+<style>
+:root{
+  --bg:#060608; --panel:#0e0e13; --border:#271a24;
+  --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e;
+  --faible:#39ffb0; --warn:#ffb830; --info:#5a9ff5;
+  --font-sans: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-sans); -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(rgba(255,46,138,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,46,138,0.04) 1px, transparent 1px);
+  background-size:36px 36px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 60px}
+.back{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:13px; color:var(--fg-muted); text-decoration:none; margin-bottom:32px; transition:color .15s ease}
+.back:hover{color:var(--accent)}
+h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
+h2{font-size:17px; font-weight:700; margin:36px 0 14px}
+.sub{font-size:13.5px; color:var(--fg-muted); margin:0 0 32px; line-height:1.5}
+p{font-size:14px; color:var(--fg-muted); line-height:1.7; margin:0 0 16px}
+code{font-family:var(--font-mono); font-size:12.5px; background:var(--panel); border:1px solid var(--border); padding:2px 7px; border-radius:4px}
+pre{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; overflow-x:auto; font-family:var(--font-mono); font-size:12.5px; line-height:1.6; margin:0 0 20px}
+.meta-row{display:flex; gap:20px; flex-wrap:wrap; margin-bottom:28px}
+.meta-item{font-family:var(--font-mono); font-size:12px; color:var(--fg-muted)}
+.meta-item b{color:var(--fg); display:block; font-size:13px; margin-bottom:3px}
+.finding{border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:20px; background:var(--panel)}
+.finding-header{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px}
+.finding-title{font-size:15.5px; font-weight:700}
+.severity{font-family:var(--font-mono); font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; flex:none}
+.sev-medium{background:color-mix(in srgb, var(--warn) 18%, transparent); color:var(--warn)}
+.sev-low{background:color-mix(in srgb, var(--info) 18%, transparent); color:var(--info)}
+.sev-info{background:color-mix(in srgb, var(--fg-muted) 18%, transparent); color:var(--fg-muted)}
+.finding-desc{font-size:13.5px; color:var(--fg-muted); line-height:1.65}
+.secure-table{width:100%; border-collapse:collapse; margin:0 0 20px; font-size:13px}
+.secure-table th{text-align:left; font-weight:700; font-family:var(--font-mono); font-size:11.5px; color:var(--fg-muted); padding:8px 10px; border-bottom:1px solid var(--border); text-transform:uppercase; letter-spacing:.06em}
+.secure-table td{padding:8px 10px; border-bottom:1px solid var(--border); color:var(--fg-muted); vertical-align:top}
+.secure-table td:first-child{color:var(--fg); font-weight:500}
+.ok{color:var(--faible); font-weight:700; font-family:var(--font-mono); font-size:11px}
+footer{margin-top:40px; text-align:center}
+footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#060608; background:var(--accent); padding:9px 18px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent); transition:transform .15s ease, opacity .15s ease}
+footer a:hover{transform:translateY(-2px); opacity:.92}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../audit.html">← back to audits</a>
+
+  <h1>AutoGPT Platform — Security Audit</h1>
+  <p class="sub">Code-level review of the open-source AutoGPT Platform backend: Jinja2 sandbox, SSRF, JWT, webhooks, authorization.</p>
+
+  <div class="meta-row">
+    <div class="meta-item"><b>Target</b>github.com/Significant-Gravitas/AutoGPT</div>
+    <div class="meta-item"><b>Scope</b>autogpt_platform/backend (Python/FastAPI)</div>
+    <div class="meta-item"><b>Date</b>2026-12-05</div>
+    <div class="meta-item"><b>Authorization</b>Huntr bug bounty (public repo)</div>
+    <div class="meta-item"><b>Findings</b>2 Medium/Low · 1 Informational</div>
+  </div>
+
+  <h2>Findings</h2>
+
+  <div class="finding">
+    <div class="finding-header">
+      <div class="finding-title">1. Compass Webhook: No Signature Verification</div>
+      <span class="severity sev-medium">Medium</span>
+    </div>
+    <div class="finding-desc">
+      <p><code>BaseWebhooksManager.verify_signature()</code> is a no-op classmethod that webhook providers are expected to override. The Compass provider (<code>integrations/webhooks/compass.py</code>) extends <code>ManualWebhookManagerBase</code> without overriding this method.</p>
+      <p>Result: any HTTP POST to <code>/webhooks/compass/{webhook_id}</code> executes the user's workflow with no authentication. If a webhook URL leaks (network interception, shared logs), an attacker can trigger arbitrary workflow executions and inject crafted payloads into the workflow's input — potentially sending emails, calling APIs, or producing unintended actions on the victim's account.</p>
+      <p>The webhook UUID provides obscurity but not authentication. Other providers (GitHub, Telegram, Slant3D, AllQuiet) correctly implement HMAC-SHA256 signature verification.</p>
+      <p><strong>Fix:</strong> Add HMAC-SHA256 signature verification for Compass webhooks using a per-webhook secret, following the same pattern as the GitHub or Telegram providers.</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div class="finding-header">
+      <div class="finding-title">2. Jinja2 String Padding Methods Bypass DOS Cap</div>
+      <span class="severity sev-medium">Medium</span>
+    </div>
+    <div class="finding-desc">
+      <p>The sandbox in <code>backend/util/text.py</code> caps sequence repetition at <code>MAX_SEQUENCE_REPEAT = 10,000</code> via <code>call_binop()</code>. This correctly blocks <code>'x' * 10001</code> with <code>OverflowError</code>.</p>
+      <p>However, the cap only intercepts the <code>*</code> operator. String padding methods — <code>str.ljust(N)</code>, <code>str.rjust(N)</code>, <code>str.center(N)</code>, <code>str.zfill(N)</code>, <code>str.expandtabs(N)</code> — are method calls that bypass <code>call_binop()</code> entirely.</p>
+      <pre>{{ 'x' * 10001 }}         → OverflowError (correctly blocked)
+{{ 'x'.ljust(400000000) }} → 400 MB string, no error (bypass)</pre>
+      <p>Any graph owner can consume up to <code>RENDER_MEMORY_LIMIT = 512 MB</code> per render call, killing the render worker process (DoS). No special context variables are needed; the payload works from any template literal.</p>
+      <p><strong>Fix:</strong> Override <code>call()</code> in <code>_RestrictedEnvironment</code> to check the size of string return values, or monkey-patch the padding methods with size-capped wrappers.</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div class="finding-header">
+      <div class="finding-title">3. Jinja2 Sandbox: Callable-in-Context RCE (Design Note)</div>
+      <span class="severity sev-info">Informational</span>
+    </div>
+    <div class="finding-desc">
+      <p>The <code>SandboxedEnvironment</code> only restricts attribute access on sandbox objects — it does not prevent callables placed directly in the template context from executing. If a callable were injected into the context dict, it would run:</p>
+      <pre># Confirmed: executes os.system("id") → uid=0(root)
+env.from_string('{{ cmd("id") }}').render(cmd=os.system)</pre>
+      <p>This is not exploitable today because <code>prompt_values: dict[str, str]</code> is validated by Pydantic v2, which rejects all non-string values (callables raise <code>ValidationError</code>). The sandbox's security depends on the type constraint, not on the sandbox itself restricting callables.</p>
+      <p><strong>Recommendation:</strong> Document this invariant. Consider adding a runtime assertion before <code>format_string()</code> to prevent future regressions if the type constraint ever relaxes.</p>
+    </div>
+  </div>
+
+  <h2>Surfaces Audited and Confirmed Secure</h2>
+
+  <table class="secure-table">
+    <tr><th>Surface</th><th>File</th><th>Result</th></tr>
+    <tr><td>Jinja2 SSTI (all classic chains)</td><td>backend/util/text.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>SSRF (15+ URL forms, all IPv6 variants)</td><td>backend/util/request.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>JWT algorithm confusion (none, HS*)</td><td>autogpt_libs/auth/jwt_utils.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Local executor WebSocket auth</td><td>backend/api/features/local_executor/</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Graph cross-user execution (TOCTOU)</td><td>backend/executor/utils.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Credential IDOR</td><td>backend/integrations/credentials_store.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Sub-graph authorization</td><td>backend/data/graph.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>SQL injection (hybrid search)</td><td>backend/api/features/search/</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Path traversal (classic agent)</td><td>classic/forge/forge/file_storage/</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Store download authorization</td><td>backend/api/features/store/routes.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>str/list/int repeat cap (20+ variants)</td><td>backend/util/text.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Format string width cap</td><td>backend/util/text.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Output size cap (50 MB)</td><td>backend/util/text.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>Exponent cap (2^1000 max)</td><td>backend/util/text.py</td><td><span class="ok">SECURE</span></td></tr>
+    <tr><td>RecursionError in render worker</td><td>backend/util/text.py</td><td><span class="ok">SECURE</span></td></tr>
+  </table>
+
+  <p style="margin-top:4px">19 attack categories tested across two sessions. AutoGPT Platform is a well-secured codebase; the two findings above are the only actionable vulnerabilities identified.</p>
+
+  <footer>
+    <a href="mailto:caprisecusity@gmail.com?subject=AutoGPT%20audit%20question">Discuss a finding</a>
+  </footer>
+
+</div>
+</body>
+</html>
