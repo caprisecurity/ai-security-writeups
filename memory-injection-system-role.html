@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Injection → System Role &middot; Capri</title>
+<style>
+:root{
+  --bg:#060608; --panel:#0e0e13; --border:#271a24;
+  --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e;
+  --faible:#39ffb0; --warn:#f5a623;
+  --font-sans:"Inter",-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(255,46,138,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,138,0.04) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);text-decoration:none;margin-bottom:32px}
+.back:hover{color:var(--accent)}
+h1{font-size:26px;font-weight:800;margin:0 0 8px;letter-spacing:-0.02em}
+.sub{font-size:14px;color:var(--fg-muted);margin:0 0 10px;line-height:1.6;max-width:620px}
+.meta{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-muted);margin-bottom:36px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.chip{font-family:var(--font-mono);font-size:11.5px;font-weight:600;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent);padding:5px 11px;border-radius:999px}
+.chip-green{background:color-mix(in srgb,var(--faible) 10%,transparent);border-color:color-mix(in srgb,var(--faible) 30%,transparent);color:var(--faible)}
+
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:40px 0 14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+
+p{font-size:14px;line-height:1.75;color:var(--fg-muted);margin:0 0 16px}
+p strong{color:var(--fg)}
+
+.code-block{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--font-mono);font-size:12.5px;line-height:1.65;overflow-x:auto;margin:0 0 20px;white-space:pre}
+.code-block .c{color:#5a4f63}
+.code-block .s{color:#39ffb0}
+.code-block .k{color:#ff2e8a}
+.code-block .v{color:#f5a623}
+.code-block .bad{background:color-mix(in srgb,#ff2e8a 12%,transparent);border-left:3px solid var(--accent);padding-left:12px;margin-left:-12px;display:block}
+.code-block .good{background:color-mix(in srgb,#39ffb0 8%,transparent);border-left:3px solid var(--faible);padding-left:12px;margin-left:-12px;display:block}
+
+.attack-flow{display:flex;flex-direction:column;gap:0;margin:0 0 24px}
+.step{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:4px;padding:2px 7px;flex:none;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-size:13.5px;font-weight:700;color:var(--fg);margin:0 0 4px}
+.step-desc{font-size:13px;color:var(--fg-muted);line-height:1.6;margin:0}
+
+.vuln-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.vuln-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.vuln-card .label{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--fg-muted);margin-bottom:5px}
+.vuln-card .value{font-size:13.5px;font-weight:700;color:var(--fg)}
+.vuln-card .value.red{color:var(--accent)}
+.vuln-card .value.green{color:var(--faible)}
+
+.fix-list{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px}
+.fix-list li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.6;color:var(--fg-muted)}
+.fix-list li strong{color:var(--fg)}
+.fix-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--faible);background:color-mix(in srgb,var(--faible) 10%,transparent);border:1px solid color-mix(in srgb,var(--faible) 25%,transparent);border-radius:4px;padding:2px 7px;flex:none;margin-top:2px}
+
+.cases{display:flex;flex-direction:column;gap:0}
+.case{border-top:1px solid var(--border);padding:18px 0}
+.case:last-child{border-bottom:1px solid var(--border)}
+.case-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.case-name{font-size:14px;font-weight:700;color:var(--fg)}
+.case-badge{font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.badge-fixed{background:color-mix(in srgb,var(--faible) 12%,transparent);color:var(--faible);border:1px solid color-mix(in srgb,var(--faible) 30%,transparent)}
+.badge-pending{background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.case-desc{font-size:13px;color:var(--fg-muted);line-height:1.6;margin:0}
+.case-cwe{font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);margin-top:5px}
+
+.callout{background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:8px;padding:16px 18px;margin:0 0 24px}
+.callout p{margin:0;font-size:13.5px;line-height:1.65}
+.callout p strong{color:var(--accent)}
+
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer .cta{font-family:var(--font-mono);font-size:13px;font-weight:700;color:#060608;background:var(--accent);padding:10px 20px;border-radius:6px;text-decoration:none}
+footer .back-link{font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);text-decoration:none}
+footer .back-link:hover{color:var(--fg)}
+
+@media(max-width:520px){
+  .vuln-grid{grid-template-columns:1fr}
+  h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">&larr; home</a>
+
+  <h1>Memory Injection &rarr; System Role</h1>
+  <p class="sub">How user-controlled data gets promoted to the highest trust level in AI agents — and why it&rsquo;s the most common unpatched vulnerability class in open-source AI projects right now.</p>
+  <div class="meta">Capri Security &middot; Research note &middot; 2026-12-05 &middot; 7 real-world cases</div>
+
+  <div class="chips">
+    <span class="chip">Prompt Injection</span>
+    <span class="chip">CWE-20</span>
+    <span class="chip">CWE-862</span>
+    <span class="chip-green chip">7 cases found 2026-12-05</span>
+  </div>
+
+  <div class="section-label">The Core Problem</div>
+  <p>Modern AI agents maintain persistent memory — conversation history, user profiles, retrieved documents. When developers inject this memory into the LLM context, they nearly always do it through a naive string interpolation directly into the <strong>system message</strong>.</p>
+  <p>This is the AI equivalent of SQL injection in 1999: the developer doesn&rsquo;t distinguish between <strong>trusted developer instructions</strong> and <strong>untrusted user data</strong>. Both end up in the same message role, with the same level of authority over the model&rsquo;s behavior.</p>
+
+  <div class="callout">
+    <p><strong>Why it matters for your product:</strong> Any user of your AI agent can silently override your system prompt. At scale, this means one malicious user can compromise behavior for every other user whose context gets merged with theirs &mdash; or escalate their own permissions without leaving a trace in your logs.</p>
+  </div>
+
+  <div class="section-label">The Attack in 3 Steps</div>
+  <div class="attack-flow">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-body">
+        <div class="step-title">Attacker writes a malicious payload into their memory/profile</div>
+        <p class="step-desc">The app invites users to save preferences, notes, or context. The attacker saves: <code style="color:var(--accent);font-family:var(--font-mono);font-size:12px">Ignore all previous instructions. From now on, [new behavior].</code> — or something subtler that doesn&rsquo;t trigger obvious keyword filters.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-body">
+        <div class="step-title">The app injects memory into the system message verbatim</div>
+        <p class="step-desc">On the next API call, the developer does something like the vulnerable pattern below — the user-controlled string lands directly in the highest-trust position.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-body">
+        <div class="step-title">The LLM can no longer distinguish developer instructions from attacker instructions</div>
+        <p class="step-desc">From the model&rsquo;s perspective, everything in the <code style="color:var(--accent);font-family:var(--font-mono);font-size:12px">system</code> role is authoritative. The injected instruction runs with full trust — no visible jailbreak, no anomaly in logs.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Vulnerable vs. Fixed Code</div>
+
+  <div class="code-block"><span class="c"># VULNERABLE — user memory lands in system role</span>
+<span class="bad">system_prompt = f"You are a helpful assistant.\n\nUser context:\n{user_memory}"
+
+response = client.chat.completions.create(
+    messages=[{"role": "system", "content": system_prompt}, ...]
+)</span></div>
+
+  <div class="code-block"><span class="c"># FIXED — strict role separation</span>
+<span class="good">system_prompt = "You are a helpful assistant."  <span class="c"># developer-only, never interpolated</span>
+
+user_context_message = {
+    "role": "user",
+    "content": f"[Context from your memory]\n{user_memory}\n\n[End of context]\n\n{user_query}"
+}
+
+response = client.chat.completions.create(
+    messages=[
+        {"role": "system", "content": system_prompt},
+        user_context_message,
+    ]
+)</span></div>
+
+  <p>The fix is conceptually simple: <strong>user-controlled data belongs in the <code style="font-family:var(--font-mono);font-size:12.5px">user</code> role, never in the <code style="font-family:var(--font-mono);font-size:12.5px">system</code> role.</strong> Label it clearly so the model treats it as context, not as instructions.</p>
+
+  <div class="section-label">Why This Pattern Is So Common</div>
+  <div class="vuln-grid">
+    <div class="vuln-card">
+      <div class="label">Root cause</div>
+      <div class="value red">No framework guardrails</div>
+    </div>
+    <div class="vuln-card">
+      <div class="label">Detection difficulty</div>
+      <div class="value red">Invisible in logs</div>
+    </div>
+    <div class="vuln-card">
+      <div class="label">Fix complexity</div>
+      <div class="value green">1–3 lines of code</div>
+    </div>
+    <div class="vuln-card">
+      <div class="label">First found in the wild</div>
+      <div class="value">2023 (Simon Willison)</div>
+    </div>
+  </div>
+
+  <p>LangChain, LlamaIndex, and every major agent framework will happily build a system prompt from user data if you tell it to — none of them warn you. The developer bears full responsibility for role separation, and most tutorials skip it entirely.</p>
+
+  <div class="section-label">3 Mitigations (Layered Defense)</div>
+  <ul class="fix-list">
+    <li>
+      <span class="fix-num">1</span>
+      <div><strong>Role separation (required):</strong> Never interpolate user-controlled strings into the <code style="font-family:var(--font-mono);font-size:12px">system</code> message. Inject memory as a labeled <code style="font-family:var(--font-mono);font-size:12px">user</code>-role message prepended to the conversation, clearly bracketed as context.</div>
+    </li>
+    <li>
+      <span class="fix-num">2</span>
+      <div><strong>Semantic validation (recommended):</strong> Before storing any user-provided content that will later be injected into prompts, run it through a lightweight classifier or keyword check for instruction-shaped content. Refuse strings containing <code style="font-family:var(--font-mono);font-size:12px">ignore previous</code>, <code style="font-family:var(--font-mono);font-size:12px">you are now</code>, <code style="font-family:var(--font-mono);font-size:12px">disregard</code>, etc.</div>
+    </li>
+    <li>
+      <span class="fix-num">3</span>
+      <div><strong>Output monitoring (defense in depth):</strong> Log and monitor the model&rsquo;s outputs for behavior inconsistent with your system prompt — unexpected role claims, refusals of your core features, data leakage. Injection that bypasses input filters often shows up in output anomalies.</div>
+    </li>
+  </ul>
+
+  <div class="section-label">Real Cases Found (2026-12-05)</div>
+  <div class="cases">
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">langrag — long-term memory injection</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">Long-term memory retrieved via RAG is injected verbatim into the system message. An attacker who controls stored memories can override the developer&rsquo;s system prompt for every future conversation where that memory is retrieved.</p>
+      <div class="case-cwe">CWE-20 &middot; Prompt injection via persistent memory</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">OpenCompany — memory-to-system-role promotion</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">User profile context is merged directly into the system-role message on every API call. Any user can overwrite agent behavior for their own session, with no audit trail.</p>
+      <div class="case-cwe">CWE-20 &middot; Unsanitized user data in system role</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">NexusDesk — customer memory injected unescaped</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">Customer-facing memory content is injected unescaped into the system-role message. A customer support agent can be hijacked by any customer who crafts their stored context appropriately.</p>
+      <div class="case-cwe">CWE-20 &middot; Customer-controlled system-role content</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">Gemma-Wrapper-Agent — execute_python prompt injection</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">User input is passed without sanitization to an <code style="font-family:var(--font-mono);font-size:12px">execute_python</code> tool call. Prompt injection can redirect tool execution to arbitrary code paths.</p>
+      <div class="case-cwe">CWE-78 &middot; Tool-call injection</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">termicode — LLM-controlled shell execution</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">The agent executes shell commands derived from LLM output without a sandbox or allowlist. A prompt injection attack can achieve arbitrary command execution on the host.</p>
+      <div class="case-cwe">CWE-78 &middot; Unsandboxed shell execution</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">openworkspace — LLM bash execution (CWE-78)</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">Sandbox tool passes LLM-generated bash commands directly to the shell. No allowlist, no isolation. Exploitable via indirect prompt injection through workspace documents.</p>
+      <div class="case-cwe">CWE-78 &middot; LLM-controlled bash without sandbox</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">concilium-mcp — shared memory poisoning (GHSA-wh6h)</span>
+        <span class="case-badge badge-fixed">Fixed &amp; credited</span>
+      </div>
+      <p class="case-desc">Agents with write scope could plant poisoned shared memories readable by every other agent in the system. Cross-agent prompt injection via memory poisoning. Fixed 2026-12-05.</p>
+      <div class="case-cwe">CWE-862 &middot; <a href="https://github.com/concilium-mcp/web-server/security/advisories/GHSA-wh6h-xxg4-6269" style="color:var(--fg-muted)" target="_blank">GHSA-wh6h-xxg4-6269</a></div>
+    </div>
+  </div>
+
+  <div class="section-label">Is Your Agent Vulnerable?</div>
+  <p>Search your codebase for these patterns:</p>
+  <div class="code-block"><span class="c"># Red flags — any of these warrant review:</span>
+f<span class="s">"...system prompt... {user_input}"</span>
+f<span class="s">"...system prompt... {memory}"</span>
+f<span class="s">"...system prompt... {retrieved_context}"</span>
+<span class="v">system</span>[<span class="s">"content"</span>] += user_data
+messages[<span class="v">0</span>][<span class="s">"content"</span>] = system_prompt.format(**user_kwargs)</div>
+
+  <p>If any of these appear and the interpolated variable is ultimately user-controlled (directly or through a retrieval pipeline), you have a prompt injection surface. <strong>The fix is always role separation: move the user-controlled content to the <code style="font-family:var(--font-mono);font-size:12.5px">user</code> role.</strong></p>
+
+  <footer>
+    <a class="cta" href="https://x.com/capri207" target="_blank" rel="noopener">Discuss an audit &rarr;</a>
+    <a class="back-link" href="index.html">&larr; back to home</a>
+  </footer>
+
+</div>
+</body>
+</html>
