@@ -103,6 +103,28 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       </div>
       <div class="arrow">↗</div>
     </a>
+    <a class="lien-card" href="https://github.com/TransformerOptimus/SuperAGI" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">SuperAGI — Path Traversal via Multipart Upload</div>
+          <div class="desc">Unsanitized filename in multipart upload: os.path.join(save_dir, file.filename) with no path validation allows writing files outside the intended directory (CWE-22). Disclosed 2026-12-06.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #ff9500 15%, transparent); color:#ff9500">Disclosed — awaiting response</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+    <a class="lien-card" href="https://github.com/stitionai/devika" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">devika — Path Traversal via LLM-Generated Filenames</div>
+          <div class="desc">validate_response() parses File: lines from LLM output without sanitization; save_code_to_project() uses os.path.join() directly — allows ../../../etc/cron.d/evil via adversarial LLM output or prompt injection in search results (CWE-22). Same pattern in feature.py and patcher.py. Disclosed 2026-12-06.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #ff9500 15%, transparent); color:#ff9500">Disclosed — awaiting response</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
   </div>
 
   <p class="sub" style="margin-top:20px; font-size:12px">
