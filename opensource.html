@@ -125,6 +125,39 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       </div>
       <div class="arrow">↗</div>
     </a>
+    <a class="lien-card" href="https://github.com/microsoft/TaskMatrix" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">TaskMatrix — Unauthenticated API + System Message Injection</div>
+          <div class="desc">LowCodeLLM Flask API exposes /api/execute with no authentication (CORS all origins, debug=True). The history parameter is inserted directly into the LLM messages list — attacker injects role:"system" to override SOP constraints or exfiltrate API keys (CWE-306 + CWE-77). Disclosed 2026-12-06.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #ff9500 15%, transparent); color:#ff9500">Disclosed — awaiting response</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+    <a class="lien-card" href="https://github.com/camel-ai/camel" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">CAMEL-AI — SSRF via OpenAPI Toolkit Server URL</div>
+          <div class="desc">generate_openapi_funcs() extracts servers[0].url from an OpenAPI spec and passes it to requests.request() without SSRF validation. An attacker who controls the spec content (via prompt injection) can pivot the agent to internal infrastructure (CWE-918). Disclosed 2026-12-06.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #ff9500 15%, transparent); color:#ff9500">Disclosed — awaiting response</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+    <a class="lien-card" href="https://github.com/cheshire-cat-ai/core" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">Cheshire Cat AI — Zip Slip in Plugin Installer</div>
+          <div class="desc">PluginExtractor.extract() calls shutil.unpack_archive() on admin-uploaded ZIP archives with no member-path validation (CWE-22). Users on Python 3.11 (the minimum supported version) are fully exploitable: a crafted archive with entries like ../../etc/cron.d/evil writes files outside the plugins directory. Python 3.12.5+ mitigates via CVE-2024-8088 internals, but the application never validates itself. Disclosed 2026-12-06.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #ff9500 15%, transparent); color:#ff9500">Disclosed — awaiting response</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
   </div>
 
   <p class="sub" style="margin-top:20px; font-size:12px">
