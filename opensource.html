@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Source: Capri</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 :root{
   --bg:#060608; --panel:#0e0e13; --border:#271a24;
   --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e;
   --faible:#39ffb0;
+  --star:#f0b429;
   --font-sans: "Inter", -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
 *{box-sizing:border-box}
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 body{
   margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-sans); -webkit-font-smoothing:antialiased;
   background-image:
@@ -29,20 +30,34 @@ body{
 h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 .sub{font-size:13.5px; color:var(--fg-muted); margin:0 0 32px; line-height:1.5}
 
+/* Stats banner */
+.stats-banner{display:flex; gap:24px; margin-bottom:32px; padding:16px 20px; background:var(--panel); border:1px solid var(--border); border-radius:10px; flex-wrap:wrap}
+.stat{display:flex; flex-direction:column; gap:2px}
+.stat-value{font-size:22px; font-weight:800; letter-spacing:-0.02em; color:var(--fg)}
+.stat-label{font-size:11px; font-family:var(--font-mono); color:var(--fg-muted); text-transform:uppercase; letter-spacing:0.05em}
+.stat-stars .stat-value{color:var(--star)}
+
 .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px}
 .chip{font-family:var(--font-mono); font-size:11.5px; font-weight:600; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 40%, var(--border)); color:var(--accent); padding:5px 11px; border-radius:999px}
 
 .liens{display:flex; flex-direction:column}
-.lien-card{display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding:16px 4px; text-decoration:none; color:var(--fg); transition:color .15s ease}
+.lien-card{display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding:18px 4px; text-decoration:none; color:var(--fg); transition:all .15s ease; gap:12px}
 .liens .lien-card:last-child{border-bottom:1px solid var(--border)}
-.lien-card:hover{color:var(--accent)}
+.lien-card:hover{color:var(--accent); background:color-mix(in srgb, var(--accent) 3%, transparent); margin:0 -8px; padding-left:12px; padding-right:12px; border-radius:8px; border-color:transparent}
 .lien-card .logo{width:22px; height:22px; border-radius:5px; margin-right:12px; flex:none; object-fit:contain; background:#fff; padding:2px}
-.lien-card .titre{font-size:14.5px; font-weight:700}
-.lien-card .desc{font-size:12.5px; color:var(--fg-muted); margin-top:3px}
-.lien-card .verdict{display:inline-block; font-size:11px; font-weight:700; font-family:var(--font-mono); padding:2px 9px; border-radius:999px; margin-top:8px}
-.lien-card .arrow{color:var(--accent); font-family:var(--font-mono); font-size:16px; flex:none}
-.stars{display:inline-flex; align-items:center; gap:4px; font-family:var(--font-mono); font-size:11px; color:var(--fg-muted); margin-left:8px; vertical-align:middle; opacity:0.8}
-.stars::before{content:"⭐"; font-size:10px}
+.lien-card .titre{font-size:14.5px; font-weight:700; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.lien-card .desc{font-size:12.5px; color:var(--fg-muted); margin-top:4px; line-height:1.55}
+.lien-card .verdict{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; font-family:var(--font-mono); padding:3px 10px; border-radius:999px; margin-top:9px}
+.lien-card .arrow{color:var(--accent); font-family:var(--font-mono); font-size:16px; flex:none; opacity:0.6; transition:opacity .15s}
+.lien-card:hover .arrow{opacity:1}
+
+/* Star badge */
+.star-badge{display:inline-flex; align-items:center; gap:3px; font-family:var(--font-mono); font-size:11.5px; font-weight:600; color:var(--star); background:color-mix(in srgb, var(--star) 12%, transparent); border:1px solid color-mix(in srgb, var(--star) 25%, transparent); padding:1px 7px; border-radius:999px; white-space:nowrap}
+.star-badge svg{width:10px; height:10px; fill:var(--star); flex:none}
+.star-badge[data-loading]{color:var(--fg-muted); background:transparent; border-color:transparent}
+
+/* Severity dot */
+.sev{display:inline-block; width:7px; height:7px; border-radius:50%; flex:none; margin-right:1px}
 </style>
 </head>
 <body>
@@ -51,7 +66,15 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   <a class="back" href="index.html">← home</a>
 
   <h1>Open Source</h1>
-  <p class="sub">I find and privately report AI security vulnerabilities (prompt injection, tool-call abuse, RAG leakage) in open-source projects - responsible disclosure, fix confirmed before any publication.</p>
+  <p class="sub">I find and privately report AI security vulnerabilities (prompt injection, tool-call abuse, RAG leakage) in open-source projects — responsible disclosure, fix confirmed before any publication.</p>
+
+  <!-- Stats banner — filled by JS -->
+  <div class="stats-banner">
+    <div class="stat"><span class="stat-value" id="stat-vulns">6</span><span class="stat-label">Vulnerabilities reported</span></div>
+    <div class="stat"><span class="stat-value" id="stat-repos">5</span><span class="stat-label">Repos patched</span></div>
+    <div class="stat stat-stars"><span class="stat-value" id="stat-stars">—</span><span class="stat-label">Total ★ across repos</span></div>
+    <div class="stat"><span class="stat-value" id="stat-cves">3</span><span class="stat-label">CVEs / GHSAs</span></div>
+  </div>
 
   <div class="chips">
     <span class="chip">Prompt Injection</span>
@@ -60,69 +83,69 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     <span class="chip">Responsible Disclosure</span>
   </div>
 
-  <div class="liens">
-    <a class="lien-card" href="https://github.com/concilium-mcp/web-server/security/advisories/GHSA-x5hg-rfj7-4g4f" target="_blank" rel="noopener">
-      <div style="display:flex; align-items:center">
+  <div class="liens" id="cards">
+    <a class="lien-card" href="https://github.com/concilium-mcp/web-server/security/advisories/GHSA-x5hg-rfj7-4g4f" target="_blank" rel="noopener" data-stars-repo="concilium-mcp/web-server">
+      <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">concilium-mcp/web-server — GHSA-x5hg-rfj7-4g4f<span class="stars" data-repo="concilium-mcp/web-server"></span></div>
-          <div class="desc">Approval bypass: propose_agent_update() skips human review when auto_apply_updates=true — exploitable via indirect prompt injection to silently rewrite the agent's system_prompt (CWE-862, Moderate). Fixed 2026-12-05.</div>
-          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
+          <div class="titre">concilium-mcp/web-server — GHSA-x5hg<span class="star-badge" data-repo="concilium-mcp/web-server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Approval bypass: <code style="font-size:11.5px;color:var(--accent)">propose_agent_update()</code> skips human review when <code style="font-size:11.5px;color:var(--accent)">auto_apply_updates=true</code> — exploitable via indirect prompt injection to silently rewrite the agent's system_prompt (CWE-862, Moderate). Fixed 2026-12-05.</div>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
       <div class="arrow">↗</div>
     </a>
     <a class="lien-card" href="https://github.com/concilium-mcp/web-server/security/advisories/GHSA-wh6h-xxg4-6269" target="_blank" rel="noopener">
-      <div style="display:flex; align-items:center">
+      <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">concilium-mcp/web-server — GHSA-wh6h-xxg4-6269<span class="stars" data-repo="concilium-mcp/web-server"></span></div>
+          <div class="titre">concilium-mcp/web-server — GHSA-wh6h<span class="star-badge" data-repo="concilium-mcp/web-server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
           <div class="desc">Any agent with write scope could plant shared memories readable by every other agent — exploitable via indirect prompt injection to poison cross-agent context (CWE-862, Moderate). Fixed 2026-12-05.</div>
-          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
       <div class="arrow">↗</div>
     </a>
     <a class="lien-card" href="https://github.com/concilium-mcp/server/security/advisories/GHSA-g3xr-v7r2-8xwv" target="_blank" rel="noopener">
-      <div style="display:flex; align-items:center">
+      <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">concilium-mcp/server — GHSA-g3xr-v7r2-8xwv<span class="stars" data-repo="concilium-mcp/server"></span></div>
-          <div class="desc">KB_AUTH_DISABLED=true exposed the server as admin on 0.0.0.0 with no warning that blocks deployment — no authentication required for any API call (CWE-306 + CWE-1188, Moderate). Fixed 2026-12-05.</div>
-          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
+          <div class="titre">concilium-mcp/server — GHSA-g3xr<span class="star-badge" data-repo="concilium-mcp/server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc"><code style="font-size:11.5px;color:var(--accent)">KB_AUTH_DISABLED=true</code> exposed the server as admin on 0.0.0.0 with no warning that blocks deployment — no authentication required for any API call (CWE-306 + CWE-1188, Moderate). Fixed 2026-12-05.</div>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
       <div class="arrow">↗</div>
     </a>
     <a class="lien-card" href="https://github.com/AleksNeStu/ai-real-estate-assistant/blob/main/SECURITY.md" target="_blank" rel="noopener">
-      <div style="display:flex; align-items:center">
+      <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">ai-real-estate-assistant (AleksNeStu)<span class="stars" data-repo="AleksNeStu/ai-real-estate-assistant"></span></div>
+          <div class="titre">ai-real-estate-assistant (AleksNeStu)<span class="star-badge" data-repo="AleksNeStu/ai-real-estate-assistant" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
           <div class="desc">Persistent prompt injection via buyer memory — user-supplied free text injected unescaped into system-role message on every future turn (CWE-74). Fixed in v5.7.3 (2026-11-26): memory moved to human-role, injection screen added, scraped listing content fenced as data.</div>
-          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
       <div class="arrow">↗</div>
     </a>
     <a class="lien-card" href="https://github.com/PHclaw/agentflow/blob/master/SECURITY.md" target="_blank" rel="noopener">
-      <div style="display:flex; align-items:center">
+      <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">AgentFlow (PHclaw)<span class="stars" data-repo="PHclaw/agentflow"></span></div>
-          <div class="desc">Eval injection via LLM tool-calling (CWE-95) - arbitrary code execution in _calculator_tool. Fixed in commits 5e66ac3 &amp; fda903e, regression tests added, both call sites patched.</div>
-          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Fixed and publicly credited</span>
+          <div class="titre">AgentFlow (PHclaw)<span class="star-badge" data-repo="PHclaw/agentflow" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Eval injection via LLM tool-calling (CWE-95) — arbitrary code execution in <code style="font-size:11.5px;color:var(--accent)">_calculator_tool</code>. Fixed in commits 5e66ac3 &amp; fda903e, regression tests added, both call sites patched.</div>
+          <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
       <div class="arrow">↗</div>
     </a>
     <a class="lien-card" href="https://github.com/w1ccc/sap-data-mcp/pull/4" target="_blank" rel="noopener">
-      <div style="display:flex; align-items:center">
+      <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">sap-data-mcp — Incomplete Blocklist Exposes SAP Secret Storage via RFC<span class="stars" data-repo="w1ccc/sap-data-mcp"></span></div>
-          <div class="desc">table_display.py blocked some sensitive SAP tables (USR02, RFCDES) but missed SECSTORE (ABAP secure storage, holds password hashes) and SAPUSER (RFC logon credentials). Both passed the _table_name() check and could be read via RFC_READ_TABLE with no authentication beyond the RFC connection. Fix merged in PR #4 (Dec 6, 2026) — SECSTORE and SAPUSER added to _BLOCKED_TABLES with regression tests. Reported 2026-11-29.</div>
-          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0">Fixed — PR #4 merged ✓</span>
+          <div class="titre">sap-data-mcp — Incomplete Blocklist / SAP Secret Storage<span class="star-badge" data-repo="w1ccc/sap-data-mcp" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc"><code style="font-size:11.5px;color:var(--accent)">table_display.py</code> blocked USR02, RFCDES but missed SECSTORE (password hashes) and SAPUSER (RFC credentials) — both readable via RFC_READ_TABLE with no extra auth. Fix merged in PR #4 (Dec 6, 2026), regression tests added.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — PR #4 merged ✓</span>
         </div>
       </div>
       <div class="arrow">↗</div>
@@ -137,19 +160,37 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
 <script>
 (async () => {
-  const spans = document.querySelectorAll('.stars[data-repo]');
-  const repos = [...new Set([...spans].map(s => s.dataset.repo))];
-  const counts = {};
+  const badges = document.querySelectorAll('.star-badge[data-repo]');
+  const repos = [...new Set([...badges].map(b => b.dataset.repo))];
+  const data = {};
+
   await Promise.all(repos.map(async repo => {
     try {
       const r = await fetch(`https://api.github.com/repos/${repo}`, {headers:{Accept:'application/vnd.github.v3+json'}});
-      if (r.ok) { const d = await r.json(); counts[repo] = d.stargazers_count; }
+      if (r.ok) data[repo] = await r.json();
     } catch(e) {}
   }));
-  spans.forEach(s => {
-    const n = counts[s.dataset.repo];
-    if (n !== undefined) s.textContent = n >= 1000 ? (n/1000).toFixed(1)+'k' : n;
+
+  // Update badges
+  badges.forEach(b => {
+    const d = data[b.dataset.repo];
+    if (!d) { b.removeAttribute('data-loading'); b.style.display='none'; return; }
+    const n = d.stargazers_count;
+    const label = n >= 1000 ? (n/1000).toFixed(1)+'k' : n;
+    b.removeAttribute('data-loading');
+    b.innerHTML = `<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>${label}`;
   });
+
+  // Update stats banner — total unique repo stars
+  const seen = new Set();
+  let total = 0;
+  badges.forEach(b => {
+    const repo = b.dataset.repo;
+    if (!seen.has(repo) && data[repo]) { total += data[repo].stargazers_count; seen.add(repo); }
+  });
+  if (total > 0) {
+    document.getElementById('stat-stars').textContent = total >= 1000 ? (total/1000).toFixed(1)+'k' : total;
+  }
 })();
 </script>
 </body>
