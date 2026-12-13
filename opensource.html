@@ -70,8 +70,8 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
   <!-- Stats banner — filled by JS -->
   <div class="stats-banner">
-    <div class="stat"><span class="stat-value" id="stat-vulns">6</span><span class="stat-label">Vulnerabilities reported</span></div>
-    <div class="stat"><span class="stat-value" id="stat-repos">5</span><span class="stat-label">Repos patched</span></div>
+    <div class="stat"><span class="stat-value" id="stat-vulns">7</span><span class="stat-label">Vulnerabilities reported</span></div>
+    <div class="stat"><span class="stat-value" id="stat-repos">6</span><span class="stat-label">Repos patched</span></div>
     <div class="stat stat-stars"><span class="stat-value" id="stat-stars">—</span><span class="stat-label">Total ★ across repos</span></div>
     <div class="stat"><span class="stat-value" id="stat-cves">3</span><span class="stat-label">CVEs / GHSAs</span></div>
   </div>
@@ -146,6 +146,17 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
           <div class="titre">sap-data-mcp — Incomplete Blocklist / SAP Secret Storage<span class="star-badge" data-repo="w1ccc/sap-data-mcp" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
           <div class="desc"><code style="font-size:11.5px;color:var(--accent)">table_display.py</code> blocked USR02, RFCDES but missed SECSTORE (password hashes) and SAPUSER (RFC credentials) — both readable via RFC_READ_TABLE with no extra auth. Fix merged in PR #4 (Dec 6, 2026), regression tests added.</div>
           <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — PR #4 merged ✓</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+    <a class="lien-card" href="https://github.com/CursorTouch/Windows-MCP/pull/694" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center; min-width:0">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">Windows-MCP (CursorTouch)<span class="star-badge" data-repo="CursorTouch/Windows-MCP" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Indirect prompt injection via the <code style="font-size:11.5px;color:var(--accent)">Scrape</code> tool (CWE-74) — scraped web text flowed straight into the agent's context, so a page could carry instructions to the agent. Fix merged in PR #694 (Dec 5, 2026): all result paths fence page text in <code style="font-size:11.5px;color:var(--accent)">&lt;untrusted_web_content&gt;</code>, embedded tags escaped to block fence breakout, SECURITY.md and breakout tests added. PR credits: "Reported by Capri Security."</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — PR #694 merged ✓</span>
         </div>
       </div>
       <div class="arrow">↗</div>
