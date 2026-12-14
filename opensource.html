@@ -183,37 +183,62 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
 <script>
 (async () => {
+  // Verified baseline (2026-12-14) used only if both the live API and the local cache are unavailable.
+  const FALLBACK = {
+    'concilium-mcp/web-server': 38,
+    'concilium-mcp/server': 0,
+    'PHclaw/agentflow': 37,
+    'w1ccc/sap-data-mcp': 207,
+    'CursorTouch/Windows-MCP': 12902,
+    'es-ine/mcp': 314
+  };
+  const CACHE_KEY = 'repoStars.v1';
+  const SVG = '<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>';
+  const fmt = n => n >= 1000 ? (n/1000).toFixed(1)+'k' : n;
+
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; } catch(e) {}
+
   const badges = document.querySelectorAll('.star-badge[data-repo]');
   const repos = [...new Set([...badges].map(b => b.dataset.repo))];
-  const data = {};
+  const live = {};
 
   await Promise.all(repos.map(async repo => {
     try {
       const r = await fetch(`https://api.github.com/repos/${repo}`, {headers:{Accept:'application/vnd.github.v3+json'}});
-      if (r.ok) data[repo] = await r.json();
+      if (r.ok) { const j = await r.json(); if (typeof j.stargazers_count === 'number') live[repo] = j.stargazers_count; }
     } catch(e) {}
   }));
 
-  // Update badges
-  badges.forEach(b => {
-    const d = data[b.dataset.repo];
-    if (!d) { b.removeAttribute('data-loading'); b.style.display='none'; return; }
-    const n = d.stargazers_count;
-    const label = n >= 1000 ? (n/1000).toFixed(1)+'k' : n;
-    b.removeAttribute('data-loading');
-    b.innerHTML = `<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>${label}`;
+  // Persist any fresh values so a later rate-limited visit still has real data.
+  if (Object.keys(live).length) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(Object.assign({}, cache, live))); } catch(e) {}
+  }
+
+  // Resolve each repo: live API > cached value > verified baseline.
+  const resolved = {};
+  repos.forEach(repo => {
+    const n = live[repo] !== undefined ? live[repo]
+            : cache[repo] !== undefined ? cache[repo]
+            : FALLBACK[repo];
+    if (n !== undefined) resolved[repo] = n;
   });
 
-  // Update stats banner — total unique repo stars
+  badges.forEach(b => {
+    b.removeAttribute('data-loading');
+    const n = resolved[b.dataset.repo];
+    if (n === undefined) { b.style.display='none'; return; }
+    b.innerHTML = `${SVG}${fmt(n)}`;
+  });
+
+  // Total unique-repo stars.
   const seen = new Set();
   let total = 0;
   badges.forEach(b => {
     const repo = b.dataset.repo;
-    if (!seen.has(repo) && data[repo]) { total += data[repo].stargazers_count; seen.add(repo); }
+    if (!seen.has(repo) && resolved[repo] !== undefined) { total += resolved[repo]; seen.add(repo); }
   });
-  if (total > 0) {
-    document.getElementById('stat-stars').textContent = total >= 1000 ? (total/1000).toFixed(1)+'k' : total;
-  }
+  if (total > 0) document.getElementById('stat-stars').textContent = fmt(total);
 })();
 </script>
 </body>
