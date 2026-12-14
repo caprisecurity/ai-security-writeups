@@ -163,7 +163,7 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     </a>
     <a class="lien-card" href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">
       <div style="display:flex; align-items:center; min-width:0">
-        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=ine.es&sz=64" alt="INE" loading="lazy">
         <div>
           <div class="titre">es-ine/mcp — Path injection via unvalidated identifiers<span class="star-badge" data-repo="es-ine/mcp" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
           <div class="desc">MCP server for Spain's <strong>Instituto Nacional de Estadística</strong> (national statistics institute). <code style="font-size:11.5px;color:var(--accent)">table_id</code>/<code style="font-size:11.5px;color:var(--accent)">group_id</code> were free-form strings interpolated into the upstream API request path — so any value an LLM could be driven to pass (including via indirect prompt injection from retrieved content) could carry <code style="font-size:11.5px;color:var(--accent)">../</code> and escape the intended table boundary. Fixed in v1.1.0 (Dec 14, 2026): identifiers now digits-only, validated before the URL is built. Release notes credit: "Thanks to Capri Security for reporting it privately."</div>
