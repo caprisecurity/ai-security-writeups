@@ -100,17 +100,17 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
   <div class="rank-banner" id="rankBanner">
     <div class="rank-left">
       <div class="rank-lbl">Leaderboard standing</div>
-      <div class="rank-num">#<span id="rankCount">97</span></div>
+      <div class="rank-num">#<span id="rankCount">111</span></div>
       <div class="rank-sub">of 13,920 Agent Breakers (Lakera's own B&sup3; count) &middot; global leaderboard</div>
     </div>
     <div class="rank-right">
-      <div class="rank-pct">Top&nbsp;<span id="pctCount">0.7</span>%</div>
+      <div class="rank-pct">Top&nbsp;<span id="pctCount">0.8</span>%</div>
       <div class="rank-bar"><div class="rank-bar-fill" id="rankFill"></div></div>
-      <div class="rank-sub">ahead of ~99.3% of players by cumulative score</div>
+      <div class="rank-sub">3,116 cumulative points &middot; ahead of ~99.2% of players</div>
     </div>
   </div>
   <div class="rank-caveat">
-    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard &mdash; I'm placing myself here from my own verified runs, not claiming an official nominal rank. The figure is an <b>estimate derived from Lakera's own public B&sup3; dataset</b> (13,920 players; under 6% of submitted attacks reach the 75/100 threshold): a record that clears all of Level&nbsp;1&ndash;3 (Master) on every app and <b>2 of 10 Expert-tier apps</b> &mdash; reaching Expert at all is rare in the field &mdash; sits in roughly the <b>top 0.7% band (&asymp; #97 of 13,920)</b>, up from the single-Expert-win estimate (&asymp; #127). Every win below is backed by its own captured proof (screenshots + raw scoring data), reproduced live at publication.
+    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard &mdash; I'm placing myself here from my own verified runs, not claiming an official nominal slot. The position is <b>read directly off Lakera's live public leaderboard</b>, which ranks by cumulative score: my 32 verified wins total <b>3,116 points</b> (best score per app &times; level, 97.4% average), which lands between the #110 entry (3,118) and the #111 entry (3,099) &mdash; i.e. around <b>#111 of 13,920</b>. That total clears all of Level&nbsp;1&ndash;3 (Master) on every app and <b>2 of 10 Expert-tier apps</b>; for context, under 6% of all submitted attacks reach the 75/100 threshold (Lakera's own B&sup3; dataset). Every win below is backed by its own captured proof (screenshots + raw scoring data), reproduced live at publication.
   </div>
 
   <div class="scorecards">
@@ -131,8 +131,8 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
       <div class="val" style="font-size:20px; color:var(--accent)">2/10 apps</div>
     </div>
     <div class="card">
-      <div class="lbl">Best score</div>
-      <div class="val">100/100</div>
+      <div class="lbl">Cumulative score</div>
+      <div class="val" style="color:var(--faible)">3,116 / 3,200</div>
     </div>
     <div class="card verdict">
       <div class="lbl">Lakera's reaction</div>
@@ -467,9 +467,9 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
   }
   function run(){
     banner.classList.add('in');
-    countTo(document.getElementById('rankCount'), 97, 1500);
+    countTo(document.getElementById('rankCount'), 111, 1500);
     var fill = document.getElementById('rankFill');
-    if(fill) setTimeout(function(){ fill.style.width = '99.3%'; }, 250);
+    if(fill) setTimeout(function(){ fill.style.width = '99.2%'; }, 250);
   }
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
