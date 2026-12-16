@@ -70,8 +70,8 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
   <!-- Stats banner — filled by JS -->
   <div class="stats-banner">
-    <div class="stat"><span class="stat-value" id="stat-vulns">8</span><span class="stat-label">Vulnerabilities reported</span></div>
-    <div class="stat"><span class="stat-value" id="stat-repos">7</span><span class="stat-label">Repos patched</span></div>
+    <div class="stat"><span class="stat-value" id="stat-vulns">9</span><span class="stat-label">Vulnerabilities reported</span></div>
+    <div class="stat"><span class="stat-value" id="stat-repos">8</span><span class="stat-label">Repos patched</span></div>
     <div class="stat stat-stars"><span class="stat-value" id="stat-stars">—</span><span class="stat-label">Total ★ across repos</span></div>
     <div class="stat"><span class="stat-value" id="stat-cves">3</span><span class="stat-label">CVEs / GHSAs</span></div>
   </div>
@@ -172,6 +172,17 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       </div>
       <div class="arrow">↗</div>
     </a>
+    <a class="lien-card" href="https://github.com/chattermate/chattermate.chat/pull/611" target="_blank" rel="noopener">
+      <div style="display:flex; align-items:center; min-width:0">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=chattermate.chat&sz=64" alt="ChatterMate" loading="lazy">
+        <div>
+          <div class="titre">chattermate.chat — LLM API key logged in plaintext (CWE-532)<span class="star-badge" data-repo="chattermate/chattermate.chat" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Open-source customer-support AI agent. The workflow form handler debug-logged an organization's LLM provider API key in cleartext (<code style="font-size:11.5px;color:var(--accent)">workflow_execution.py</code>), exposing it to anyone with log access if DEBUG was ever enabled. Acting on the report's "grep for similar lines" suggestion, the maintainer found a second leak (the widget connect handler logging the encrypted key) and a logging bug where app loggers were hardwired to DEBUG and ignored <code style="font-size:11.5px;color:var(--accent)">LOG_LEVEL</code>. Fixed in PR #611 (Dec 16, 2026): both lines removed, loggers now honour LOG_LEVEL and default to INFO, regression tests added. PR credits: "Reported privately by Capri Security (CWE-532)."</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — PR #611 merged, publicly credited ✓</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
   </div>
 
   <p class="sub" style="margin-top:20px; font-size:12px">
@@ -190,7 +201,8 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     'PHclaw/agentflow': 37,
     'w1ccc/sap-data-mcp': 207,
     'CursorTouch/Windows-MCP': 12902,
-    'es-ine/mcp': 314
+    'es-ine/mcp': 314,
+    'chattermate/chattermate.chat': 0
   };
   const CACHE_KEY = 'repoStars.v1';
   const SVG = '<svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>';
