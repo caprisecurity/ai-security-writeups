@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capri: AI Security & Red Teaming</title>
-<meta name="description" content="Offensive robustness audits for any form of AI or LLM.">
+<meta name="description" content="Offensive robustness audits for LLM apps, RAG pipelines and AI agents. Prompt injection, agent hijacking, tool abuse, data exfiltration. Fixed scope, written report, no calls.">
+<link rel="canonical" href="https://caprisecurity.github.io/ai-security-writeups/">
+<meta property="og:title" content="Capri — AI Security & Red Teaming">
+<meta property="og:description" content="Offensive audits for LLM apps, RAG pipelines and AI agents. 3 CVE/GHSA assigned, 6 repos patched & publicly credited.">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Capri",
+  "alternateName":"Capri Security",
+  "url":"https://caprisecurity.github.io/ai-security-writeups/",
+  "jobTitle":"Independent AI Security Researcher",
+  "description":"Offensive security researcher specialized in LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function-call abuse and data exfiltration. 3 CVE/GHSA assigned, 6 repositories patched and publicly credited, 50+ AI/LLM repos audited.",
+  "knowsAbout":["AI security","LLM security","prompt injection","AI red-teaming","RAG security","AI agent security","offensive security"],
+  "sameAs":["https://github.com/caprisecurity","https://x.com/capri207"]
+}
+</script>
 <style>
 :root{
   --bg:#060608; --panel:#0e0e13; --border:#271a24;
@@ -36,6 +52,14 @@ body{
 .hero .links a.secondary{background:transparent; color:var(--accent); border:1px solid var(--accent); box-shadow:none}
 .hero .links a.secondary:hover{background:var(--accent-soft)}
 .hero .credibility{font-family:var(--font-mono); font-size:12px; color:var(--accent); letter-spacing:.02em; margin:0 0 20px}
+.hero .links a.primary{background:var(--accent); color:#060608; border:1px solid var(--accent)}
+
+/* ---- Proof strip ---- */
+.proof{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:0 0 56px}
+@media(max-width:640px){.proof{grid-template-columns:1fr 1fr}}
+.proof .stat{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 12px; text-align:center}
+.proof .n{font-family:var(--font-mono); font-size:21px; font-weight:700; color:var(--accent); line-height:1.05}
+.proof .l{font-size:11px; color:var(--fg-muted); margin-top:6px; line-height:1.35}
 
 .social{display:flex; gap:14px; justify-content:center; padding:0 0 60px}
 .social a{display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--panel); border:1px solid var(--border); transition:border-color .15s ease, transform .15s ease}
@@ -65,13 +89,21 @@ body{
     <img class="avatar" src="assets/avatar.jpg" alt="Capri">
     <h1>capri</h1>
     <p class="credibility">Independent AI Security Researcher • Offensive LLM & RAG Audits • AI Red-Teaming</p>
-    <p class="tagline">Classic filters aren't enough against prompt injections and agent hijacking. I test your LLMs, RAG pipelines and AI workflows under real conditions before someone else does.</p>
+    <p class="tagline">Classic filters aren't enough against prompt injections and agent hijacking. I test your LLMs, RAG pipelines and AI workflows under real conditions before someone else does. <b>Fixed scope, written report, no calls.</b></p>
     <div class="links">
-      <a class="secondary" href="audit.html">Offensive Audit</a>
+      <a class="primary" href="audit.html">Get an audit →</a>
       <a class="secondary" href="audits/agent-breaker-lakera.html">Lakera Agent Breaker</a>
       <a class="secondary" href="opensource.html">Open Source</a>
       <a class="secondary" href="memory-injection-system-role.html">Research: Memory Injection</a>
     </div>
+  </section>
+
+  <!-- PROOF STRIP -->
+  <section class="proof" aria-label="Track record">
+    <div class="stat"><div class="n">L1–L4</div><div class="l">Lakera Agent Breaker — 3 Expert wins, 99/100 best</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">CVE / GHSA assigned</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">repos patched &amp; publicly credited</div></div>
+    <div class="stat"><div class="n">50+</div><div class="l">AI / LLM repos audited</div></div>
   </section>
 
   <div class="social">

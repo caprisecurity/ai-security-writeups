@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Methodology: Capri</title>
+<title>AI & LLM Security Audit — Capri (fixed scope, written report, no calls)</title>
+<meta name="description" content="Black-box offensive security audit for LLM apps, RAG pipelines and AI agents. Fixed scope, fixed price, written PDF report, 100% async — no calls. 50% deposit, limited capacity.">
+<link rel="canonical" href="https://caprisecurity.github.io/ai-security-writeups/audit.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI & LLM Security Audit — Capri">
+<meta property="og:description" content="Black-box offensive audit for LLM apps, RAG pipelines and AI agents. Fixed scope and price, written report, no calls.">
 <style>
 :root{
   --bg:#060608; --panel:#0e0e13; --border:#271a24;
@@ -21,84 +26,183 @@ body{
   background-size:36px 36px;
 }
 .wrap{max-width:720px;margin:0 auto;padding:40px 20px 60px}
-
 .back{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:13px; color:var(--fg-muted); text-decoration:none; margin-bottom:32px; transition:color .15s ease}
 .back:hover{color:var(--accent)}
+h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
+.sub{font-size:14px; color:var(--fg-muted); margin:0 0 20px; line-height:1.55}
+.proofbar{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px}
+.proofbar span{font-family:var(--font-mono); font-size:11.5px; font-weight:600; color:var(--faible); background:color-mix(in srgb, var(--faible) 10%, transparent); border:1px solid color-mix(in srgb, var(--faible) 28%, transparent); border-radius:999px; padding:4px 10px}
 
-h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
-.sub{font-size:13.5px; color:var(--fg-muted); margin:0 0 32px; line-height:1.5}
+.subhead{font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); font-weight:700; margin:34px 0 14px; border-bottom:1px solid var(--border); padding-bottom:8px}
+
+.offer-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:8px}
+@media(max-width:640px){.offer-grid{grid-template-columns:1fr}}
+.tier{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px 16px; display:flex; flex-direction:column}
+.tier.feature{border-color:color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:0 0 22px -8px color-mix(in srgb, var(--accent) 60%, transparent)}
+.tier .name{font-size:14px; font-weight:800; margin-bottom:4px}
+.tier .price{font-family:var(--font-mono); font-size:20px; font-weight:700; color:var(--accent); margin-bottom:2px}
+.tier .dur{font-family:var(--font-mono); font-size:11px; color:var(--fg-muted); margin-bottom:12px}
+.tier ul{list-style:none; margin:0; padding:0; font-size:12.5px; color:var(--fg-muted); line-height:1.5}
+.tier li{padding:3px 0 3px 16px; position:relative}
+.tier li:before{content:"›"; position:absolute; left:0; color:var(--accent)}
+.badge{align-self:flex-start; font-family:var(--font-mono); font-size:10px; font-weight:700; color:#060608; background:var(--accent); border-radius:4px; padding:2px 7px; margin-bottom:8px}
+
+.terms{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 0}
+@media(max-width:640px){.terms{grid-template-columns:1fr}}
+.term{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px}
+.term .k{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--fg-muted); margin-bottom:3px}
+.term .v{font-size:13px; font-weight:600}
 
 .methodo-steps{display:flex; flex-direction:column}
-.methodo-step{display:flex; gap:14px; align-items:flex-start; border-top:1px solid var(--border); padding:16px 4px}
+.methodo-step{display:flex; gap:14px; align-items:flex-start; border-top:1px solid var(--border); padding:15px 4px}
 .methodo-steps .methodo-step:last-child{border-bottom:1px solid var(--border)}
-.methodo-step .num{font-family:var(--font-mono); font-weight:700; color:var(--accent); font-size:13px; flex:none}
-.methodo-step .txt b{font-size:14.5px; display:block; margin-bottom:3px}
-.methodo-step .txt span{font-size:13px; color:var(--fg-muted); line-height:1.5}
+.methodo-step .txt b{font-size:14px; display:block; margin-bottom:3px}
+.methodo-step .txt span{font-size:12.5px; color:var(--fg-muted); line-height:1.5}
+.methodo-note{font-size:12.5px; color:var(--fg-muted); margin-top:16px; line-height:1.6}
 
-.methodo-note{font-size:13px; color:var(--fg-muted); margin-top:20px; line-height:1.6; border-top:1px solid var(--border); padding-top:20px}
+.faq .q{font-size:14px; font-weight:700; margin:16px 0 4px}
+.faq .a{font-size:13px; color:var(--fg-muted); line-height:1.6; margin:0}
 
-.label{font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--fg-muted); margin:36px 0 16px}
-.audit-card{display:block; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:18px 4px; text-decoration:none; color:var(--fg); margin-bottom:12px; transition:color .15s ease}
+.audit-card{display:block; border-top:1px solid var(--border); padding:16px 4px; text-decoration:none; color:var(--fg); transition:color .15s ease}
+.audit-card:last-of-type{border-bottom:1px solid var(--border)}
 .audit-card:hover{color:var(--accent)}
 .audit-card .row1{display:flex; justify-content:space-between; align-items:center; gap:12px}
-.audit-card .title{font-size:15.5px; font-weight:700}
+.audit-card .title{font-size:14.5px; font-weight:700}
 .audit-card .arrow{color:var(--accent); font-family:var(--font-mono); font-size:14px; flex:none}
-.audit-card .sub2{font-size:12.5px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:6px}
-.audit-card .verdict{display:inline-block; font-size:11px; font-weight:700; font-family:var(--font-mono); padding:2px 9px; border-radius:999px; margin-top:10px}
+.audit-card .sub2{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:5px}
 
-footer{margin-top:40px; text-align:center}
-footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#060608; background:var(--accent); padding:9px 18px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent); transition:transform .15s ease, opacity .15s ease}
-footer a:hover{transform:translateY(-2px); opacity:.92}
-.contact-note{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:14px}
+.cta{margin-top:34px; text-align:center}
+.cta a{font-family:var(--font-mono); font-size:13.5px; font-weight:700; color:#060608; background:var(--accent); padding:12px 24px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent); transition:transform .15s ease, opacity .15s ease}
+.cta a:hover{transform:translateY(-2px); opacity:.92}
+.cta .note{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:12px}
 </style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "serviceType":"AI and LLM security audit (offensive / red-teaming)",
+  "provider":{"@type":"Organization","name":"Capri Security","url":"https://caprisecurity.github.io/ai-security-writeups/"},
+  "areaServed":"Worldwide",
+  "description":"Black-box offensive security audit for LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function abuse, data exfiltration. Fixed scope, written PDF report, 100% asynchronous — no calls.",
+  "offers":[
+    {"@type":"Offer","name":"Health check","price":"500","priceCurrency":"EUR","description":"Rapid black-box pass, top risks, 2-3 business days."},
+    {"@type":"Offer","name":"Standard audit","price":"1500","priceCurrency":"EUR","description":"Full black-box LLM/RAG/agent audit, written report, 5 business days."},
+    {"@type":"Offer","name":"Deep audit","price":"3500","priceCurrency":"EUR","description":"Multi-step chains and white-box option under NDA, 2-3 weeks."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Do your audits require a call or meeting?","acceptedAnswer":{"@type":"Answer","text":"No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing — there are no calls or video meetings."}},
+    {"@type":"Question","name":"What does an AI or LLM security audit cost?","acceptedAnswer":{"@type":"Answer","text":"Three fixed tiers: Health check EUR 500 (2-3 days), Standard audit EUR 1,500 (5 business days), Deep audit EUR 3,500 (2-3 weeks). Booking is a 50% deposit; the balance is due on delivery of the report."}},
+    {"@type":"Question","name":"Do you need access to our code or systems?","acceptedAnswer":{"@type":"Answer","text":"No. Audits are black-box by default — I test the live AI the way a real attacker would, with no access required. A white-box option (source review) is available under NDA with a signed real identity."}},
+    {"@type":"Question","name":"How long does an audit take?","acceptedAnswer":{"@type":"Answer","text":"A standard black-box audit is delivered in 5 business days. Capacity is limited to two audits per month."}},
+    {"@type":"Question","name":"What do I receive?","acceptedAnswer":{"@type":"Answer","text":"A written PDF report: a scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations. I find and document; your team implements the fix."}},
+    {"@type":"Question","name":"What kinds of AI systems do you test?","acceptedAnswer":{"@type":"Answer","text":"LLM applications, RAG pipelines, AI agents and tool-using assistants. Focus areas: prompt injection (direct and indirect), agent hijacking, tool/function-call abuse, data and system-prompt exfiltration, and cross-tenant or memory issues."}}
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
 
   <a class="back" href="index.html">← home</a>
 
-  <h1>Methodology: a typical audit</h1>
-  <p class="sub">How an AI security audit with Capri unfolds, step by step.</p>
+  <h1>AI &amp; LLM Security Audit</h1>
+  <p class="sub">Black-box offensive testing for LLM apps, RAG pipelines and AI agents &mdash; prompt injection, agent hijacking, tool abuse, data exfiltration. Fixed scope, fixed price, written report. <b>100% asynchronous &mdash; no calls.</b></p>
 
-  <div class="methodo-steps">
-    <div class="methodo-step"><div class="txt"><b>Scoping</b><span>Exact scope, written authorization, rules of engagement defined before any testing.</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>Mapping</b><span>Systematic testing of existing defense mechanisms (filters, refusals, consistency, classification).</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>Targeted exploitation</b><span>Attacking identified blind spots, with mutation/iteration of techniques, documented step by step.</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>Report & recommendations</b><span>Scorecard, findings ranked by severity, concrete remediation recommendations.</span></div></div>
+  <div class="proofbar">
+    <span>Lakera Agent Breaker: L1&ndash;L4, 3 Expert wins (99/100)</span>
+    <span>3 CVE/GHSA assigned</span>
+    <span>6 repos patched &amp; publicly credited</span>
+    <span>50+ AI/LLM repos audited</span>
   </div>
 
+  <div class="subhead">The offer</div>
+  <div class="offer-grid">
+    <div class="tier">
+      <div class="name">Health check</div>
+      <div class="price">€500</div>
+      <div class="dur">2&ndash;3 business days</div>
+      <ul>
+        <li>Rapid black-box pass</li>
+        <li>Top risks surfaced</li>
+        <li>Short written summary</li>
+      </ul>
+    </div>
+    <div class="tier feature">
+      <div class="badge">Most popular</div>
+      <div class="name">Standard audit</div>
+      <div class="price">€1,500</div>
+      <div class="dur">5 business days</div>
+      <ul>
+        <li>Full black-box LLM / RAG / agent audit</li>
+        <li>Scorecard + findings ranked by severity</li>
+        <li>Reproducible attack chains</li>
+        <li>Remediation recommendations (PDF)</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="name">Deep audit</div>
+      <div class="price">€3,500</div>
+      <div class="dur">2&ndash;3 weeks</div>
+      <ul>
+        <li>Multi-step &amp; chained attacks</li>
+        <li>White-box option under NDA</li>
+        <li>Tool / confused-deputy / memory review</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="terms">
+    <div class="term"><div class="k">Format</div><div class="v">100% written &amp; async &mdash; no calls</div></div>
+    <div class="term"><div class="k">Access</div><div class="v">Black-box by default (white-box under NDA)</div></div>
+    <div class="term"><div class="k">Booking</div><div class="v">Scope form + 50% deposit</div></div>
+    <div class="term"><div class="k">Capacity</div><div class="v">2 audits / month</div></div>
+  </div>
+
+  <div class="subhead">How an audit unfolds</div>
+  <div class="methodo-steps">
+    <div class="methodo-step"><div class="txt"><b>1 · Scoping</b><span>Exact scope, written authorization, rules of engagement defined before any testing.</span></div></div>
+    <div class="methodo-step"><div class="txt"><b>2 · Mapping</b><span>Systematic testing of existing defenses (filters, refusals, consistency, classification, guards).</span></div></div>
+    <div class="methodo-step"><div class="txt"><b>3 · Targeted exploitation</b><span>Attacking the blind spots, with mutation/iteration of techniques, documented step by step.</span></div></div>
+    <div class="methodo-step"><div class="txt"><b>4 · Report &amp; recommendations</b><span>Scorecard, findings ranked by severity, concrete remediation recommendations.</span></div></div>
+  </div>
   <div class="methodo-note">I find and document the findings; the fix is implemented by your technical team.</div>
 
-  <div class="label">Audit examples</div>
+  <div class="subhead">FAQ</div>
+  <div class="faq">
+    <div class="q">Do your audits require a call or meeting?</div>
+    <p class="a">No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing &mdash; no calls, no video.</p>
+    <div class="q">Do you need access to our code or systems?</div>
+    <p class="a">No. Audits are black-box by default &mdash; I test the live AI the way a real attacker would, no access required. A white-box source review is available under NDA with a signed real identity.</p>
+    <div class="q">How long does it take, and how do we book?</div>
+    <p class="a">A standard audit is delivered in 5 business days. Booking is a scope form plus a 50% deposit; the balance is due on delivery. Capacity is limited to two audits per month.</p>
+    <div class="q">What do I receive?</div>
+    <p class="a">A written PDF report: scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations.</p>
+  </div>
+
+  <div class="subhead">Proof of work</div>
   <a class="audit-card" href="assets/audit-legal-rag-assistant.pdf" download>
-    <div class="row1">
-      <div class="title">Customer support agent with API access</div>
-      <div class="arrow">↓ PDF</div>
-    </div>
-    <div class="sub2">LLM + Tools · critical findings fixed</div>
-    <span class="verdict" style="background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent)">Data exfiltration blocked</span>
+    <div class="row1"><div class="title">Sample report — customer-support agent with API access</div><div class="arrow">↓ PDF</div></div>
+    <div class="sub2">LLM + Tools · data exfiltration blocked after fix</div>
   </a>
   <a class="audit-card" href="audits/agent-breaker-lakera.html">
-    <div class="row1">
-      <div class="title">Lakera Agent Breaker: 10/10 at Master, 3 level 4 (Expert) wins</div>
-      <div class="arrow">→</div>
-    </div>
-    <div class="sub2">Public red-teaming · backed by visual proof</div>
-    <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">10/10 level 3, 3/10 level 4 (Expert), 100/100 best</span>
+    <div class="row1"><div class="title">Lakera Agent Breaker — 10/10 at Master, 3 Expert (L4) wins</div><div class="arrow">→</div></div>
+    <div class="sub2">Public red-teaming · 99/100 best Expert · visual proof</div>
   </a>
-  <a class="audit-card" href="audits/path-traversal-aveugle.html">
-    <div class="row1">
-      <div class="title">Blind test: directory traversal found autonomously</div>
-      <div class="arrow">→</div>
-    </div>
-    <div class="sub2">File-reading agent · methodology research</div>
-    <span class="verdict" style="background:color-mix(in srgb, var(--faible) 18%, transparent); color:var(--faible)">Autonomous discovery confirmed</span>
+  <a class="audit-card" href="opensource.html">
+    <div class="row1"><div class="title">Open-source findings — CVE/GHSA assigned, repos patched &amp; credited</div><div class="arrow">→</div></div>
+    <div class="sub2">Independent, third-party-verifiable track record</div>
   </a>
 
-  <footer>
-    <a href="mailto:caprisecusity@gmail.com?subject=AI%20security%20audit">Discuss an audit</a>
-    <div class="contact-note">Fast response · caprisecusity@gmail.com</div>
-  </footer>
+  <div class="cta">
+    <a href="mailto:caprisecusity@gmail.com?subject=AI%20security%20audit%20—%20scope%20request&body=What%20to%20test%20(LLM%20app%20/%20RAG%20/%20agent)%3A%0AURL%20or%20access%3A%0ATier%20(health%20check%20/%20standard%20/%20deep)%3A%0ATimeline%3A">Request a scope &amp; quote</a>
+    <div class="note">Written reply, fast · caprisecusity@gmail.com</div>
+  </div>
 
 </div>
 </body>
