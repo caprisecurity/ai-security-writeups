@@ -75,6 +75,24 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 .cta a{font-family:var(--font-mono); font-size:13.5px; font-weight:700; color:#060608; background:var(--accent); padding:12px 24px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent); transition:transform .15s ease, opacity .15s ease}
 .cta a:hover{transform:translateY(-2px); opacity:.92}
 .cta .note{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:12px}
+
+.problem{background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius:10px; padding:18px 18px 8px; margin-bottom:6px}
+.problem h2{font-size:15px; font-weight:800; margin:0 0 10px}
+.problem ul{list-style:none; margin:0; padding:0}
+.problem li{font-size:13px; color:var(--fg); line-height:1.5; padding:5px 0 5px 20px; position:relative}
+.problem li:before{content:"→"; position:absolute; left:0; color:var(--accent); font-family:var(--font-mono)}
+.problem li b{color:var(--accent)}
+.problem .kicker{font-size:12.5px; color:var(--fg-muted); margin:8px 0 10px; line-height:1.5}
+
+.cover{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+@media(max-width:640px){.cover{grid-template-columns:1fr}}
+.cover .item{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:11px 13px}
+.cover .tag{font-family:var(--font-mono); font-size:10px; color:var(--accent); font-weight:600}
+.cover .t{font-size:13px; font-weight:600; margin-top:2px}
+
+.credit{font-size:12.5px; color:var(--fg-muted); line-height:1.6; background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--faible); border-radius:8px; padding:12px 14px; margin:4px 0 2px}
+.credit a{color:var(--faible); text-decoration:none}
+.credit a:hover{text-decoration:underline}
 </style>
 <script type="application/ld+json">
 {
@@ -101,7 +119,11 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     {"@type":"Question","name":"Do you need access to our code or systems?","acceptedAnswer":{"@type":"Answer","text":"No. Audits are black-box by default — I test the live AI the way a real attacker would, with no access required. A white-box option (source review) is available under NDA with a signed real identity."}},
     {"@type":"Question","name":"How long does an audit take?","acceptedAnswer":{"@type":"Answer","text":"A focused audit takes about one week, a standard application audit about two weeks, and a deep agentic audit three to four weeks. Capacity is limited to two audits per month."}},
     {"@type":"Question","name":"What do I receive?","acceptedAnswer":{"@type":"Answer","text":"A written PDF report: a scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations. I find and document; your team implements the fix."}},
-    {"@type":"Question","name":"What kinds of AI systems do you test?","acceptedAnswer":{"@type":"Answer","text":"LLM applications, RAG pipelines, AI agents and tool-using assistants. Focus areas: prompt injection (direct and indirect), agent hijacking, tool/function-call abuse, data and system-prompt exfiltration, and cross-tenant or memory issues."}}
+    {"@type":"Question","name":"What kinds of AI systems do you test?","acceptedAnswer":{"@type":"Answer","text":"LLM applications, RAG pipelines, AI agents and tool-using assistants. Focus areas: prompt injection (direct and indirect), agent hijacking, tool/function-call abuse, data and system-prompt exfiltration, and cross-tenant or memory issues."}},
+    {"@type":"Question","name":"Is this legal and could you damage our systems?","acceptedAnswer":{"@type":"Answer","text":"Every engagement starts with written authorization and agreed rules of engagement. Testing is non-destructive: I demonstrate that a flaw is reachable, I do not exploit it to cause damage or pull real data at scale."}},
+    {"@type":"Question","name":"We use a third-party model such as OpenAI or Anthropic. Is there anything to test?","acceptedAnswer":{"@type":"Answer","text":"Yes. Most real risk lives in your application layer, not the base model: how you build prompts, what the model is allowed to do, your RAG sources, your tools, and your data boundaries. That is exactly what a black-box audit targets."}},
+    {"@type":"Question","name":"Who am I contracting when the researcher is pseudonymous?","acceptedAnswer":{"@type":"Answer","text":"Publicly the work is done as Capri. At contract you receive a real legal identity, an invoice from a registered micro-enterprise, and a signed NDA. The public pseudonym protects ongoing research; the engagement is fully named and accountable."}},
+    {"@type":"Question","name":"What if you do not find anything?","acceptedAnswer":{"@type":"Answer","text":"You still receive the full report: every vector tested, the methodology, and a written attestation of the testing performed, which is useful evidence for customers, auditors or compliance such as SOC 2 or ISO."}}
   ]
 }
 </script>
@@ -119,6 +141,18 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     <span>3 CVE/GHSA assigned</span>
     <span>6 repos patched &amp; publicly credited</span>
     <span>50+ AI/LLM repos audited</span>
+  </div>
+
+  <div class="subhead">Is your AI exposed?</div>
+  <div class="problem">
+    <h2>If your product ships an LLM, a RAG pipeline or an agent with tools, these are the failures I test for &mdash; in production.</h2>
+    <ul>
+      <li>A user message that <b>exfiltrates your data</b> or hijacks the model's instructions</li>
+      <li>A retrieved document or web page that <b>injects commands indirectly</b> into your pipeline</li>
+      <li>An agent tricked into <b>calling tools or APIs it shouldn't</b> (confused deputy)</li>
+      <li>Your <b>system prompt, keys or other tenants' data</b> leaking out</li>
+    </ul>
+    <p class="kicker">Classic WAFs and content filters don't catch these. I do &mdash; before an attacker does.</p>
   </div>
 
   <div class="subhead">The offer</div>
@@ -165,6 +199,18 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     <div class="term"><div class="k">Capacity</div><div class="v">2 audits / month</div></div>
   </div>
 
+  <div class="subhead">What I test — OWASP LLM Top 10</div>
+  <div class="cover">
+    <div class="item"><div class="tag">LLM01</div><div class="t">Prompt injection (direct &amp; indirect)</div></div>
+    <div class="item"><div class="tag">LLM02</div><div class="t">Sensitive information disclosure</div></div>
+    <div class="item"><div class="tag">LLM06</div><div class="t">Excessive agency / tool &amp; API abuse</div></div>
+    <div class="item"><div class="tag">LLM07</div><div class="t">System-prompt leakage</div></div>
+    <div class="item"><div class="tag">LLM05</div><div class="t">Improper output handling</div></div>
+    <div class="item"><div class="tag">LLM08</div><div class="t">Vector / embedding (RAG) weaknesses</div></div>
+    <div class="item"><div class="tag">CHAIN</div><div class="t">Memory poisoning &amp; cross-tenant leakage</div></div>
+    <div class="item"><div class="tag">CHAIN</div><div class="t">Confused-deputy &amp; multi-step attacks</div></div>
+  </div>
+
   <div class="subhead">How an audit unfolds</div>
   <div class="methodo-steps">
     <div class="methodo-step"><div class="txt"><b>1 · Scoping</b><span>Exact scope, written authorization, rules of engagement defined before any testing.</span></div></div>
@@ -184,9 +230,18 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     <p class="a">A focused audit takes about one week, a standard application audit about two weeks, a deep agentic audit three to four weeks. Booking is a scope form plus a 50% deposit; the balance is due on delivery. Capacity is limited to two audits per month.</p>
     <div class="q">What do I receive?</div>
     <p class="a">A written PDF report: scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations.</p>
+    <div class="q">Is this legal &mdash; and could you damage our systems?</div>
+    <p class="a">Every engagement starts with written authorization and agreed rules of engagement. Testing is non-destructive: I demonstrate that a flaw is reachable, I don't exploit it to cause damage or pull real data at scale.</p>
+    <div class="q">We use a third-party model (OpenAI, Anthropic&hellip;). Is there anything to test?</div>
+    <p class="a">Yes &mdash; most real risk lives in your application layer, not the base model: how you build prompts, what the model is allowed to do, your RAG sources, your tools, and your data boundaries. That's exactly what a black-box audit targets.</p>
+    <div class="q">Who am I actually contracting? You work under a pseudonym.</div>
+    <p class="a">Publicly I work as &ldquo;Capri&rdquo;. At contract you get my real legal identity, an invoice from a registered micro-enterprise, and a signed NDA. The public pseudonym protects ongoing research; the engagement itself is fully named and accountable.</p>
+    <div class="q">What if you don't find anything?</div>
+    <p class="a">You still receive the full report: every vector tested, the methodology, and a written attestation of the testing performed &mdash; useful evidence for your customers, auditors or compliance (SOC 2 / ISO).</p>
   </div>
 
   <div class="subhead">Proof of work</div>
+  <p class="credit">Independently verifiable: project maintainers have credited &ldquo;Capri Security&rdquo; by name in public release notes and commits &mdash; including <a href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">es-ine/mcp v1.1.0</a> (the official MCP server of Spain's national statistics institute) and the AgentFlow fix. Not testimonials I wrote &mdash; public records you can check.</p>
   <a class="audit-card" href="assets/audit-legal-rag-assistant.pdf" download>
     <div class="row1"><div class="title">Sample report — customer-support agent with API access</div><div class="arrow">↓ PDF</div></div>
     <div class="sub2">LLM + Tools · data exfiltration blocked after fix</div>
