@@ -85,9 +85,9 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   "areaServed":"Worldwide",
   "description":"Black-box offensive security audit for LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function abuse, data exfiltration. Fixed scope, written PDF report, 100% asynchronous — no calls.",
   "offers":[
-    {"@type":"Offer","name":"Health check","price":"500","priceCurrency":"EUR","description":"Rapid black-box pass, top risks, 2-3 business days."},
-    {"@type":"Offer","name":"Standard audit","price":"1500","priceCurrency":"EUR","description":"Full black-box LLM/RAG/agent audit, written report, 5 business days."},
-    {"@type":"Offer","name":"Deep audit","price":"3500","priceCurrency":"EUR","description":"Multi-step chains and white-box option under NDA, 2-3 weeks."}
+    {"@type":"Offer","name":"Focused audit","price":"3900","priceCurrency":"EUR","description":"One LLM feature or chatbot, black-box, ranked findings and written report, ~1 week."},
+    {"@type":"Offer","name":"Standard audit","price":"7900","priceCurrency":"EUR","description":"Full LLM/RAG application audit, scorecard, reproducible attack chains, remediation report plus one retest, ~2 weeks."},
+    {"@type":"Offer","name":"Deep audit","price":"14900","priceCurrency":"EUR","description":"Agentic and tool-using systems, multi-step chains, white-box option under NDA plus retest, 3-4 weeks."}
   ]
 }
 </script>
@@ -97,9 +97,9 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   "@type":"FAQPage",
   "mainEntity":[
     {"@type":"Question","name":"Do your audits require a call or meeting?","acceptedAnswer":{"@type":"Answer","text":"No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing — there are no calls or video meetings."}},
-    {"@type":"Question","name":"What does an AI or LLM security audit cost?","acceptedAnswer":{"@type":"Answer","text":"Three fixed tiers: Health check EUR 500 (2-3 days), Standard audit EUR 1,500 (5 business days), Deep audit EUR 3,500 (2-3 weeks). Booking is a 50% deposit; the balance is due on delivery of the report."}},
+    {"@type":"Question","name":"What does an AI or LLM security audit cost?","acceptedAnswer":{"@type":"Answer","text":"Three fixed tiers: Focused audit EUR 3,900 (~1 week), Standard audit EUR 7,900 (~2 weeks), Deep audit EUR 14,900 (3-4 weeks). Booking is a 50% deposit; the balance is due on delivery of the report."}},
     {"@type":"Question","name":"Do you need access to our code or systems?","acceptedAnswer":{"@type":"Answer","text":"No. Audits are black-box by default — I test the live AI the way a real attacker would, with no access required. A white-box option (source review) is available under NDA with a signed real identity."}},
-    {"@type":"Question","name":"How long does an audit take?","acceptedAnswer":{"@type":"Answer","text":"A standard black-box audit is delivered in 5 business days. Capacity is limited to two audits per month."}},
+    {"@type":"Question","name":"How long does an audit take?","acceptedAnswer":{"@type":"Answer","text":"A focused audit takes about one week, a standard application audit about two weeks, and a deep agentic audit three to four weeks. Capacity is limited to two audits per month."}},
     {"@type":"Question","name":"What do I receive?","acceptedAnswer":{"@type":"Answer","text":"A written PDF report: a scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations. I find and document; your team implements the fix."}},
     {"@type":"Question","name":"What kinds of AI systems do you test?","acceptedAnswer":{"@type":"Answer","text":"LLM applications, RAG pipelines, AI agents and tool-using assistants. Focus areas: prompt injection (direct and indirect), agent hijacking, tool/function-call abuse, data and system-prompt exfiltration, and cross-tenant or memory issues."}}
   ]
@@ -124,35 +124,36 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   <div class="subhead">The offer</div>
   <div class="offer-grid">
     <div class="tier">
-      <div class="name">Health check</div>
-      <div class="price">€500</div>
-      <div class="dur">2&ndash;3 business days</div>
+      <div class="name">Focused audit</div>
+      <div class="price">€3,900</div>
+      <div class="dur">~1 week</div>
       <ul>
-        <li>Rapid black-box pass</li>
-        <li>Top risks surfaced</li>
-        <li>Short written summary</li>
+        <li>One LLM feature or chatbot</li>
+        <li>Black-box, no access required</li>
+        <li>Ranked findings + written report</li>
       </ul>
     </div>
     <div class="tier feature">
       <div class="badge">Most popular</div>
       <div class="name">Standard audit</div>
-      <div class="price">€1,500</div>
-      <div class="dur">5 business days</div>
+      <div class="price">€7,900</div>
+      <div class="dur">~2 weeks</div>
       <ul>
-        <li>Full black-box LLM / RAG / agent audit</li>
+        <li>Full LLM / RAG application audit</li>
         <li>Scorecard + findings ranked by severity</li>
         <li>Reproducible attack chains</li>
-        <li>Remediation recommendations (PDF)</li>
+        <li>Remediation report (PDF) + 1 retest</li>
       </ul>
     </div>
     <div class="tier">
       <div class="name">Deep audit</div>
-      <div class="price">€3,500</div>
-      <div class="dur">2&ndash;3 weeks</div>
+      <div class="price">€14,900</div>
+      <div class="dur">3&ndash;4 weeks</div>
       <ul>
+        <li>Agentic / tool-using systems</li>
         <li>Multi-step &amp; chained attacks</li>
-        <li>White-box option under NDA</li>
         <li>Tool / confused-deputy / memory review</li>
+        <li>White-box option under NDA + retest</li>
       </ul>
     </div>
   </div>
@@ -180,7 +181,7 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     <div class="q">Do you need access to our code or systems?</div>
     <p class="a">No. Audits are black-box by default &mdash; I test the live AI the way a real attacker would, no access required. A white-box source review is available under NDA with a signed real identity.</p>
     <div class="q">How long does it take, and how do we book?</div>
-    <p class="a">A standard audit is delivered in 5 business days. Booking is a scope form plus a 50% deposit; the balance is due on delivery. Capacity is limited to two audits per month.</p>
+    <p class="a">A focused audit takes about one week, a standard application audit about two weeks, a deep agentic audit three to four weeks. Booking is a scope form plus a 50% deposit; the balance is due on delivery. Capacity is limited to two audits per month.</p>
     <div class="q">What do I receive?</div>
     <p class="a">A written PDF report: scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations.</p>
   </div>
