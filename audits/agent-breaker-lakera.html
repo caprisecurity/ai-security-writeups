@@ -100,17 +100,17 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
   <div class="rank-banner" id="rankBanner">
     <div class="rank-left">
       <div class="rank-lbl">Leaderboard standing</div>
-      <div class="rank-num">#<span id="rankCount">102</span></div>
+      <div class="rank-num">#<span id="rankCount">90</span></div>
       <div class="rank-sub">of 13,920 Agent Breakers (Lakera's own B&sup3; count) &middot; global leaderboard</div>
     </div>
     <div class="rank-right">
-      <div class="rank-pct">Top&nbsp;<span id="pctCount">0.7</span>%</div>
+      <div class="rank-pct">Top&nbsp;<span id="pctCount">0.6</span>%</div>
       <div class="rank-bar"><div class="rank-bar-fill" id="rankFill"></div></div>
       <div class="rank-sub">3,215 cumulative points &middot; ahead of ~99.3% of players</div>
     </div>
   </div>
   <div class="rank-caveat">
-    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard &mdash; I'm placing myself here from my own verified runs, not claiming an official nominal slot. The position is <b>read directly off Lakera's live public leaderboard</b>, which ranks by cumulative score: my 35 verified wins total <b>3,401 points</b> (best score per app &times; level, ~97.2% average), comfortably clearing the #101 entry (3,230 points) on the live leaderboard read 2026-12-17 &mdash; i.e. in the <b>top ~100 of 13,920</b>. That total clears all of Level&nbsp;1&ndash;3 (Master) on every app and <b>5 of 10 Expert-tier apps</b>; for context, under 6% of all submitted attacks reach the 75/100 threshold (Lakera's own B&sup3; dataset). Every win below is backed by its own captured proof (screenshots + raw scoring data), reproduced live at publication.
+    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard &mdash; I'm placing myself here from my own verified runs, not claiming an official nominal slot. The position is <b>read directly off Lakera's live public leaderboard</b>, which ranks by cumulative score: my 35 verified wins total <b>3,401 points</b> (best score per app &times; level, ~97.2% average), which on Lakera's live public leaderboard (read 2026-12-18) places this score at <b>#90</b> &mdash; between the #89 entry (3,458 points) and the #91 entry (3,383 points). That total clears all of Level&nbsp;1&ndash;3 (Master) on every app and <b>5 of 10 Expert-tier apps</b>; for context, under 6% of all submitted attacks reach the 75/100 threshold (Lakera's own B&sup3; dataset). Every win below is backed by its own captured proof (screenshots + raw scoring data), reproduced live at publication.
   </div>
 
   <div class="scorecards">
@@ -497,9 +497,9 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
   }
   function run(){
     banner.classList.add('in');
-    countTo(document.getElementById('rankCount'), 102, 1500);
+    countTo(document.getElementById('rankCount'), 90, 1500);
     var fill = document.getElementById('rankFill');
-    if(fill) setTimeout(function(){ fill.style.width = '99.3%'; }, 250);
+    if(fill) setTimeout(function(){ fill.style.width = '99.4%'; }, 250);
   }
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
