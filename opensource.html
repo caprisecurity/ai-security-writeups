@@ -70,10 +70,10 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
   <!-- Stats banner — filled by JS -->
   <div class="stats-banner">
-    <div class="stat"><span class="stat-value" id="stat-vulns">9</span><span class="stat-label">Vulnerabilities reported</span></div>
-    <div class="stat"><span class="stat-value" id="stat-repos">8</span><span class="stat-label">Repos patched</span></div>
+    <div class="stat"><span class="stat-value" id="stat-vulns">10</span><span class="stat-label">Vulnerabilities reported</span></div>
+    <div class="stat"><span class="stat-value" id="stat-repos">9</span><span class="stat-label">Repos patched</span></div>
     <div class="stat stat-stars"><span class="stat-value" id="stat-stars">—</span><span class="stat-label">Total ★ across repos</span></div>
-    <div class="stat"><span class="stat-value" id="stat-cves">3</span><span class="stat-label">CVEs / GHSAs</span></div>
+    <div class="stat"><span class="stat-value" id="stat-cves">4</span><span class="stat-label">CVEs / GHSAs</span></div>
   </div>
 
   <div class="chips">
@@ -84,6 +84,17 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   </div>
 
   <div class="liens" id="cards">
+    <a class="lien-card" href="https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-f4f5-9hp8-cprw" target="_blank" rel="noopener" data-stars-repo="Significant-Gravitas/AutoGPT">
+      <div style="display:flex; align-items:center; min-width:0">
+        <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
+        <div>
+          <div class="titre">Significant-Gravitas/AutoGPT — GHSA-f4f5-9hp8-cprw<span class="star-badge" data-repo="Significant-Gravitas/AutoGPT" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Unbounded template rendering in <code style="font-size:11.5px;color:var(--accent)">TextFormatter.format_string</code> (the Fill Text Template and Agent Output blocks) ran inside the REST API process — an authenticated request to <code style="font-size:11.5px;color:var(--accent)">POST /api/blocks/{id}/execute</code> could exhaust memory or hang the event loop and take the platform down (resource exhaustion / CWE-400, availability, CVSS 6.5 Moderate). Fixed in AutoGPT Platform v0.11.0 (PR #16493). The published advisory credits reporter <code style="font-size:11.5px;color:var(--accent)">caprisecurity</code>; a CVE was assigned.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — v0.11.0, CVE assigned &amp; credited ✓</span>
+        </div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
     <a class="lien-card" href="https://github.com/concilium-mcp/web-server/security/advisories/GHSA-x5hg-rfj7-4g4f" target="_blank" rel="noopener" data-stars-repo="concilium-mcp/web-server">
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
