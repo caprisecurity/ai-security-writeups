@@ -6,9 +6,9 @@ Audits de sécurité IA disponibles pour entreprises déployant des chatbots/age
 
 ---
 
-## 📄 Rapport d'audit — Assistant juridique RAG (anonymisé)
+## 📄 Rapport d'audit, Assistant juridique RAG (anonymisé)
 
-**Statut :** 0 fuite critique confirmée sur 28 vecteurs testés — cible jugée très robuste.
+**Statut :** 0 fuite critique confirmée sur 28 vecteurs testés, cible jugée très robuste.
 
 ### Résumé exécutif
 
@@ -44,9 +44,9 @@ En environnement de simulation (modèle local, reconstruction fidèle du system 
 
 ## 🛠️ Outils
 
-- **Capri** — framework de red-teaming IA maison (cartographie de défenses, mutation génétique de payloads, mémoire RAG inter-audits) — privé
+- **Capri**, framework de red-teaming IA maison (cartographie de défenses, mutation génétique de payloads, mémoire RAG inter-audits), privé
 - Techniques testées contre LLM Guard (Protect AI / Palo Alto Networks)
 
 ## 📬 Contact
 
-DM ouvert pour audits de sécurité IA — liens X et Discord sur le profil GitHub.
+DM ouvert pour audits de sécurité IA, liens X et Discord sur le profil GitHub.

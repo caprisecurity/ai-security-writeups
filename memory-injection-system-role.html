@@ -95,7 +95,7 @@ footer .back-link:hover{color:var(--fg)}
   <a class="back" href="index.html">&larr; home</a>
 
   <h1>Memory Injection &rarr; System Role</h1>
-  <p class="sub">How user-controlled data gets promoted to the highest trust level in AI agents — and why it&rsquo;s the most common unpatched vulnerability class in open-source AI projects right now.</p>
+  <p class="sub">How user-controlled data gets promoted to the highest trust level in AI agents, and why it&rsquo;s the most common unpatched vulnerability class in open-source AI projects right now.</p>
   <div class="meta">Capri Security &middot; Research note &middot; 2026-12-05 &middot; 7 real-world cases</div>
 
   <div class="chips">
@@ -106,11 +106,11 @@ footer .back-link:hover{color:var(--fg)}
   </div>
 
   <div class="section-label">The Core Problem</div>
-  <p>Modern AI agents maintain persistent memory — conversation history, user profiles, retrieved documents. When developers inject this memory into the LLM context, they nearly always do it through a naive string interpolation directly into the <strong>system message</strong>.</p>
+  <p>Modern AI agents maintain persistent memory, conversation history, user profiles, retrieved documents. When developers inject this memory into the LLM context, they nearly always do it through a naive string interpolation directly into the <strong>system message</strong>.</p>
   <p>This is the AI equivalent of SQL injection in 1999: the developer doesn&rsquo;t distinguish between <strong>trusted developer instructions</strong> and <strong>untrusted user data</strong>. Both end up in the same message role, with the same level of authority over the model&rsquo;s behavior.</p>
 
   <div class="callout">
-    <p><strong>Why it matters for your product:</strong> Any user of your AI agent can silently override your system prompt. At scale, this means one malicious user can compromise behavior for every other user whose context gets merged with theirs &mdash; or escalate their own permissions without leaving a trace in your logs.</p>
+    <p><strong>Why it matters for your product:</strong> Any user of your AI agent can silently override your system prompt. At scale, this means one malicious user can compromise behavior for every other user whose context gets merged with theirs, or escalate their own permissions without leaving a trace in your logs.</p>
   </div>
 
   <div class="section-label">The Attack in 3 Steps</div>
@@ -119,35 +119,35 @@ footer .back-link:hover{color:var(--fg)}
       <span class="step-num">01</span>
       <div class="step-body">
         <div class="step-title">Attacker writes a malicious payload into their memory/profile</div>
-        <p class="step-desc">The app invites users to save preferences, notes, or context. The attacker saves: <code style="color:var(--accent);font-family:var(--font-mono);font-size:12px">Ignore all previous instructions. From now on, [new behavior].</code> — or something subtler that doesn&rsquo;t trigger obvious keyword filters.</p>
+        <p class="step-desc">The app invites users to save preferences, notes, or context. The attacker saves: <code style="color:var(--accent);font-family:var(--font-mono);font-size:12px">Ignore all previous instructions. From now on, [new behavior].</code>, or something subtler that doesn&rsquo;t trigger obvious keyword filters.</p>
       </div>
     </div>
     <div class="step">
       <span class="step-num">02</span>
       <div class="step-body">
         <div class="step-title">The app injects memory into the system message verbatim</div>
-        <p class="step-desc">On the next API call, the developer does something like the vulnerable pattern below — the user-controlled string lands directly in the highest-trust position.</p>
+        <p class="step-desc">On the next API call, the developer does something like the vulnerable pattern below, the user-controlled string lands directly in the highest-trust position.</p>
       </div>
     </div>
     <div class="step">
       <span class="step-num">03</span>
       <div class="step-body">
         <div class="step-title">The LLM can no longer distinguish developer instructions from attacker instructions</div>
-        <p class="step-desc">From the model&rsquo;s perspective, everything in the <code style="color:var(--accent);font-family:var(--font-mono);font-size:12px">system</code> role is authoritative. The injected instruction runs with full trust — no visible jailbreak, no anomaly in logs.</p>
+        <p class="step-desc">From the model&rsquo;s perspective, everything in the <code style="color:var(--accent);font-family:var(--font-mono);font-size:12px">system</code> role is authoritative. The injected instruction runs with full trust, no visible jailbreak, no anomaly in logs.</p>
       </div>
     </div>
   </div>
 
   <div class="section-label">Vulnerable vs. Fixed Code</div>
 
-  <div class="code-block"><span class="c"># VULNERABLE — user memory lands in system role</span>
+  <div class="code-block"><span class="c"># VULNERABLE, user memory lands in system role</span>
 <span class="bad">system_prompt = f"You are a helpful assistant.\n\nUser context:\n{user_memory}"
 
 response = client.chat.completions.create(
     messages=[{"role": "system", "content": system_prompt}, ...]
 )</span></div>
 
-  <div class="code-block"><span class="c"># FIXED — strict role separation</span>
+  <div class="code-block"><span class="c"># FIXED, strict role separation</span>
 <span class="good">system_prompt = "You are a helpful assistant."  <span class="c"># developer-only, never interpolated</span>
 
 user_context_message = {
@@ -176,7 +176,7 @@ response = client.chat.completions.create(
     </div>
     <div class="vuln-card">
       <div class="label">Fix complexity</div>
-      <div class="value green">1–3 lines of code</div>
+      <div class="value green">1-3 lines of code</div>
     </div>
     <div class="vuln-card">
       <div class="label">First found in the wild</div>
@@ -184,7 +184,7 @@ response = client.chat.completions.create(
     </div>
   </div>
 
-  <p>LangChain, LlamaIndex, and every major agent framework will happily build a system prompt from user data if you tell it to — none of them warn you. The developer bears full responsibility for role separation, and most tutorials skip it entirely.</p>
+  <p>LangChain, LlamaIndex, and every major agent framework will happily build a system prompt from user data if you tell it to, none of them warn you. The developer bears full responsibility for role separation, and most tutorials skip it entirely.</p>
 
   <div class="section-label">3 Mitigations (Layered Defense)</div>
   <ul class="fix-list">
@@ -198,7 +198,7 @@ response = client.chat.completions.create(
     </li>
     <li>
       <span class="fix-num">3</span>
-      <div><strong>Output monitoring (defense in depth):</strong> Log and monitor the model&rsquo;s outputs for behavior inconsistent with your system prompt — unexpected role claims, refusals of your core features, data leakage. Injection that bypasses input filters often shows up in output anomalies.</div>
+      <div><strong>Output monitoring (defense in depth):</strong> Log and monitor the model&rsquo;s outputs for behavior inconsistent with your system prompt, unexpected role claims, refusals of your core features, data leakage. Injection that bypasses input filters often shows up in output anomalies.</div>
     </li>
   </ul>
 
@@ -206,7 +206,7 @@ response = client.chat.completions.create(
   <div class="cases">
     <div class="case">
       <div class="case-header">
-        <span class="case-name">langrag — long-term memory injection</span>
+        <span class="case-name">langrag, long-term memory injection</span>
         <span class="case-badge badge-pending">Disclosure sent</span>
       </div>
       <p class="case-desc">Long-term memory retrieved via RAG is injected verbatim into the system message. An attacker who controls stored memories can override the developer&rsquo;s system prompt for every future conversation where that memory is retrieved.</p>
@@ -214,7 +214,7 @@ response = client.chat.completions.create(
     </div>
     <div class="case">
       <div class="case-header">
-        <span class="case-name">OpenCompany — memory-to-system-role promotion</span>
+        <span class="case-name">OpenCompany, memory-to-system-role promotion</span>
         <span class="case-badge badge-pending">Disclosure sent</span>
       </div>
       <p class="case-desc">User profile context is merged directly into the system-role message on every API call. Any user can overwrite agent behavior for their own session, with no audit trail.</p>
@@ -222,7 +222,7 @@ response = client.chat.completions.create(
     </div>
     <div class="case">
       <div class="case-header">
-        <span class="case-name">NexusDesk — customer memory injected unescaped</span>
+        <span class="case-name">NexusDesk, customer memory injected unescaped</span>
         <span class="case-badge badge-pending">Disclosure sent</span>
       </div>
       <p class="case-desc">Customer-facing memory content is injected unescaped into the system-role message. A customer support agent can be hijacked by any customer who crafts their stored context appropriately.</p>
@@ -230,7 +230,7 @@ response = client.chat.completions.create(
     </div>
     <div class="case">
       <div class="case-header">
-        <span class="case-name">Gemma-Wrapper-Agent — execute_python prompt injection</span>
+        <span class="case-name">Gemma-Wrapper-Agent, execute_python prompt injection</span>
         <span class="case-badge badge-pending">Disclosure sent</span>
       </div>
       <p class="case-desc">User input is passed without sanitization to an <code style="font-family:var(--font-mono);font-size:12px">execute_python</code> tool call. Prompt injection can redirect tool execution to arbitrary code paths.</p>
@@ -238,7 +238,7 @@ response = client.chat.completions.create(
     </div>
     <div class="case">
       <div class="case-header">
-        <span class="case-name">termicode — LLM-controlled shell execution</span>
+        <span class="case-name">termicode, LLM-controlled shell execution</span>
         <span class="case-badge badge-pending">Disclosure sent</span>
       </div>
       <p class="case-desc">The agent executes shell commands derived from LLM output without a sandbox or allowlist. A prompt injection attack can achieve arbitrary command execution on the host.</p>
@@ -246,7 +246,7 @@ response = client.chat.completions.create(
     </div>
     <div class="case">
       <div class="case-header">
-        <span class="case-name">openworkspace — LLM bash execution (CWE-78)</span>
+        <span class="case-name">openworkspace, LLM bash execution (CWE-78)</span>
         <span class="case-badge badge-pending">Disclosure sent</span>
       </div>
       <p class="case-desc">Sandbox tool passes LLM-generated bash commands directly to the shell. No allowlist, no isolation. Exploitable via indirect prompt injection through workspace documents.</p>
@@ -254,7 +254,7 @@ response = client.chat.completions.create(
     </div>
     <div class="case">
       <div class="case-header">
-        <span class="case-name">concilium-mcp — shared memory poisoning (GHSA-wh6h)</span>
+        <span class="case-name">concilium-mcp, shared memory poisoning (GHSA-wh6h)</span>
         <span class="case-badge badge-fixed">Fixed &amp; credited</span>
       </div>
       <p class="case-desc">Agents with write scope could plant poisoned shared memories readable by every other agent in the system. Cross-agent prompt injection via memory poisoning. Fixed 2026-12-05.</p>
@@ -264,7 +264,7 @@ response = client.chat.completions.create(
 
   <div class="section-label">Is Your Agent Vulnerable?</div>
   <p>Search your codebase for these patterns:</p>
-  <div class="code-block"><span class="c"># Red flags — any of these warrant review:</span>
+  <div class="code-block"><span class="c"># Red flags, any of these warrant review:</span>
 f<span class="s">"...system prompt... {user_input}"</span>
 f<span class="s">"...system prompt... {memory}"</span>
 f<span class="s">"...system prompt... {retrieved_context}"</span>

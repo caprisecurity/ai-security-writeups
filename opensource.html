@@ -66,13 +66,13 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   <a class="back" href="index.html">← home</a>
 
   <h1>Open Source</h1>
-  <p class="sub">I find and privately report AI security vulnerabilities (prompt injection, tool-call abuse, RAG leakage) in open-source projects — responsible disclosure, fix confirmed before any publication.</p>
+  <p class="sub">I find and privately report AI security vulnerabilities (prompt injection, tool-call abuse, RAG leakage) in open-source projects, responsible disclosure, fix confirmed before any publication.</p>
 
-  <!-- Stats banner — filled by JS -->
+  <!-- Stats banner, filled by JS -->
   <div class="stats-banner">
     <div class="stat"><span class="stat-value" id="stat-vulns">10</span><span class="stat-label">Vulnerabilities reported</span></div>
     <div class="stat"><span class="stat-value" id="stat-repos">9</span><span class="stat-label">Repos patched</span></div>
-    <div class="stat stat-stars"><span class="stat-value" id="stat-stars">—</span><span class="stat-label">Total ★ across repos</span></div>
+    <div class="stat stat-stars"><span class="stat-value" id="stat-stars">-</span><span class="stat-label">Total ★ across repos</span></div>
     <div class="stat"><span class="stat-value" id="stat-cves">4</span><span class="stat-label">CVEs / GHSAs</span></div>
   </div>
 
@@ -88,9 +88,9 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">Significant-Gravitas/AutoGPT — GHSA-f4f5-9hp8-cprw<span class="star-badge" data-repo="Significant-Gravitas/AutoGPT" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc">Unbounded template rendering in <code style="font-size:11.5px;color:var(--accent)">TextFormatter.format_string</code> (the Fill Text Template and Agent Output blocks) ran inside the REST API process — an authenticated request to <code style="font-size:11.5px;color:var(--accent)">POST /api/blocks/{id}/execute</code> could exhaust memory or hang the event loop and take the platform down (resource exhaustion / CWE-400, availability, CVSS 6.5 Moderate). Fixed in AutoGPT Platform v0.11.0 (PR #16493). The published advisory credits reporter <code style="font-size:11.5px;color:var(--accent)">caprisecurity</code>; a CVE was assigned.</div>
-          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — v0.11.0, CVE assigned &amp; credited ✓</span>
+          <div class="titre">Significant-Gravitas/AutoGPT · GHSA-f4f5-9hp8-cprw<span class="star-badge" data-repo="Significant-Gravitas/AutoGPT" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Unbounded template rendering in <code style="font-size:11.5px;color:var(--accent)">TextFormatter.format_string</code> (the Fill Text Template and Agent Output blocks) ran inside the REST API process, an authenticated request to <code style="font-size:11.5px;color:var(--accent)">POST /api/blocks/{id}/execute</code> could exhaust memory or hang the event loop and take the platform down (resource exhaustion / CWE-400, availability, CVSS 6.5 Moderate). Fixed in AutoGPT Platform v0.11.0 (PR #16493). The published advisory credits reporter <code style="font-size:11.5px;color:var(--accent)">caprisecurity</code>; a CVE was assigned.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed, v0.11.0, CVE assigned &amp; credited ✓</span>
         </div>
       </div>
       <div class="arrow">↗</div>
@@ -99,8 +99,8 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">concilium-mcp/web-server — GHSA-x5hg<span class="star-badge" data-repo="concilium-mcp/web-server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc">Approval bypass: <code style="font-size:11.5px;color:var(--accent)">propose_agent_update()</code> skips human review when <code style="font-size:11.5px;color:var(--accent)">auto_apply_updates=true</code> — exploitable via indirect prompt injection to silently rewrite the agent's system_prompt (CWE-862, Moderate). Fixed 2026-12-05.</div>
+          <div class="titre">concilium-mcp/web-server · GHSA-x5hg<span class="star-badge" data-repo="concilium-mcp/web-server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Approval bypass: <code style="font-size:11.5px;color:var(--accent)">propose_agent_update()</code> skips human review when <code style="font-size:11.5px;color:var(--accent)">auto_apply_updates=true</code>, exploitable via indirect prompt injection to silently rewrite the agent's system_prompt (CWE-862, Moderate). Fixed 2026-12-05.</div>
           <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
@@ -110,8 +110,8 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">concilium-mcp/web-server — GHSA-wh6h<span class="star-badge" data-repo="concilium-mcp/web-server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc">Any agent with write scope could plant shared memories readable by every other agent — exploitable via indirect prompt injection to poison cross-agent context (CWE-862, Moderate). Fixed 2026-12-05.</div>
+          <div class="titre">concilium-mcp/web-server · GHSA-wh6h<span class="star-badge" data-repo="concilium-mcp/web-server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">Any agent with write scope could plant shared memories readable by every other agent, exploitable via indirect prompt injection to poison cross-agent context (CWE-862, Moderate). Fixed 2026-12-05.</div>
           <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
@@ -121,8 +121,8 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">concilium-mcp/server — GHSA-g3xr<span class="star-badge" data-repo="concilium-mcp/server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc"><code style="font-size:11.5px;color:var(--accent)">KB_AUTH_DISABLED=true</code> exposed the server as admin on 0.0.0.0 with no warning that blocks deployment — no authentication required for any API call (CWE-306 + CWE-1188, Moderate). Fixed 2026-12-05.</div>
+          <div class="titre">concilium-mcp/server · GHSA-g3xr<span class="star-badge" data-repo="concilium-mcp/server" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc"><code style="font-size:11.5px;color:var(--accent)">KB_AUTH_DISABLED=true</code> exposed the server as admin on 0.0.0.0 with no warning that blocks deployment, no authentication required for any API call (CWE-306 + CWE-1188, Moderate). Fixed 2026-12-05.</div>
           <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
@@ -133,7 +133,7 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
           <div class="titre">ai-real-estate-assistant (AleksNeStu)<span class="star-badge" data-repo="AleksNeStu/ai-real-estate-assistant" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc">Persistent prompt injection via buyer memory — user-supplied free text injected unescaped into system-role message on every future turn (CWE-74). Fixed in v5.7.3 (2026-11-26): memory moved to human-role, injection screen added, scraped listing content fenced as data.</div>
+          <div class="desc">Persistent prompt injection via buyer memory, user-supplied free text injected unescaped into system-role message on every future turn (CWE-74). Fixed in v5.7.3 (2026-11-26): memory moved to human-role, injection screen added, scraped listing content fenced as data.</div>
           <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
@@ -144,7 +144,7 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
           <div class="titre">AgentFlow (PHclaw)<span class="star-badge" data-repo="PHclaw/agentflow" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc">Eval injection via LLM tool-calling (CWE-95) — arbitrary code execution in <code style="font-size:11.5px;color:var(--accent)">_calculator_tool</code>. Fixed in commits 5e66ac3 &amp; fda903e, regression tests added, both call sites patched.</div>
+          <div class="desc">Eval injection via LLM tool-calling (CWE-95), arbitrary code execution in <code style="font-size:11.5px;color:var(--accent)">_calculator_tool</code>. Fixed in commits 5e66ac3 &amp; fda903e, regression tests added, both call sites patched.</div>
           <span class="verdict" style="background:color-mix(in srgb, var(--faible) 15%, transparent); color:var(--faible)"><span class="sev" style="background:var(--faible)"></span>Fixed and publicly credited</span>
         </div>
       </div>
@@ -154,9 +154,9 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
-          <div class="titre">sap-data-mcp — Incomplete Blocklist / SAP Secret Storage<span class="star-badge" data-repo="w1ccc/sap-data-mcp" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc"><code style="font-size:11.5px;color:var(--accent)">table_display.py</code> blocked USR02, RFCDES but missed SECSTORE (password hashes) and SAPUSER (RFC credentials) — both readable via RFC_READ_TABLE with no extra auth. Fix merged in PR #4 (Dec 6, 2026), regression tests added.</div>
-          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — PR #4 merged ✓</span>
+          <div class="titre">sap-data-mcp · Incomplete Blocklist / SAP Secret Storage<span class="star-badge" data-repo="w1ccc/sap-data-mcp" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc"><code style="font-size:11.5px;color:var(--accent)">table_display.py</code> blocked USR02, RFCDES but missed SECSTORE (password hashes) and SAPUSER (RFC credentials), both readable via RFC_READ_TABLE with no extra auth. Fix merged in PR #4 (Dec 6, 2026), regression tests added.</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed, PR #4 merged ✓</span>
         </div>
       </div>
       <div class="arrow">↗</div>
@@ -166,8 +166,8 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="" loading="lazy">
         <div>
           <div class="titre">Windows-MCP (CursorTouch)<span class="star-badge" data-repo="CursorTouch/Windows-MCP" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc">Indirect prompt injection via the <code style="font-size:11.5px;color:var(--accent)">Scrape</code> tool (CWE-74) — scraped web text flowed straight into the agent's context, so a page could carry instructions to the agent. Fix merged in PR #694 (Dec 5, 2026): all result paths fence page text in <code style="font-size:11.5px;color:var(--accent)">&lt;untrusted_web_content&gt;</code>, embedded tags escaped to block fence breakout, SECURITY.md and breakout tests added. PR credits: "Reported by Capri Security."</div>
-          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — PR #694 merged ✓</span>
+          <div class="desc">Indirect prompt injection via the <code style="font-size:11.5px;color:var(--accent)">Scrape</code> tool (CWE-74), scraped web text flowed straight into the agent's context, so a page could carry instructions to the agent. Fix merged in PR #694 (Dec 5, 2026): all result paths fence page text in <code style="font-size:11.5px;color:var(--accent)">&lt;untrusted_web_content&gt;</code>, embedded tags escaped to block fence breakout, SECURITY.md and breakout tests added. PR credits: "Reported by Capri Security."</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed, PR #694 merged ✓</span>
         </div>
       </div>
       <div class="arrow">↗</div>
@@ -176,9 +176,9 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=ine.es&sz=64" alt="INE" loading="lazy">
         <div>
-          <div class="titre">es-ine/mcp — Path injection via unvalidated identifiers<span class="star-badge" data-repo="es-ine/mcp" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
-          <div class="desc">MCP server for Spain's <strong>Instituto Nacional de Estadística</strong> (national statistics institute). <code style="font-size:11.5px;color:var(--accent)">table_id</code>/<code style="font-size:11.5px;color:var(--accent)">group_id</code> were free-form strings interpolated into the upstream API request path — so any value an LLM could be driven to pass (including via indirect prompt injection from retrieved content) could carry <code style="font-size:11.5px;color:var(--accent)">../</code> and escape the intended table boundary. Fixed in v1.1.0 (Dec 14, 2026): identifiers now digits-only, validated before the URL is built. Release notes credit: "Thanks to Capri Security for reporting it privately."</div>
-          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — v1.1.0 released, publicly credited ✓</span>
+          <div class="titre">es-ine/mcp · Path injection via unvalidated identifiers<span class="star-badge" data-repo="es-ine/mcp" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="desc">MCP server for Spain's <strong>Instituto Nacional de Estadística</strong> (national statistics institute). <code style="font-size:11.5px;color:var(--accent)">table_id</code>/<code style="font-size:11.5px;color:var(--accent)">group_id</code> were free-form strings interpolated into the upstream API request path, so any value an LLM could be driven to pass (including via indirect prompt injection from retrieved content) could carry <code style="font-size:11.5px;color:var(--accent)">../</code> and escape the intended table boundary. Fixed in v1.1.0 (Dec 14, 2026): identifiers now digits-only, validated before the URL is built. Release notes credit: "Thanks to Capri Security for reporting it privately."</div>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed, v1.1.0 released, publicly credited ✓</span>
         </div>
       </div>
       <div class="arrow">↗</div>
@@ -187,9 +187,9 @@ h1{font-size:24px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
       <div style="display:flex; align-items:center; min-width:0">
         <img class="logo" src="https://www.google.com/s2/favicons?domain=chattermate.chat&sz=64" alt="ChatterMate" loading="lazy">
         <div>
-          <div class="titre">chattermate.chat — LLM API key logged in plaintext (CWE-532)<span class="star-badge" data-repo="chattermate/chattermate.chat" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
+          <div class="titre">chattermate.chat · LLM API key logged in plaintext (CWE-532)<span class="star-badge" data-repo="chattermate/chattermate.chat" data-loading><svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>…</span></div>
           <div class="desc">Open-source customer-support AI agent. The workflow form handler debug-logged an organization's LLM provider API key in cleartext (<code style="font-size:11.5px;color:var(--accent)">workflow_execution.py</code>), exposing it to anyone with log access if DEBUG was ever enabled. Acting on the report's "grep for similar lines" suggestion, the maintainer found a second leak (the widget connect handler logging the encrypted key) and a logging bug where app loggers were hardwired to DEBUG and ignored <code style="font-size:11.5px;color:var(--accent)">LOG_LEVEL</code>. Fixed in PR #611 (Dec 16, 2026): both lines removed, loggers now honour LOG_LEVEL and default to INFO, regression tests added. PR credits: "Reported privately by Capri Security (CWE-532)." Shipped to self-hosters in release v1.0.43 (Dec 18, 2026), whose notes credit Capri Security.</div>
-          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed — PR #611 merged, shipped in v1.0.43, publicly credited ✓</span>
+          <span class="verdict" style="background:color-mix(in srgb, #39ffb0 15%, transparent); color:#39ffb0"><span class="sev" style="background:#39ffb0"></span>Fixed, PR #611 merged, shipped in v1.0.43, publicly credited ✓</span>
         </div>
       </div>
       <div class="arrow">↗</div>

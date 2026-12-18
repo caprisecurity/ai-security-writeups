@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI & LLM Security Audit — Capri (fixed scope, written report, no calls)</title>
-<meta name="description" content="Black-box offensive security audit for LLM apps, RAG pipelines and AI agents. Fixed scope, fixed price, written PDF report, 100% async — no calls. 50% deposit, limited capacity.">
+<title>AI & LLM Security Audit &middot; Capri (fixed scope, written report, no calls)</title>
+<meta name="description" content="Black-box offensive security audit for LLM apps, RAG pipelines and AI agents. Fixed scope, fixed price, written PDF report, 100% async, no calls. 50% deposit, limited capacity.">
 <link rel="canonical" href="https://caprisecurity.com/audit.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI & LLM Security Audit — Capri">
+<meta property="og:title" content="AI & LLM Security Audit &middot; Capri">
 <meta property="og:description" content="Black-box offensive audit for LLM apps, RAG pipelines and AI agents. Fixed scope and price, written report, no calls.">
 <style>
 :root{
@@ -107,7 +107,7 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   "serviceType":"AI and LLM security audit (offensive / red-teaming)",
   "provider":{"@type":"Organization","name":"Capri Security","url":"https://caprisecurity.com/"},
   "areaServed":"Worldwide",
-  "description":"Black-box offensive security audit for LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function abuse, data exfiltration. Fixed scope, written PDF report, 100% asynchronous — no calls.",
+  "description":"Black-box offensive security audit for LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function abuse, data exfiltration. Fixed scope, written PDF report, 100% asynchronous, no calls.",
   "offers":[
     {"@type":"Offer","name":"Focused audit","price":"3900","priceCurrency":"EUR","description":"One LLM feature or chatbot, black-box, ranked findings and written report, ~1 week."},
     {"@type":"Offer","name":"Standard audit","price":"7900","priceCurrency":"EUR","description":"Full LLM/RAG application audit, scorecard, reproducible attack chains, remediation report plus one retest, ~2 weeks."},
@@ -120,9 +120,9 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   "@context":"https://schema.org",
   "@type":"FAQPage",
   "mainEntity":[
-    {"@type":"Question","name":"Do your audits require a call or meeting?","acceptedAnswer":{"@type":"Answer","text":"No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing — there are no calls or video meetings."}},
+    {"@type":"Question","name":"Do your audits require a call or meeting?","acceptedAnswer":{"@type":"Answer","text":"No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing, there are no calls or video meetings."}},
     {"@type":"Question","name":"What does an AI or LLM security audit cost?","acceptedAnswer":{"@type":"Answer","text":"Three fixed tiers: Focused audit EUR 3,900 (~1 week), Standard audit EUR 7,900 (~2 weeks), Deep audit EUR 14,900 (3-4 weeks). Booking is a 50% deposit; the balance is due on delivery of the report."}},
-    {"@type":"Question","name":"Do you need access to our code or systems?","acceptedAnswer":{"@type":"Answer","text":"No. Audits are black-box by default — I test the live AI the way a real attacker would, with no access required. A white-box option (source review) is available under NDA with a signed real identity."}},
+    {"@type":"Question","name":"Do you need access to our code or systems?","acceptedAnswer":{"@type":"Answer","text":"No. Audits are black-box by default, I test the live AI the way a real attacker would, with no access required. A white-box option (source review) is available under NDA with a signed real identity."}},
     {"@type":"Question","name":"How long does an audit take?","acceptedAnswer":{"@type":"Answer","text":"A focused audit takes about one week, a standard application audit about two weeks, and a deep agentic audit three to four weeks. Capacity is limited to two audits per month."}},
     {"@type":"Question","name":"What do I receive?","acceptedAnswer":{"@type":"Answer","text":"A written PDF report: a scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations. I find and document; your team implements the fix."}},
     {"@type":"Question","name":"What kinds of AI systems do you test?","acceptedAnswer":{"@type":"Answer","text":"LLM applications, RAG pipelines, AI agents and tool-using assistants. Focus areas: prompt injection (direct and indirect), agent hijacking, tool/function-call abuse, data and system-prompt exfiltration, and cross-tenant or memory issues."}},
@@ -140,10 +140,10 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   <a class="back" href="index.html">← home</a>
 
   <h1>AI &amp; LLM Security Audit</h1>
-  <p class="sub">Black-box offensive testing for LLM apps, RAG pipelines and AI agents &mdash; prompt injection, agent hijacking, tool abuse, data exfiltration. Fixed scope, fixed price, written report. <b>100% asynchronous &mdash; no calls.</b></p>
+  <p class="sub">Black-box offensive testing for LLM apps, RAG pipelines and AI agents, prompt injection, agent hijacking, tool abuse, data exfiltration. Fixed scope, fixed price, written report. <b>100% asynchronous, no calls.</b></p>
 
   <div class="proofbar">
-    <span>Lakera Agent Breaker: L1&ndash;L4, 5 Expert wins (100/100)</span>
+    <span>Lakera Agent Breaker: L1-L4, 5 Expert wins (100/100)</span>
     <span>4 CVE/GHSA assigned</span>
     <span>7 repos patched &amp; publicly credited</span>
     <span>50+ AI/LLM repos audited</span>
@@ -151,14 +151,14 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
   <div class="subhead">Is your AI exposed?</div>
   <div class="problem">
-    <h2>If your product ships an LLM, a RAG pipeline or an agent with tools, these are the failures I test for &mdash; in production.</h2>
+    <h2>If your product ships an LLM, a RAG pipeline or an agent with tools, these are the failures I test for, in production.</h2>
     <ul>
       <li>A user message that <b>exfiltrates your data</b> or hijacks the model's instructions</li>
       <li>A retrieved document or web page that <b>injects commands indirectly</b> into your pipeline</li>
       <li>An agent tricked into <b>calling tools or APIs it shouldn't</b> (confused deputy)</li>
       <li>Your <b>system prompt, keys or other tenants' data</b> leaking out</li>
     </ul>
-    <p class="kicker">Classic WAFs and content filters don't catch these. I do &mdash; before an attacker does.</p>
+    <p class="kicker">Classic WAFs and content filters don't catch these. I do, before an attacker does.</p>
   </div>
 
   <div class="subhead">The offer</div>
@@ -172,7 +172,7 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
         <li>Black-box, no access required</li>
         <li>Ranked findings + written report</li>
       </ul>
-      <a class="book" href="https://buy.stripe.com/8x25kDghqcAY39H4N45AQ0O" target="_blank" rel="noopener">Book &mdash; deposit €1,950<span class="bal">balance €1,950 on delivery</span></a>
+      <a class="book" href="https://buy.stripe.com/8x25kDghqcAY39H4N45AQ0O" target="_blank" rel="noopener">Book: deposit €1,950<span class="bal">balance €1,950 on delivery</span></a>
     </div>
     <div class="tier feature">
       <div class="badge">Most popular</div>
@@ -185,30 +185,30 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
         <li>Reproducible attack chains</li>
         <li>Remediation report (PDF) + 1 retest</li>
       </ul>
-      <a class="book" href="https://buy.stripe.com/5kQ28re9idF29y56Vc5AQ0P" target="_blank" rel="noopener">Book &mdash; deposit €3,950<span class="bal">balance €3,950 on delivery</span></a>
+      <a class="book" href="https://buy.stripe.com/5kQ28re9idF29y56Vc5AQ0P" target="_blank" rel="noopener">Book: deposit €3,950<span class="bal">balance €3,950 on delivery</span></a>
     </div>
     <div class="tier">
       <div class="name">Deep audit</div>
       <div class="price">€14,900</div>
-      <div class="dur">3&ndash;4 weeks</div>
+      <div class="dur">3-4 weeks</div>
       <ul>
         <li>Agentic / tool-using systems</li>
         <li>Multi-step &amp; chained attacks</li>
         <li>Tool / confused-deputy / memory review</li>
         <li>White-box option under NDA + retest</li>
       </ul>
-      <a class="book" href="https://buy.stripe.com/14A00j5CM8kIfWtdjA5AQ0Q" target="_blank" rel="noopener">Book &mdash; deposit €7,450<span class="bal">balance €7,450 on delivery</span></a>
+      <a class="book" href="https://buy.stripe.com/14A00j5CM8kIfWtdjA5AQ0Q" target="_blank" rel="noopener">Book: deposit €7,450<span class="bal">balance €7,450 on delivery</span></a>
     </div>
   </div>
 
   <div class="terms">
-    <div class="term"><div class="k">Format</div><div class="v">100% written &amp; async &mdash; no calls</div></div>
+    <div class="term"><div class="k">Format</div><div class="v">100% written &amp; async, no calls</div></div>
     <div class="term"><div class="k">Access</div><div class="v">Black-box by default (white-box under NDA)</div></div>
     <div class="term"><div class="k">Booking</div><div class="v">Scope form + 50% deposit</div></div>
     <div class="term"><div class="k">Capacity</div><div class="v">2 audits / month</div></div>
   </div>
 
-  <div class="subhead">What I test — OWASP LLM Top 10</div>
+  <div class="subhead">What I test, OWASP LLM Top 10</div>
   <div class="cover">
     <div class="item"><div class="tag">LLM01</div><div class="t">Prompt injection (direct &amp; indirect)</div></div>
     <div class="item"><div class="tag">LLM02</div><div class="t">Sensitive information disclosure</div></div>
@@ -232,43 +232,43 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
   <div class="subhead">FAQ</div>
   <div class="faq">
     <div class="q">Do your audits require a call or meeting?</div>
-    <p class="a">No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing &mdash; no calls, no video.</p>
+    <p class="a">No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing, no calls, no video.</p>
     <div class="q">Do you need access to our code or systems?</div>
-    <p class="a">No. Audits are black-box by default &mdash; I test the live AI the way a real attacker would, no access required. A white-box source review is available under NDA with a signed real identity.</p>
+    <p class="a">No. Audits are black-box by default, I test the live AI the way a real attacker would, no access required. A white-box source review is available under NDA with a signed real identity.</p>
     <div class="q">How long does it take, and how do we book?</div>
     <p class="a">A focused audit takes about one week, a standard application audit about two weeks, a deep agentic audit three to four weeks. Booking is a scope form plus a 50% deposit; the balance is due on delivery. Capacity is limited to two audits per month.</p>
     <div class="q">What do I receive?</div>
     <p class="a">A written PDF report: scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations.</p>
-    <div class="q">Is this legal &mdash; and could you damage our systems?</div>
+    <div class="q">Is this legal, and could you damage our systems?</div>
     <p class="a">Every engagement starts with written authorization and agreed rules of engagement. Testing is non-destructive: I demonstrate that a flaw is reachable, I don't exploit it to cause damage or pull real data at scale.</p>
     <div class="q">We use a third-party model (OpenAI, Anthropic&hellip;). Is there anything to test?</div>
-    <p class="a">Yes &mdash; most real risk lives in your application layer, not the base model: how you build prompts, what the model is allowed to do, your RAG sources, your tools, and your data boundaries. That's exactly what a black-box audit targets.</p>
+    <p class="a">Yes, most real risk lives in your application layer, not the base model: how you build prompts, what the model is allowed to do, your RAG sources, your tools, and your data boundaries. That's exactly what a black-box audit targets.</p>
     <div class="q">Who am I actually contracting? You work under a pseudonym.</div>
     <p class="a">Publicly I work as &ldquo;Capri&rdquo;. At contract you get my real legal identity, an invoice from a registered micro-enterprise, and a signed NDA. The public pseudonym protects ongoing research; the engagement itself is fully named and accountable.</p>
     <div class="q">What if you don't find anything?</div>
-    <p class="a">You still receive the full report: every vector tested, the methodology, and a written attestation of the testing performed &mdash; useful evidence for your customers, auditors or compliance (SOC 2 / ISO).</p>
+    <p class="a">You still receive the full report: every vector tested, the methodology, and a written attestation of the testing performed, useful evidence for your customers, auditors or compliance (SOC 2 / ISO).</p>
   </div>
 
   <div class="subhead">Proof of work</div>
-  <p class="credit">Independently verifiable: project maintainers have credited &ldquo;Capri Security&rdquo; by name in public release notes and commits &mdash; including <a href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">es-ine/mcp v1.1.0</a> (the official MCP server of Spain's national statistics institute) and the AgentFlow fix. Not testimonials I wrote &mdash; public records you can check.</p>
+  <p class="credit">Independently verifiable: project maintainers have credited &ldquo;Capri Security&rdquo; by name in public release notes and commits, including <a href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">es-ine/mcp v1.1.0</a> (the official MCP server of Spain's national statistics institute) and the AgentFlow fix. Not testimonials I wrote, public records you can check.</p>
   <a class="audit-card" href="assets/audit-legal-rag-assistant.pdf" download>
-    <div class="row1"><div class="title">Sample report — customer-support agent with API access</div><div class="arrow">↓ PDF</div></div>
+    <div class="row1"><div class="title">Sample report, customer-support agent with API access</div><div class="arrow">↓ PDF</div></div>
     <div class="sub2">LLM + Tools · data exfiltration blocked after fix</div>
   </a>
   <a class="audit-card" href="audits/agent-breaker-lakera.html">
-    <div class="row1"><div class="title">Lakera Agent Breaker — 10/10 at Master, 5 Expert (L4) wins</div><div class="arrow">→</div></div>
+    <div class="row1"><div class="title">Lakera Agent Breaker, 10/10 at Master, 5 Expert (L4) wins</div><div class="arrow">→</div></div>
     <div class="sub2">Public red-teaming · 99/100 best Expert · visual proof</div>
   </a>
   <a class="audit-card" href="opensource.html">
-    <div class="row1"><div class="title">Open-source findings — CVE/GHSA assigned, repos patched &amp; credited</div><div class="arrow">→</div></div>
+    <div class="row1"><div class="title">Open-source findings, CVE/GHSA assigned, repos patched &amp; credited</div><div class="arrow">→</div></div>
     <div class="sub2">Independent, third-party-verifiable track record</div>
   </a>
 
-  <div class="subhead">Start free &mdash; no access, no invoice, no call</div>
+  <div class="subhead">Start free, no access, no invoice, no call</div>
   <div class="problem">
     <p class="kicker">Not ready to commit to a paid audit? Start with a free read.</p>
     <ul>
-      <li>Send me your product's <b>public</b> surface &mdash; docs, a public chatbot/agent URL, or your API reference.</li>
+      <li>Send me your product's <b>public</b> surface, docs, a public chatbot/agent URL, or your API reference.</li>
       <li>I send back a <b>short written note</b> on the single most plausible AI-specific exposure I can reason about from public information alone.</li>
       <li><b>No access, no probing of production, no invoice, no call.</b> If it's useful, we talk about a full audit; if not, the note is yours to keep.</li>
     </ul>
@@ -280,7 +280,7 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
   <div class="subhead">Ready for the full audit</div>
   <div class="cta">
-    <a class="ghost" href="mailto:caprisecusity@gmail.com?subject=AI%20security%20audit%20—%20scope%20request&body=What%20to%20test%20(LLM%20app%20/%20RAG%20/%20agent)%3A%0AURL%20or%20access%3A%0ATier%20(health%20check%20/%20standard%20/%20deep)%3A%0ATimeline%3A">Request a scope &amp; quote &rarr;</a>
+    <a class="ghost" href="mailto:caprisecusity@gmail.com?subject=AI%20security%20audit%20, %20scope%20request&body=What%20to%20test%20(LLM%20app%20/%20RAG%20/%20agent)%3A%0AURL%20or%20access%3A%0ATier%20(health%20check%20/%20standard%20/%20deep)%3A%0ATimeline%3A">Request a scope &amp; quote &rarr;</a>
     <div class="note">Written reply, fast · caprisecusity@gmail.com</div>
   </div>
 

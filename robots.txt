@@ -1,4 +1,4 @@
-# Capri Security — all crawlers welcome, including AI search engines
+# Capri Security, all crawlers welcome, including AI search engines
 User-agent: *
 Allow: /
 
