@@ -72,8 +72,10 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 .audit-card .sub2{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:5px}
 
 .cta{margin-top:34px; text-align:center}
-.cta a{font-family:var(--font-mono); font-size:13.5px; font-weight:700; color:#060608; background:var(--accent); padding:12px 24px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent); transition:transform .15s ease, opacity .15s ease}
-.cta a:hover{transform:translateY(-2px); opacity:.92}
+.cta a{display:inline-flex; align-items:center; gap:9px; font-family:var(--font-mono); font-size:14px; font-weight:700; letter-spacing:.02em; color:#060608; background:linear-gradient(135deg, var(--accent), #ff6cb0); padding:14px 30px; border-radius:8px; border:1px solid transparent; text-decoration:none; box-shadow:0 8px 22px -8px color-mix(in srgb, var(--accent) 80%, transparent); transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+.cta a:hover{transform:translateY(-2px); box-shadow:0 12px 28px -8px color-mix(in srgb, var(--accent) 90%, transparent)}
+.cta a.ghost{background:transparent; color:var(--accent); border:1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:none}
+.cta a.ghost:hover{background:color-mix(in srgb, var(--accent) 12%, transparent); border-color:var(--accent); box-shadow:0 8px 22px -10px color-mix(in srgb, var(--accent) 60%, transparent)}
 .cta .note{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:12px}
 
 .problem{background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius:10px; padding:18px 18px 8px; margin-bottom:6px}
@@ -271,7 +273,7 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 
   <div class="subhead">Ready for the full audit</div>
   <div class="cta">
-    <a href="mailto:caprisecusity@gmail.com?subject=AI%20security%20audit%20—%20scope%20request&body=What%20to%20test%20(LLM%20app%20/%20RAG%20/%20agent)%3A%0AURL%20or%20access%3A%0ATier%20(health%20check%20/%20standard%20/%20deep)%3A%0ATimeline%3A">Request a scope &amp; quote</a>
+    <a class="ghost" href="mailto:caprisecusity@gmail.com?subject=AI%20security%20audit%20—%20scope%20request&body=What%20to%20test%20(LLM%20app%20/%20RAG%20/%20agent)%3A%0AURL%20or%20access%3A%0ATier%20(health%20check%20/%20standard%20/%20deep)%3A%0ATimeline%3A">Request a scope &amp; quote &rarr;</a>
     <div class="note">Written reply, fast · caprisecusity@gmail.com</div>
   </div>
 
