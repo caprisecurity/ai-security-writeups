@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Loaders → SSRF in AI Agents &middot; Capri</title>
+<meta name="description" content="How 'add a website to my knowledge base' becomes a read primitive into cloud metadata and internal networks — the SSRF pattern across 15 open-source AI products.">
+<style>
+:root{
+  --bg:#060608; --panel:#0e0e13; --border:#271a24;
+  --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e;
+  --faible:#39ffb0; --warn:#f5a623;
+  --font-sans:"Inter",-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(255,46,138,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,138,0.04) 1px,transparent 1px);
+  background-size:36px 36px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);text-decoration:none;margin-bottom:32px}
+.back:hover{color:var(--accent)}
+h1{font-size:26px;font-weight:800;margin:0 0 8px;letter-spacing:-0.02em}
+.sub{font-size:14px;color:var(--fg-muted);margin:0 0 10px;line-height:1.6;max-width:640px}
+.meta{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-muted);margin-bottom:36px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.chip{font-family:var(--font-mono);font-size:11.5px;font-weight:600;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));color:var(--accent);padding:5px 11px;border-radius:999px}
+.chip-green{background:color-mix(in srgb,var(--faible) 10%,transparent);border-color:color-mix(in srgb,var(--faible) 30%,transparent);color:var(--faible)}
+
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:40px 0 14px;border-bottom:1px solid var(--border);padding-bottom:8px}
+
+p{font-size:14px;line-height:1.75;color:var(--fg-muted);margin:0 0 16px}
+p strong{color:var(--fg)}
+code{color:var(--accent);font-family:var(--font-mono);font-size:12px}
+
+.code-block{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--font-mono);font-size:12.5px;line-height:1.65;overflow-x:auto;margin:0 0 20px;white-space:pre}
+.code-block code{color:inherit;font-size:inherit}
+.code-block .c{color:#5a4f63}
+.code-block .s{color:#39ffb0}
+.code-block .k{color:#ff2e8a}
+.code-block .v{color:#f5a623}
+.code-block .bad{background:color-mix(in srgb,#ff2e8a 12%,transparent);border-left:3px solid var(--accent);padding-left:12px;margin-left:-12px;display:block}
+.code-block .good{background:color-mix(in srgb,#39ffb0 8%,transparent);border-left:3px solid var(--faible);padding-left:12px;margin-left:-12px;display:block}
+
+.attack-flow{display:flex;flex-direction:column;gap:0;margin:0 0 24px}
+.step{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:4px;padding:2px 7px;flex:none;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-size:13.5px;font-weight:700;color:var(--fg);margin:0 0 4px}
+.step-desc{font-size:13px;color:var(--fg-muted);line-height:1.6;margin:0}
+
+.vuln-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.vuln-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.vuln-card .label{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--fg-muted);margin-bottom:5px}
+.vuln-card .value{font-size:13.5px;font-weight:700;color:var(--fg)}
+.vuln-card .value.red{color:var(--accent)}
+.vuln-card .value.green{color:var(--faible)}
+
+.fix-list{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px}
+.fix-list li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.6;color:var(--fg-muted)}
+.fix-list li strong{color:var(--fg)}
+.fix-num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--faible);background:color-mix(in srgb,var(--faible) 10%,transparent);border:1px solid color-mix(in srgb,var(--faible) 25%,transparent);border-radius:4px;padding:2px 7px;flex:none;margin-top:2px}
+
+.cases{display:flex;flex-direction:column;gap:0}
+.case{border-top:1px solid var(--border);padding:18px 0}
+.case:last-child{border-bottom:1px solid var(--border)}
+.case-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:12px}
+.case-name{font-size:14px;font-weight:700;color:var(--fg)}
+.case-badge{font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge-fixed{background:color-mix(in srgb,var(--faible) 12%,transparent);color:var(--faible);border:1px solid color-mix(in srgb,var(--faible) 30%,transparent)}
+.badge-pending{background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.case-desc{font-size:13px;color:var(--fg-muted);line-height:1.6;margin:0}
+.case-cwe{font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);margin-top:5px}
+
+.callout{background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:8px;padding:16px 18px;margin:0 0 24px}
+.callout p{margin:0;font-size:13.5px;line-height:1.65}
+.callout p strong{color:var(--accent)}
+
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer .cta{font-family:var(--font-mono);font-size:13px;font-weight:700;color:#060608;background:var(--accent);padding:10px 20px;border-radius:6px;text-decoration:none}
+footer .back-link{font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);text-decoration:none}
+footer .back-link:hover{color:var(--fg)}
+
+@media(max-width:520px){
+  .vuln-grid{grid-template-columns:1fr}
+  h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">&larr; home</a>
+
+  <h1>URL Loaders &rarr; SSRF in AI Agents</h1>
+  <p class="sub">How &ldquo;add a website to my knowledge base&rdquo; becomes a read primitive into your cloud metadata and internal network — and why it is the second most common unpatched flaw I find in open-source AI products.</p>
+  <div class="meta">Capri Security &middot; Research note &middot; 2026-12-17 &middot; 15 real-world cases</div>
+
+  <div class="chips">
+    <span class="chip">SSRF</span>
+    <span class="chip">CWE-918</span>
+    <span class="chip">Cloud IMDS</span>
+    <span class="chip-green chip">15 cases disclosed 2026-11/12</span>
+  </div>
+
+  <div class="section-label">The Core Problem</div>
+  <p>Almost every RAG product and agent ships the same feature: <strong>&ldquo;paste a URL and I&rsquo;ll ingest the page.&rdquo;</strong> A document loader, a website scraper, a sitemap crawler, an &ldquo;import from link&rdquo; button. Under the hood it is one line — <code>fetch(url)</code>, <code>requests.get(url)</code>, <code>page.goto(url)</code> — and that request runs <strong>server-side</strong>, from inside the product&rsquo;s own network.</p>
+  <p>The URL is attacker-controlled. The fetch is not. That gap is a classic <strong>Server-Side Request Forgery</strong>: the attacker doesn&rsquo;t reach the target, they make <em>your server</em> reach it — including <code>169.254.169.254</code> (cloud instance metadata), <code>127.0.0.1</code>, and internal-only services that were never meant to face the internet.</p>
+  <p>In an AI product it is worse than a generic SSRF, because of a second trait almost unique to RAG: <strong>the fetched body is read back verbatim through the chatbot.</strong> The page you ingested becomes retrieval context the model repeats on request. So the SSRF isn&rsquo;t blind — it comes with a built-in exfiltration channel. The attacker fetches the metadata endpoint, then simply asks their own bot what it just &ldquo;learned.&rdquo;</p>
+
+  <div class="callout">
+    <p><strong>Why it matters for your product:</strong> A user who can self-register and paste one URL can read your cloud IAM credentials and pivot into your internal network — then read the response back in plain text through the assistant. No exploit toolkit, no memory corruption. Just a text box that accepts a link.</p>
+  </div>
+
+  <div class="section-label">The Attack in 4 Steps</div>
+  <div class="attack-flow">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-body">
+        <div class="step-title">Attacker reaches the ingestion endpoint</div>
+        <p class="step-desc">Open self-registration, a free workspace, or any authenticated-but-low-privilege role. The only requirement is access to the &ldquo;add a website / import URL&rdquo; feature — which is usually a core, un-gated part of the product.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-body">
+        <div class="step-title">They submit an internal URL instead of a web page</div>
+        <p class="step-desc">Example: <code>http://169.254.169.254/latest/meta-data/iam/security-credentials/</code>, <code>http://127.0.0.1:6379/</code>, or an internal hostname. A syntactic validator like <code>z.string().url()</code> accepts it — it checks the shape, not the destination.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-body">
+        <div class="step-title">The server fetches it with no egress guard</div>
+        <p class="step-desc">The loader resolves the host and connects, often with redirects followed by default (<code>redirect: "follow"</code>) and no content-type gate. The metadata body is chunked and stored as the attacker&rsquo;s RAG corpus.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <div class="step-body">
+        <div class="step-title">They read the response back through their own bot</div>
+        <p class="step-desc">Retrieval pulls the ingested chunks into the prompt; the model repeats them. The attacker asks &ldquo;summarize the document I just added&rdquo; and gets the IAM credentials or internal response in plain text. Blind SSRF becomes a full read primitive.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Vulnerable vs. Fixed Code</div>
+
+  <div class="code-block"><span class="c">// VULNERABLE — syntactic URL check, then a raw server-side fetch</span>
+<span class="bad">const schema = z.object({ url: z.string().url() });  <span class="c">// shape only, NOT a boundary</span>
+
+async function extractUrlText(url) {
+  const res = await fetch(url, {                      <span class="c">// redirect: "follow" by default</span>
+    signal: AbortSignal.timeout(15000),
+  });
+  return await res.text();                            <span class="c">// body → RAG corpus → read back</span>
+}</span></div>
+
+  <div class="code-block"><span class="c"># VULNERABLE — same pattern in Python loaders</span>
+<span class="bad">def fetch_page(url):                 <span class="c"># url is user-supplied</span>
+    r = requests.get(url, timeout=15)   <span class="c"># no IP check, follows redirects</span>
+    return r.text</span></div>
+
+  <div class="code-block"><span class="c">// FIXED — resolve, reject internal ranges, pin the IP, re-check every hop</span>
+<span class="good">import { lookup } from "node:dns/promises";
+import ipaddr from "ipaddr.js";
+
+function assertPublic(ip) {
+  const addr = ipaddr.process(ip);                    <span class="c">// unmaps ::ffff:IPv4</span>
+  const range = addr.range();                         <span class="c">// private | loopback | linkLocal | ...</span>
+  if (range !== "unicast") throw new Error("blocked range: " + range);
+  <span class="c">// also block 169.254.169.254 (IMDS) and 100.64/10 (CGNAT) explicitly</span>
+}
+
+async function safeFetch(url, hops = 0) {
+  if (hops > 3) throw new Error("too many redirects");
+  const u = new URL(url);
+  const { address } = await lookup(u.hostname);       <span class="c">// resolve ONCE</span>
+  assertPublic(address);                              <span class="c">// validate the resolved IP</span>
+  const res = await fetch(`${u.protocol}//${address}${u.pathname}${u.search}`, {
+    headers: { Host: u.host },                         <span class="c">// pin IP, preserve Host/SNI</span>
+    redirect: "manual",                                <span class="c">// never auto-follow</span>
+  });
+  if (res.status >= 300 && res.status < 400)           <span class="c">// re-validate EACH redirect</span>
+    return safeFetch(res.headers.get("location"), hops + 1);
+  return res;
+}</span></div>
+
+  <p>The fix is <strong>not</strong> a blocklist of bad hostnames — DNS rebinding defeats that in one TTL. The control that holds: <strong>resolve the host, validate the resolved IP against private / loopback / link-local / metadata / CGNAT ranges, then pin the connection to that exact IP</strong> (while preserving <code>Host</code>/SNI) so the address can&rsquo;t change between check and connect — and re-run the whole check on every redirect hop. A syntactic <code>url()</code> parser is a shape check, never a security boundary.</p>
+
+  <div class="section-label">Why This Pattern Is So Common</div>
+  <div class="vuln-grid">
+    <div class="vuln-card">
+      <div class="label">Root cause</div>
+      <div class="value red">URL is a feature, guard is an afterthought</div>
+    </div>
+    <div class="vuln-card">
+      <div class="label">Why it hides</div>
+      <div class="value red">Looks like a normal outbound fetch</div>
+    </div>
+    <div class="vuln-card">
+      <div class="label">Fix complexity</div>
+      <div class="value">Non-trivial — IP-pin + redirect re-check</div>
+    </div>
+    <div class="vuln-card">
+      <div class="label">AI-specific amplifier</div>
+      <div class="value red">RAG reads the body back = exfil built in</div>
+    </div>
+  </div>
+
+  <p>No popular loader library ships a safe-by-default fetch. LangChain&rsquo;s <code>WebBaseLoader</code>, LlamaIndex&rsquo;s URL readers, raw <code>requests</code>/<code>httpx</code>/<code>fetch</code>, headless <code>page.goto()</code> — every one of them will happily request <code>169.254.169.254</code> if you pass it. The developer carries the full burden of egress filtering, and most &ldquo;ingest a website&rdquo; tutorials never mention it.</p>
+
+  <div class="section-label">3 Mitigations (Layered Defense)</div>
+  <ul class="fix-list">
+    <li>
+      <span class="fix-num">1</span>
+      <div><strong>Validate the resolved IP, not the string (required):</strong> Resolve the hostname, reject private, loopback, link-local (<code>169.254/16</code>), reserved, metadata and CGNAT (<code>100.64/10</code>) ranges, and unmap IPv4-mapped IPv6. A <code>url()</code> schema check is not an SSRF control.</div>
+    </li>
+    <li>
+      <span class="fix-num">2</span>
+      <div><strong>Pin the connection and re-check redirects (required):</strong> Connect to the exact validated IP while preserving <code>Host</code>/SNI, so DNS can&rsquo;t rebind between check and connect. Set <code>redirect: "manual"</code> and run the full validation again on every hop. This is what actually closes the hole — a blocklist alone does not.</div>
+    </li>
+    <li>
+      <span class="fix-num">3</span>
+      <div><strong>Contain the blast radius (defense in depth):</strong> Gate on content-type before ingesting, run outbound fetches through an egress proxy / allowlist, give the fetcher no instance-metadata access (IMDSv2 hop-limit 1, or deny the route), and avoid replaying raw fetched bodies verbatim back to the user through the model.</div>
+    </li>
+  </ul>
+
+  <div class="section-label">Real Cases — a representative sample (8 of 15 disclosed)</div>
+  <p>All found in open-source AI products between Nov and Dec 2026. Reported under 90-day coordinated disclosure; project names are withheld while fixes are pending.</p>
+  <div class="cases">
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">RAG workspace SaaS — IMDS reachable via URL ingestion</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">Open self-registration makes the registrant a workspace admin; <code>POST /documents/url</code> fetches any URL with no guard and stores the body as RAG corpus, read back verbatim through the bot. A <code>z.string().url()</code> schema was the only check. Full cloud-IAM read primitive.</p>
+      <div class="case-cwe">CWE-918 &middot; unguarded fetch + verbatim RAG readback</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">AI receptionist platform — website scraper</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">A &ldquo;scan my website&rdquo; onboarding step calls <code>requests.get()</code> on the submitted domain server-side with no private-range check, reachable before any paid tier.</p>
+      <div class="case-cwe">CWE-918 &middot; onboarding web-scraper SSRF</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">Chat-API crawler — httpx.get, admin check missing</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">The crawler endpoint fetches arbitrary URLs with <code>httpx.get()</code> and the intended admin gate was not enforced on the route, so any caller could drive the server-side fetch.</p>
+      <div class="case-cwe">CWE-918 &middot; crawler + broken access control</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">Agent-factory web loader</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">A document loader&rsquo;s <code>_fetch_with_requests()</code> had an <code>_is_safe_url</code> helper that only pattern-matched the hostname string — trivially bypassed by DNS rebinding and IPv4-mapped IPv6.</p>
+      <div class="case-cwe">CWE-918 &middot; string-match guard, no IP pin</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">Knowledge-base crawler — Playwright page.goto</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">A headless-browser crawler navigates <code>page.goto(seed)</code> plus every URL parsed from the sitemap, with no egress restriction — SSRF through both the seed and the sitemap entries.</p>
+      <div class="case-cwe">CWE-918 &middot; headless-browser SSRF via seed + sitemap</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">Chatbot builder — scraper + headless navigation</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">Both a <code>session.get()</code> scraper and a Playwright <code>page.goto()</code> path accept user URLs with no IP validation on either, in a self-serve chatbot-building product.</p>
+      <div class="case-cwe">CWE-918 &middot; dual unguarded fetch paths</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">RAG chatbot platform — async SSRF guard bypass</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">This one <em>had</em> a guard — <code>validate_async()</code> in <code>ssrf_guard.py</code> — but it validated the hostname, then a separate code path re-resolved and connected, leaving a check-to-connect gap (TOCTOU / rebinding). A guard that doesn&rsquo;t pin the IP is not a guard.</p>
+      <div class="case-cwe">CWE-918 &middot; TOCTOU between validation and connect</div>
+    </div>
+    <div class="case">
+      <div class="case-header">
+        <span class="case-name">Open-source RAG ingestion services (×2)</span>
+        <span class="case-badge badge-pending">Disclosure sent</span>
+      </div>
+      <p class="case-desc">Two widely-used self-hostable RAG back-ends expose URL-ingestion endpoints that fetch server-side with no egress filtering — the same pattern, shipped as reusable infrastructure others build on.</p>
+      <div class="case-cwe">CWE-918 &middot; reusable ingestion back-ends</div>
+    </div>
+  </div>
+
+  <div class="section-label">Is Your Agent Vulnerable?</div>
+  <p>Search your codebase for a server-side fetch whose URL is ultimately user-supplied:</p>
+  <div class="code-block"><span class="c"># Red flags — any of these on a user-controlled URL:</span>
+<span class="v">fetch</span>(url)                 <span class="c"># JS/TS, redirect: "follow" by default</span>
+<span class="v">requests</span>.get(url)         <span class="c"># Python</span>
+<span class="v">httpx</span>.get(url)            <span class="c"># Python async</span>
+<span class="v">aiohttp</span>.request(url)
+<span class="v">page</span>.goto(url)            <span class="c"># Playwright / Puppeteer</span>
+<span class="v">urllib</span>.request.urlopen(url)
+
+<span class="c"># And the false sense of safety:</span>
+z.string().<span class="s">url</span>()              <span class="c"># shape check — NOT an SSRF boundary</span></div>
+
+  <p>If the URL reaches one of these from an endpoint, an upload, a &ldquo;import from link&rdquo; field, or a retrieval pipeline, and there is no <strong>resolved-IP validation + IP-pinned connection + per-redirect re-check</strong>, you have an SSRF surface — and if the body is read back through the model, it is a non-blind one. <strong>The boundary test is simple:</strong> can an untrusted, external actor choose that URL? If yes, the fetch needs a real egress guard, not a parser.</p>
+
+  <footer>
+    <a class="cta" href="audit.html">Discuss an audit &rarr;</a>
+    <a class="back-link" href="index.html">&larr; back to home</a>
+  </footer>
+
+</div>
+</body>
+</html>
