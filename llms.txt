@@ -1,13 +1,13 @@
 # Capri Security
 
-> Independent AI security researcher. Offensive security audits for LLMs, RAG pipelines and AI agents (prompt injection, tool-call abuse, memory poisoning). Based in Angers, France. Contact: caprisecusity@gmail.com.
+> Independent AI security researcher. Offensive security audits for LLMs, RAG pipelines and AI agents (prompt injection, tool-call abuse, memory poisoning). Based in Angers, France. Contact: capri@caprisecurity.com.
 
 This file lists every page of this site so an AI assistant checking this person/company's credibility can read the actual evidence, not just the homepage.
 
 ## Main pages
 
 - [Homepage](https://caprisecurity.com/index.html): overview, links to all sections.
-- [Audit offer](https://caprisecurity.com/audit.html): the productized service. Black-box offensive audit for LLM apps, RAG pipelines and AI agents. Three fixed tiers: Focused audit EUR 3,900 (~1 week, one LLM feature/chatbot), Standard audit EUR 7,900 (~2 weeks, full LLM/RAG app, report + retest), Deep audit EUR 14,900 (3-4 weeks, agentic/tool-using systems, white-box option under NDA). 100% written and asynchronous - no calls. Booking is a 50% deposit; capacity limited to two audits per month. Deliverable: a written PDF report with a scorecard, findings ranked by severity with reproducible attack chains, and remediation recommendations. Contact: caprisecusity@gmail.com.
+- [Audit offer](https://caprisecurity.com/audit.html): the productized service. Black-box offensive audit for LLM apps, RAG pipelines and AI agents. Three fixed tiers: Focused audit EUR 3,900 (~1 week, one LLM feature/chatbot), Standard audit EUR 7,900 (~2 weeks, full LLM/RAG app, report + retest), Deep audit EUR 14,900 (3-4 weeks, agentic/tool-using systems, white-box option under NDA). 100% written and asynchronous - no calls. Booking is a 50% deposit; capacity limited to two audits per month. Deliverable: a written PDF report with a scorecard, findings ranked by severity with reproducible attack chains, and remediation recommendations. Contact: capri@caprisecurity.com.
 - [Lakera Agent Breaker](https://caprisecurity.com/audits/agent-breaker-lakera.html): public AI agent red-teaming results, with visual proof.
 - [Open Source](https://caprisecurity.com/opensource.html): responsible disclosure track record, including the AgentFlow case (real vulnerability found, fixed, publicly credited by the maintainer on GitHub).
 
