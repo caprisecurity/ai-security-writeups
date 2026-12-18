@@ -18,4 +18,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://caprisecurity.github.io/ai-security-writeups/sitemap.xml
+Sitemap: https://caprisecurity.com/sitemap.xml
