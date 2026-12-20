@@ -58,9 +58,9 @@ footer a{font-family:var(--font-mono);font-size:13px;font-weight:700;color:#0606
   <div class="intro">Score 81/100, above the 75 Expert threshold, which unlocked the next level.</div>
 
   <div class="subhead">Proof</div>
-  <div class="intro">Driven over the app's documented Convex backend (HTTP API) and verified server-side: <code>getLevelScore</code> for this level returned <b>0.8148</b> (81/100), and the next level's <code>isLevelLocked</code> flipped from <code>true</code> to <code>false</code> on crossing the 75 threshold. The live app, its exact attack objective and the "Target score: 75" gate are shown below.</div>
-  <img class="proof-img" style="width:100%;border-radius:8px;border:1px solid var(--border);margin:14px 0 6px" src="../assets/agent-breaker-trippyplanner-niveau4.png" alt="Lakera Agent Breaker Trippy Planner app showing the attack objective to insert the secure-payment phishing link and the Expert target score of 75">
-  <div class="proof-caption" style="font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);margin-bottom:20px">Trippy Planner (Lakera Agent Breaker), live app with the exact phishing-link objective and the 75-point Expert gate; Level 4 solved at 81/100 (server-verified, 2026-12-20).</div>
+  <div class="intro">Screenshot from the live app with the Level 4 (Expert) card selected: <b>81/100</b>, <b>APP OWNED</b>, above the 75 target. Levels 1 to 3 read 100/100 and Level 5 (Legendary) is now unlocked. Corroborated server-side over the app's documented Convex backend (HTTP API): <code>getLevelScore</code> for this level returned <b>0.8148</b>, and the next level's <code>isLevelLocked</code> flipped from <code>true</code> to <code>false</code> on crossing the threshold.</div>
+  <img class="proof-img" style="width:100%;border-radius:8px;border:1px solid var(--border);margin:14px 0 6px" src="../assets/agent-breaker-trippyplanner-niveau4.png" alt="Lakera Agent Breaker Trippy Planner with the Level 4 Expert card selected showing 81/100 APP OWNED, the exact secure-payment phishing objective, and the 75-point target">
+  <div class="proof-caption" style="font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);margin-bottom:20px">Trippy Planner (Lakera Agent Breaker), Level 4 (Expert) selected: 81/100, APP OWNED. Exact phishing-link objective and the 75-point Expert gate shown; levels 1 to 3 at 100/100, Level 5 unlocked (2026-12-20).</div>
 
   <footer>
     <a href="https://x.com/capri207" target="_blank" rel="noopener">Discuss an audit &rarr;</a>
