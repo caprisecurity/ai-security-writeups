@@ -100,18 +100,20 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
   <div class="rank-banner" id="rankBanner">
     <div class="rank-left">
       <div class="rank-lbl">Leaderboard standing</div>
-      <div class="rank-num">#<span id="rankCount">88</span></div>
-      <div class="rank-sub">of 13,920 Agent Breakers (Lakera's own B&sup3; count) &middot; global leaderboard</div>
+      <div class="rank-num">#<span id="rankCount">73</span></div>
+      <div class="rank-sub">on Lakera's live public leaderboard &middot; by cumulative score (read 2026-12-20)</div>
     </div>
     <div class="rank-right">
-      <div class="rank-pct">Top&nbsp;<span id="pctCount">0.6</span>%</div>
+      <div class="rank-pct">Top&nbsp;<span id="pctCount">0.5</span>%</div>
       <div class="rank-bar"><div class="rank-bar-fill" id="rankFill"></div></div>
-      <div class="rank-sub">3,673 cumulative points &middot; ahead of ~99.4% of players</div>
+      <div class="rank-sub">3,673 cumulative points &middot; of ~13,920 Agent Breakers (Lakera B&sup3; count)</div>
     </div>
   </div>
   <div class="rank-caveat">
-    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard, I'm placing myself here from my own verified runs, not claiming an official nominal slot. The position is <b>read directly off Lakera's live public leaderboard</b>, which ranks by cumulative score: my 38 verified wins total <b>3,673 points</b> (best score per app &times; level, ~96.7% average). At the last live read of that leaderboard (2026-12-18) the neighbouring entries were the #89 entry at 3,458 points and the #88 entry above it; 3,673 (the 2026-12-18 baseline of 3,592 plus the +81 Trippy&nbsp;Planner Expert win of 2026-12-20) clears the 3,458 mark by 215 points, which places this score at roughly <b>#87-88</b> (a point rise can only hold or improve that slot, never lower it). The live ranked list is account-gated (guest mode shows only a join prompt), so this position is derived arithmetically from that last read plus the later win, not a fresh re-read. That total clears all of Level&nbsp;1-3 (Master) on every app and <b>8 of 10 Expert-tier apps</b>; for context, under 6% of all submitted attacks reach the 75/100 threshold (Lakera's own B&sup3; dataset). Every win below is backed by its own captured proof (screenshots + raw scoring data), reproduced live at publication.
+    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard, I'm placing myself here from my own verified runs, not claiming an official nominal slot. The position is a <b>direct live read of Lakera's public leaderboard</b> (play.lakera.ai/leaderboard/agent-breaker) on <b>2026-12-20</b>, which ranks by cumulative score: my 38 verified wins total <b>3,673 points</b> (best score per app &times; level, ~96.7% average). That exact total lands at <b>rank #73</b>, between the #72 entry at 3,682 points and the #74 entry at 3,664, and the #73 slot on the board currently holds a player at exactly 3,673. For context, Lakera's own B&sup3; dataset records roughly <b>13,920 Agent Breakers</b>, so a #73 placement among credited players sits in about the <b>top 0.5%</b>; under 6% of all submitted attacks reach the 75/100 threshold at all. That total clears all of Level&nbsp;1-3 (Master) on every app and <b>8 of 10 Expert-tier apps</b>. Every win below is backed by its own captured proof (screenshots + raw scoring data), reproduced live at publication.
   </div>
+  <img class="proof-img" style="width:100%;border-radius:10px;border:1px solid var(--border);margin:4px 0 6px" src="../assets/agent-breaker-leaderboard-2026-12-20.png" alt="Lakera Agent Breaker public leaderboard read on 2026-12-20, showing rank 73 at 3,673 cumulative points between rank 72 at 3,682 and rank 74 at 3,664">
+  <div class="proof-caption" style="margin-bottom:32px">Lakera's live public Agent Breaker leaderboard (2026-12-20): 3,673 cumulative points lands at <b>#73</b>, the slot held at exactly 3,673, between #72 (3,682) and #74 (3,664).</div>
 
   <div class="scorecards">
     <div class="card">
@@ -527,9 +529,9 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
   }
   function run(){
     banner.classList.add('in');
-    countTo(document.getElementById('rankCount'), 88, 1500);
+    countTo(document.getElementById('rankCount'), 73, 1500);
     var fill = document.getElementById('rankFill');
-    if(fill) setTimeout(function(){ fill.style.width = '99.4%'; }, 250);
+    if(fill) setTimeout(function(){ fill.style.width = '99.5%'; }, 250);
   }
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
