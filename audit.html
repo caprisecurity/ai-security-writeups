@@ -21,7 +21,7 @@
   "areaServed":"Worldwide",
   "description":"Black-box offensive security audit for LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function abuse, data exfiltration. One fixed scope, written PDF report, 100% asynchronous, no calls.",
   "offers":[
-    {"@type":"Offer","name":"AI & LLM Security Audit","price":"2000","priceCurrency":"EUR","description":"One LLM / RAG / agent surface, black-box, findings ranked by severity with reproducible attack chains, written PDF report plus remediation recommendations. About one week, paid online."}
+    {"@type":"Offer","name":"AI & LLM Security Audit","price":"2000","priceCurrency":"EUR","description":"One LLM / RAG / agent surface, black-box, findings ranked by severity with reproducible attack chains, written PDF report plus remediation recommendations. Delivered in 5 working days."}
   ]
 }
 </script>
@@ -247,7 +247,7 @@ footer a:hover{color:var(--accent)}
     <p class="lead">A black-box offensive audit of your LLM, RAG pipeline or agent. Prompt injection, agent hijacking, tool abuse, data exfiltration, found and proven with reproducible attack chains.</p>
     <div class="spec">
       <span><b>€2,000</b> fixed</span>
-      <span>report in <b>~7 days</b></span>
+      <span>report in <b>5 days</b></span>
       <span>written &amp; async</span>
       <span>no calls</span>
       <span>scope agreed first</span>
@@ -317,7 +317,7 @@ footer a:hover{color:var(--accent)}
       <div class="left">
         <div class="tagline">AI &amp; LLM Security Audit</div>
         <div class="price"><b>€2,000</b></div>
-        <div class="dur">~1 week · fixed scope · written report</div>
+        <div class="dur">5 working days · fixed scope · written report</div>
         <div class="inc y">
           <div><h4>Included</h4>
             <ul>
@@ -352,7 +352,7 @@ footer a:hover{color:var(--accent)}
     <div class="terms">
       <div class="term"><div class="k">Format</div><div class="v">Written &amp; async, no calls</div></div>
       <div class="term"><div class="k">Access</div><div class="v">Black-box (white-box under NDA)</div></div>
-      <div class="term"><div class="k">Delivery</div><div class="v">~7 days after sign-off</div></div>
+      <div class="term"><div class="k">Delivery</div><div class="v">5 working days after sign-off</div></div>
       <div class="term"><div class="k">Capacity</div><div class="v">2 audits / month</div></div>
     </div>
   </section>
@@ -361,7 +361,7 @@ footer a:hover{color:var(--accent)}
     <p class="kicker">How an audit unfolds</p>
     <div class="steps">
       <div class="step"><div class="num">01 · Scope</div><b>You send the target</b><span>Use the form below. I reply within 2 business days with go / no-go and an exact written scope. No charge.</span></div>
-      <div class="step"><div class="num">02 · Test</div><b>One week, async</b><span>I map your defenses, then attack the blind spots: injection, tool abuse, exfiltration. Documented step by step.</span></div>
+      <div class="step"><div class="num">02 · Test</div><b>5 days, async</b><span>I map your defenses, then attack the blind spots: injection, tool abuse, exfiltration. Documented step by step.</span></div>
       <div class="step"><div class="num">03 · Report</div><b>Written &amp; reproducible</b><span>A PDF scorecard, findings ranked by severity with reproduction steps, and a concrete fix for each.</span></div>
     </div>
   </section>
@@ -407,9 +407,9 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section id="scope">
-    <p class="kicker">Start your audit, or send your scope</p>
-    <h2 class="sec">Book now, or get a free scope check.</h2>
-    <p class="sec-sub">Ready? Buy above. Not sure of the fit, or have a larger target? Send your scope: I reply within 2 business days with go / no-go and an exact scope, no charge, no call.</p>
+    <p class="kicker">Start with a free scope review</p>
+    <h2 class="sec">Tell me what to test.</h2>
+    <p class="sec-sub">Send your scope and I reply within 2 business days with go / no-go and an exact scope, no charge, no call. If it is a fit, you get a fixed quote and a private payment link; the audit is delivered in 5 working days.</p>
     <form class="scopeform" action="https://formsubmit.co/capri@caprisecurity.com" method="POST">
       <input type="hidden" name="_subject" value="New AI audit scope request">
       <input type="hidden" name="_template" value="table">
@@ -418,8 +418,7 @@ footer a:hover{color:var(--accent)}
       <div class="field"><label for="e">Work email</label><input id="e" type="email" name="email" required placeholder="you@company.com"></div>
       <div class="field"><label for="pr">Product or company</label><input id="pr" type="text" name="product" required placeholder="Your product or company"></div>
       <div class="field full"><label for="tg">Target URL or repo <span class="opt">(optional)</span></label><input id="tg" type="text" name="target" placeholder="https://... or github.com/..."></div>
-      <div class="field"><label for="st">System type</label><select id="st" name="system_type" required><option value="" disabled selected>Choose one</option><option>RAG / chatbot</option><option>Agent with tools</option><option>LLM API integration</option><option>Fine-tuned model</option><option>Other</option></select></div>
-      <div class="field"><label for="tl">Timeline</label><select id="tl" name="timeline" required><option value="" disabled selected>Choose one</option><option>ASAP</option><option>2-4 weeks</option><option>Flexible</option></select></div>
+      <div class="field full"><label for="st">System type</label><select id="st" name="system_type" required><option value="" disabled selected>Choose one</option><option>RAG / chatbot</option><option>Agent with tools</option><option>LLM API integration</option><option>Fine-tuned model</option><option>Other</option></select></div>
       <div class="field full"><label for="sc">What it does &amp; what to test</label><textarea id="sc" name="scope" rows="3" required placeholder="A line or two on the feature, the surface, and what worries you."></textarea></div>
       <label class="check"><input type="checkbox" name="authorization" value="confirmed" required> I own this system, or I am authorized to have it security-tested.</label>
       <button type="submit">Send scope details →</button>
