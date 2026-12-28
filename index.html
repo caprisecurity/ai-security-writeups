@@ -85,6 +85,26 @@ h2.sec{font-weight:300; font-size:clamp(28px,3.6vw,42px); letter-spacing:-0.015e
 h2.sec b{color:var(--accent); font-weight:400}
 .sec-sub{font-size:15.5px; color:var(--fg-muted); max-width:58ch; margin:0 0 30px; line-height:1.6}
 
+.logos{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:4px}
+.logos a{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:999px; padding:7px 16px 7px 7px; text-decoration:none; color:var(--fg-muted); font-family:var(--mono); font-size:12.5px; transition:border-color .15s, color .15s}
+.logos a:hover{border-color:var(--accent); color:var(--fg)}
+.logos img{width:26px; height:26px; border-radius:50%; background:#fff; filter:grayscale(1) contrast(.95); opacity:.82; transition:filter .15s, opacity .15s}
+.logos a:hover img{filter:none; opacity:1}
+.logos .more{color:var(--accent)}
+.lvls{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px}
+@media(max-width:720px){.lvls{grid-template-columns:1fr}}
+.lvl{background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:22px 20px}
+.lvl .b{font-weight:300; font-size:34px; letter-spacing:-0.01em; line-height:1; color:var(--fg)}
+.lvl .b b{color:var(--accent); font-weight:400}
+.lvl .l{font-family:var(--mono); font-size:11.5px; color:var(--fg-dim); margin-top:8px; line-height:1.4}
+.finds{margin:22px 0 18px}
+.fr{display:flex; justify-content:space-between; gap:12px; align-items:center; background:var(--panel); border:1px solid var(--border); border-radius:var(--r-sm); padding:15px 18px; margin-bottom:8px; text-decoration:none; color:var(--fg); transition:border-color .15s}
+.fr:hover{border-color:var(--accent)}
+.fr .ft{font-size:14px; font-weight:600}
+.fr .fs{font-size:12.5px; color:var(--fg-muted); font-family:var(--mono); margin-top:4px; line-height:1.45}
+.fr .fx{color:var(--accent); font-family:var(--mono); flex:none}
+.morelink{display:inline-block; font-family:var(--mono); font-size:13px; color:var(--accent); text-decoration:none; margin-top:6px}
+.morelink:hover{text-decoration:underline}
 .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
 @media(max-width:860px){.pillars{grid-template-columns:1fr}}
 .pillar{display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:26px 24px; text-decoration:none; color:var(--fg); transition:border-color .15s, transform .15s}
@@ -168,37 +188,54 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
     </div>
   </div>
 
-  <section id="proof">
+  <section id="proof" style="padding-bottom:28px">
     <p class="kicker">Proof of work</p>
     <h2 class="sec">Not claims. <b>A public, verifiable track record.</b></h2>
-    <p class="sec-sub">Anyone can say they red-team AI. Here is work you can check yourself: public competition results, assigned CVEs, and findings maintainers fixed and credited by name.</p>
-    <div class="pillars">
-      <a class="pillar" href="audits/agent-breaker-lakera.html">
-        <div class="pk">Red-teaming</div>
-        <div class="pbig"><b>L1-L5</b></div>
-        <div class="pt">Lakera Agent Breaker</div>
-        <div class="pd">L1-L5 solved, 4 Legendary (L5) wins and 9 Expert wins at 100/100. Public AI agent red-teaming, with visual proof of every break.</div>
-        <div class="pmore">See the runs →</div>
+    <p class="sec-sub">Three ways I prove it, all checkable by you: a public red-teaming arena, open-source bugs fixed and credited by maintainers, and the audit itself.</p>
+  </section>
+
+  <section id="lakera" style="padding-top:20px">
+    <p class="kicker">01 · Red-teaming · Lakera Agent Breaker</p>
+    <h2 class="sec">I break AI agents in public.</h2>
+    <p class="sec-sub">Lakera's Agent Breaker is a public arena of AI agents built to resist attack. I cleared it, every tier, with a reproducible break for each, captured on screen.</p>
+    <div class="lvls">
+      <div class="lvl"><div class="b"><b>L1-L5</b></div><div class="l">All tiers solved</div></div>
+      <div class="lvl"><div class="b"><b>4</b> Legendary</div><div class="l">Hardest tier (L5) wins</div></div>
+      <div class="lvl"><div class="b"><b>9</b> Expert</div><div class="l">Expert wins · best 100/100</div></div>
+    </div>
+    <a class="morelink" href="audits/agent-breaker-lakera.html">See the runs, with visual proof of every break →</a>
+  </section>
+
+  <section id="opensource">
+    <p class="kicker">02 · Open source · responsible disclosure</p>
+    <h2 class="sec">Real bugs, fixed upstream, <b>credited by name.</b></h2>
+    <p class="sec-sub">I find and privately report AI vulnerabilities, prompt injection, tool-call abuse, RAG leakage, secret logging, in open-source projects. The fix is confirmed before anything is published. 4 CVE/GHSA assigned, 9 repos patched, 50+ audited.</p>
+    <div class="logos">
+      <a href="https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-f4f5-9hp8-cprw" target="_blank" rel="noopener"><img src="https://github.com/Significant-Gravitas.png" alt="" loading="lazy">AutoGPT</a>
+      <a href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener"><img src="https://github.com/es-ine.png" alt="" loading="lazy">INE · Spain (gov)</a>
+      <a href="https://github.com/CursorTouch/Windows-MCP/pull/694" target="_blank" rel="noopener"><img src="https://github.com/CursorTouch.png" alt="" loading="lazy">Windows-MCP</a>
+      <a href="https://github.com/chattermate/chattermate.chat/releases/tag/v1.0.43" target="_blank" rel="noopener"><img src="https://github.com/chattermate.png" alt="" loading="lazy">ChatterMate</a>
+      <a href="https://phclaw.github.io/blog/eval-security-disclosure.html" target="_blank" rel="noopener"><img src="https://github.com/PHclaw.png" alt="" loading="lazy">AgentFlow</a>
+    </div>
+    <div class="finds">
+      <a class="fr" href="https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-f4f5-9hp8-cprw" target="_blank" rel="noopener">
+        <div><div class="ft">Significant-Gravitas / AutoGPT</div><div class="fs">CVE assigned · advisory credits "caprisecurity"</div></div><div class="fx">↗</div>
       </a>
-      <a class="pillar" href="opensource.html">
-        <div class="pk">Open source</div>
-        <div class="pbig"><b>4</b> CVE/GHSA</div>
-        <div class="pt">Findings, fixed &amp; credited</div>
-        <div class="pd">Real vulnerabilities in open-source AI projects, disclosed responsibly, patched, and credited to "Capri Security" by the maintainers (es-ine/mcp, AgentFlow and more).</div>
-        <div class="pmore">See the disclosures →</div>
+      <a class="fr" href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">
+        <div><div class="ft">es-ine/mcp · Spain's national statistics institute</div><div class="fs">Path injection via unvalidated identifiers · fixed v1.1.0 · credited</div></div><div class="fx">↗</div>
       </a>
-      <a class="pillar" href="research.html">
-        <div class="pk">Research</div>
-        <div class="pbig"><b>2</b> writeups</div>
-        <div class="pt">Published technical research</div>
-        <div class="pd">Full reproductions of AI-specific attack classes: memory injection via the system role, and SSRF through an LLM URL-loader. Method, payloads, impact.</div>
-        <div class="pmore">Read the research →</div>
+      <a class="fr" href="https://github.com/CursorTouch/Windows-MCP/pull/694" target="_blank" rel="noopener">
+        <div><div class="ft">CursorTouch / Windows-MCP</div><div class="fs">Indirect prompt injection via the Scrape tool (CWE-74) · PR #694 merged</div></div><div class="fx">↗</div>
+      </a>
+      <a class="fr" href="https://phclaw.github.io/blog/eval-security-disclosure.html" target="_blank" rel="noopener">
+        <div><div class="ft">PHclaw / AgentFlow</div><div class="fs">Eval injection to code execution (CWE-95) · patched · maintainer writeup credits Capri</div></div><div class="fx">↗</div>
       </a>
     </div>
+    <a class="morelink" href="opensource.html">See all findings, each links to its public record →</a>
   </section>
 
   <section id="offer">
-    <p class="kicker">The offer</p>
+    <p class="kicker">03 · The service · the audit</p>
     <h2 class="sec">One audit. One price. <b>No calls.</b></h2>
     <p class="sec-sub">A fixed-scope black-box audit of one LLM, RAG or agent surface, delivered in about a week, entirely in writing. For bigger or multi-surface scopes, send your details and I quote.</p>
     <div class="offerstrip">
