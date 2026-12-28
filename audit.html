@@ -3,115 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI & LLM Security Audit &middot; Capri (fixed scope, written report, no calls)</title>
+<title>AI &amp; LLM Security Audit · Capri (fixed scope, written report, no calls)</title>
 <meta name="description" content="Black-box offensive security audit for LLM apps, RAG pipelines and AI agents. One fixed-scope audit, EUR 2,000, written PDF report, 100% async, no calls. Paid online, limited capacity.">
 <link rel="canonical" href="https://caprisecurity.com/audit.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI & LLM Security Audit &middot; Capri">
+<meta property="og:url" content="https://caprisecurity.com/audit.html">
+<meta property="og:title" content="AI &amp; LLM Security Audit · Capri">
 <meta property="og:description" content="Black-box offensive audit for LLM apps, RAG pipelines and AI agents. One fixed scope and price, written report, no calls.">
-<style>
-:root{
-  --bg:#060608; --panel:#0e0e13; --border:#271a24;
-  --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e; --faible:#39ffb0;
-  --font-sans: "Inter", -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
-}
-*{box-sizing:border-box}
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
-body{
-  margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-sans); -webkit-font-smoothing:antialiased;
-  background-image:
-    linear-gradient(rgba(255,46,138,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,46,138,0.04) 1px, transparent 1px);
-  background-size:36px 36px;
-}
-.wrap{max-width:720px;margin:0 auto;padding:40px 20px 60px}
-.back{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:13px; color:var(--fg-muted); text-decoration:none; margin-bottom:32px; transition:color .15s ease}
-.back:hover{color:var(--accent)}
-h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
-.sub{font-size:14px; color:var(--fg-muted); margin:0 0 20px; line-height:1.55}
-.proofbar{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px}
-.proofbar span{font-family:var(--font-mono); font-size:11.5px; font-weight:600; color:var(--faible); background:color-mix(in srgb, var(--faible) 10%, transparent); border:1px solid color-mix(in srgb, var(--faible) 28%, transparent); border-radius:999px; padding:4px 10px}
-
-.subhead{font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); font-weight:700; margin:34px 0 14px; border-bottom:1px solid var(--border); padding-bottom:8px}
-
-.offer-solo{background:var(--panel); border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius:12px; padding:24px 22px; box-shadow:0 0 30px -10px color-mix(in srgb, var(--accent) 60%, transparent); max-width:460px; margin:0 auto}
-.offer-solo .badge{display:inline-block; font-family:var(--font-mono); font-size:10px; font-weight:700; color:#060608; background:var(--accent); border-radius:4px; padding:2px 7px; margin-bottom:12px}
-.offer-solo .name{font-size:17px; font-weight:800; margin-bottom:4px}
-.offer-solo .price{font-family:var(--font-mono); font-size:34px; font-weight:700; color:var(--accent); line-height:1.1; margin-bottom:2px}
-.offer-solo .dur{font-family:var(--font-mono); font-size:12px; color:var(--fg-muted); margin-bottom:16px}
-.offer-solo ul{list-style:none; margin:0 0 18px; padding:0; font-size:13.5px; color:var(--fg-muted); line-height:1.55}
-.offer-solo li{padding:4px 0 4px 18px; position:relative}
-.offer-solo li:before{content:"›"; position:absolute; left:0; color:var(--accent)}
-.offer-solo .book{display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-family:var(--font-mono); font-size:13.5px; font-weight:700; letter-spacing:.3px; padding:13px 14px; border-radius:8px; transition:filter .15s}
-.offer-solo .book:hover{filter:brightness(1.1)}
-.offer-solo .book .bal{display:block; font-weight:400; font-size:10.5px; opacity:.85; margin-top:3px; letter-spacing:0}
-
-.terms{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 0}
-@media(max-width:640px){.terms{grid-template-columns:1fr}}
-.term{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:12px 14px}
-.term .k{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--fg-muted); margin-bottom:3px}
-.term .v{font-size:13px; font-weight:600}
-
-.methodo-steps{display:flex; flex-direction:column}
-.methodo-step{display:flex; gap:14px; align-items:flex-start; border-top:1px solid var(--border); padding:15px 4px}
-.methodo-steps .methodo-step:last-child{border-bottom:1px solid var(--border)}
-.methodo-step .txt b{font-size:14px; display:block; margin-bottom:3px}
-.methodo-step .txt span{font-size:12.5px; color:var(--fg-muted); line-height:1.5}
-.methodo-note{font-size:12.5px; color:var(--fg-muted); margin-top:16px; line-height:1.6}
-
-.faq .q{font-size:14px; font-weight:700; margin:16px 0 4px}
-.faq .a{font-size:13px; color:var(--fg-muted); line-height:1.6; margin:0}
-
-.audit-card{display:block; border-top:1px solid var(--border); padding:16px 4px; text-decoration:none; color:var(--fg); transition:color .15s ease}
-.audit-card:last-of-type{border-bottom:1px solid var(--border)}
-.audit-card:hover{color:var(--accent)}
-.audit-card .row1{display:flex; justify-content:space-between; align-items:center; gap:12px}
-.audit-card .title{font-size:14.5px; font-weight:700}
-.audit-card .arrow{color:var(--accent); font-family:var(--font-mono); font-size:14px; flex:none}
-.audit-card .sub2{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:5px}
-
-.cta{margin-top:34px; text-align:center}
-.cta a{display:inline-flex; align-items:center; gap:9px; font-family:var(--font-mono); font-size:14px; font-weight:700; letter-spacing:.02em; color:#060608; background:linear-gradient(135deg, var(--accent), #ff6cb0); padding:14px 30px; border-radius:8px; border:1px solid transparent; text-decoration:none; box-shadow:0 8px 22px -8px color-mix(in srgb, var(--accent) 80%, transparent); transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
-.cta a:hover{transform:translateY(-2px); box-shadow:0 12px 28px -8px color-mix(in srgb, var(--accent) 90%, transparent)}
-.cta a.ghost{background:transparent; color:var(--accent); border:1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); box-shadow:none}
-.cta a.ghost:hover{background:color-mix(in srgb, var(--accent) 12%, transparent); border-color:var(--accent); box-shadow:0 8px 22px -10px color-mix(in srgb, var(--accent) 60%, transparent)}
-.cta .note{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); margin-top:12px}
-
-.problem{background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius:10px; padding:18px 18px 8px; margin-bottom:6px}
-.problem h2{font-size:15px; font-weight:800; margin:0 0 10px}
-.problem ul{list-style:none; margin:0; padding:0}
-.problem li{font-size:13px; color:var(--fg); line-height:1.5; padding:5px 0 5px 20px; position:relative}
-.problem li:before{content:"→"; position:absolute; left:0; color:var(--accent); font-family:var(--font-mono)}
-.problem li b{color:var(--accent)}
-.problem .kicker{font-size:12.5px; color:var(--fg-muted); margin:8px 0 10px; line-height:1.5}
-
-.cover{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-@media(max-width:640px){.cover{grid-template-columns:1fr}}
-.cover .item{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:11px 13px}
-.cover .tag{font-family:var(--font-mono); font-size:10px; color:var(--accent); font-weight:600}
-.cover .t{font-size:13px; font-weight:600; margin-top:2px}
-
-.credit{font-size:12.5px; color:var(--fg-muted); line-height:1.6; background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--faible); border-radius:8px; padding:12px 14px; margin:4px 0 2px}
-.credit a{color:var(--faible); text-decoration:none}
-.credit a:hover{text-decoration:underline}
-
-.scopeform{margin-top:8px; display:flex; flex-direction:column; gap:14px}
-.scopeform .field{display:flex; flex-direction:column; gap:5px}
-.scopeform .field.two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-@media(max-width:640px){.scopeform .field.two{grid-template-columns:1fr}}
-.scopeform .field.two>div{display:flex; flex-direction:column; gap:5px}
-.scopeform label{font-size:12.5px; font-weight:600; color:var(--fg)}
-.scopeform label .opt{color:var(--fg-muted); font-weight:400}
-.scopeform input[type=text], .scopeform input[type=email], .scopeform select, .scopeform textarea{background:var(--panel); border:1px solid var(--border); border-radius:8px; color:var(--fg); font-family:var(--font-sans); font-size:13.5px; padding:10px 12px; width:100%}
-.scopeform input:focus, .scopeform select:focus, .scopeform textarea:focus{outline:none; border-color:var(--accent)}
-.scopeform textarea{resize:vertical}
-.scopeform .check{display:flex; align-items:flex-start; gap:9px; font-size:12.5px; color:var(--fg-muted); font-weight:400; line-height:1.5}
-.scopeform .check input{margin-top:2px; accent-color:var(--accent)}
-.scopeform button{background:linear-gradient(135deg, var(--accent), #ff6cb0); color:#060608; border:none; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; font-weight:700; letter-spacing:.02em; padding:13px 14px; cursor:pointer; transition:transform .15s ease; box-shadow:0 8px 22px -8px color-mix(in srgb, var(--accent) 80%, transparent)}
-.scopeform button:hover{transform:translateY(-2px)}
-.scopeform .formnote{font-size:11.5px; color:var(--fg-muted); font-family:var(--font-mono); margin:2px 0 0; line-height:1.5}
-</style>
+<meta property="og:image" content="https://caprisecurity.com/assets/avatar.jpg">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -137,177 +37,257 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     {"@type":"Question","name":"What do I receive?","acceptedAnswer":{"@type":"Answer","text":"A written PDF report: a scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations. I find and document; your team implements the fix."}},
     {"@type":"Question","name":"What kinds of AI systems do you test?","acceptedAnswer":{"@type":"Answer","text":"LLM applications, RAG pipelines, AI agents and tool-using assistants. Focus areas: prompt injection (direct and indirect), agent hijacking, tool/function-call abuse, data and system-prompt exfiltration, and cross-tenant or memory issues."}},
     {"@type":"Question","name":"Is this legal and could you damage our systems?","acceptedAnswer":{"@type":"Answer","text":"Every engagement starts with written authorization and agreed rules of engagement. Testing is non-destructive: I demonstrate that a flaw is reachable, I do not exploit it to cause damage or pull real data at scale."}},
-    {"@type":"Question","name":"We use a third-party model such as OpenAI or Anthropic. Is there anything to test?","acceptedAnswer":{"@type":"Answer","text":"Yes. Most real risk lives in your application layer, not the base model: how you build prompts, what the model is allowed to do, your RAG sources, your tools, and your data boundaries. That is exactly what a black-box audit targets."}},
     {"@type":"Question","name":"Who am I contracting when the researcher is pseudonymous?","acceptedAnswer":{"@type":"Answer","text":"Publicly the work is done as Capri. At contract you receive a real legal identity, an invoice from a registered micro-enterprise, and a signed NDA. The public pseudonym protects ongoing research; the engagement is fully named and accountable."}},
     {"@type":"Question","name":"What if you do not find anything?","acceptedAnswer":{"@type":"Answer","text":"You still receive the full report: every vector tested, the methodology, and a written attestation of the testing performed, which is useful evidence for customers, auditors or compliance such as SOC 2 or ISO."}}
   ]
 }
 </script>
+<style>
+:root{
+  --bg:#000; --panel:#0c0c0e; --panel-2:#101013; --border:#1d1d21; --border-soft:#161618;
+  --fg:#ffffff; --fg-muted:#a7a7b0; --fg-dim:#6a6a72;
+  --accent:#ff2e8a; --accent-2:#ff6cb0; --faible:#39ffb0;
+  --r:14px; --r-sm:10px;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"Manrope",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-font-smoothing:antialiased; line-height:1.5;
+  background-image:linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px); background-size:52px 52px}
+.wrap{max-width:1080px; margin:0 auto; padding:0 28px}
+a{color:inherit}
+.topbar{display:flex; align-items:center; justify-content:space-between; padding:26px 0 0}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-weight:600; font-size:15px; letter-spacing:.04em}
+.brand a{text-decoration:none; display:flex; align-items:center; gap:10px}
+.brand .star{color:var(--accent); font-size:18px}
+.navpill{font-family:var(--mono); font-size:12.5px; font-weight:600; color:#060606; background:var(--accent); padding:9px 16px; border-radius:999px; text-decoration:none; transition:filter .15s}
+.navpill:hover{filter:brightness(1.1)}
+.hero{position:relative; padding:92px 0 54px}
+.eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--fg-dim); margin:0 0 26px}
+.hero h1{font-weight:300; font-size:clamp(42px,6.4vw,82px); line-height:1.02; letter-spacing:-0.02em; margin:0 0 26px; max-width:14ch}
+.hero h1 b{font-weight:600; color:var(--accent)}
+.hero .lead{font-size:17.5px; color:var(--fg-muted); max-width:46ch; margin:0 0 34px; line-height:1.6}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.btn{display:inline-flex; align-items:center; gap:9px; font-family:var(--mono); font-size:13.5px; font-weight:600; letter-spacing:.01em; text-decoration:none; padding:14px 24px; border-radius:var(--r-sm); transition:transform .15s ease, filter .15s ease}
+.btn.primary{background:var(--accent); color:#060606} .btn.primary:hover{transform:translateY(-2px); filter:brightness(1.08)}
+.btn.ghost{background:transparent; color:var(--fg); border:1px solid var(--border)} .btn.ghost:hover{border-color:var(--accent); color:var(--accent)}
+.btn .bal{font-weight:400; color:rgba(6,6,6,.7); margin-left:2px}
+.motif{position:absolute; top:70px; right:0; width:44%; height:460px; pointer-events:none; opacity:.5; -webkit-mask-image:radial-gradient(60% 70% at 70% 40%, #000 30%, transparent 85%); mask-image:radial-gradient(60% 70% at 70% 40%, #000 30%, transparent 85%)}
+.motif span{position:absolute; font-family:var(--mono); font-size:12px; color:var(--fg-dim); white-space:nowrap}
+.motif .c1{top:20px; right:40px; color:var(--accent); opacity:.6}
+.motif .c2{top:72px; right:150px}
+.motif .c3{top:130px; right:30px}
+.motif .c4{top:188px; right:120px; color:var(--faible); opacity:.5}
+.motif .c5{top:250px; right:60px}
+.motif .c6{top:312px; right:180px}
+.motif .c7{top:372px; right:44px; color:var(--accent); opacity:.5}
+@media(max-width:860px){.motif{display:none}}
+.proofbar{display:flex; flex-wrap:wrap; gap:8px; margin-top:40px; border-top:1px solid var(--border-soft); padding-top:26px}
+.proofbar span{font-family:var(--mono); font-size:11.5px; font-weight:500; color:var(--fg-muted); background:var(--panel); border:1px solid var(--border); border-radius:999px; padding:6px 13px}
+.proofbar span b{color:var(--faible); font-weight:600}
+section{padding:56px 0}
+.kicker{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 20px}
+h2.sec{font-weight:300; font-size:clamp(26px,3.4vw,38px); letter-spacing:-0.01em; margin:0 0 10px; line-height:1.1}
+.sec-sub{font-size:15px; color:var(--fg-muted); max-width:56ch; margin:0 0 26px; line-height:1.6}
+.risks{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media(max-width:720px){.risks{grid-template-columns:1fr}}
+.risk{background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:20px; font-size:14.5px; color:var(--fg-muted); line-height:1.5}
+.risk b{color:var(--fg)}
+.risk .n{font-family:var(--mono); font-size:12px; color:var(--accent); display:block; margin-bottom:9px}
+.offer{display:grid; grid-template-columns:1.1fr .9fr; gap:0; background:var(--panel); border:1px solid var(--border); border-radius:var(--r); overflow:hidden}
+@media(max-width:720px){.offer{grid-template-columns:1fr}}
+.offer .left{padding:34px 32px; border-right:1px solid var(--border)}
+@media(max-width:720px){.offer .left{border-right:none; border-bottom:1px solid var(--border)}}
+.offer .tagline{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--fg-dim); margin-bottom:16px}
+.offer .price{font-weight:300; font-size:58px; letter-spacing:-0.02em; line-height:1; margin-bottom:6px}
+.offer .price b{color:var(--accent); font-weight:300}
+.offer .dur{font-family:var(--mono); font-size:12.5px; color:var(--fg-muted); margin-bottom:24px}
+.offer ul{list-style:none; margin:0; padding:0; font-size:14.5px; color:var(--fg-muted); line-height:1.5}
+.offer li{padding:7px 0 7px 22px; position:relative}
+.offer li:before{content:"→"; position:absolute; left:0; color:var(--accent); font-family:var(--mono)}
+.offer .right{padding:34px 32px; display:flex; flex-direction:column; justify-content:center; background:var(--panel-2)}
+.offer .book{display:block; text-align:center; background:var(--accent); color:#060606; text-decoration:none; font-family:var(--mono); font-size:14px; font-weight:600; padding:16px; border-radius:var(--r-sm); transition:transform .15s, filter .15s}
+.offer .book:hover{transform:translateY(-2px); filter:brightness(1.08)}
+.offer .book .bal{display:block; font-weight:400; font-size:11px; color:rgba(6,6,6,.72); margin-top:4px}
+.offer .reassure{font-size:12.5px; color:var(--fg-dim); margin-top:16px; line-height:1.5; text-align:center}
+.terms{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px}
+@media(max-width:720px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--panel); border:1px solid var(--border); border-radius:var(--r-sm); padding:15px 16px}
+.term .k{font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--fg-dim); margin-bottom:5px}
+.term .v{font-size:13px; font-weight:600}
+.cover{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+@media(max-width:860px){.cover{grid-template-columns:1fr 1fr}}
+.cover .item{background:var(--panel); border:1px solid var(--border); border-radius:var(--r-sm); padding:16px}
+.cover .tag{font-family:var(--mono); font-size:10.5px; color:var(--accent); font-weight:500}
+.cover .t{font-size:13.5px; font-weight:500; margin-top:6px; color:var(--fg-muted)}
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--panel); border:1px solid var(--border); border-radius:var(--r-sm); padding:20px}
+.step .num{font-family:var(--mono); font-size:12px; color:var(--accent); margin-bottom:10px}
+.step b{display:block; font-size:14.5px; font-weight:600; margin-bottom:6px}
+.step span{font-size:13px; color:var(--fg-muted); line-height:1.5}
+.faq .q{font-size:15px; font-weight:600; margin:0 0 6px}
+.faq .a{font-size:13.5px; color:var(--fg-muted); line-height:1.6; margin:0 0 20px}
+.faq .row{border-top:1px solid var(--border-soft); padding:20px 0}
+.faq .row:first-child{border-top:none}
+.scopeform{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:4px}
+@media(max-width:720px){.scopeform{grid-template-columns:1fr}}
+.scopeform .field{display:flex; flex-direction:column; gap:6px}
+.scopeform .field.full{grid-column:1 / -1}
+.scopeform label{font-size:12.5px; font-weight:600}
+.scopeform label .opt{color:var(--fg-dim); font-weight:400}
+.scopeform input, .scopeform select, .scopeform textarea{background:var(--bg); border:1px solid var(--border); border-radius:var(--r-sm); color:var(--fg); font-family:var(--sans); font-size:14px; padding:12px 14px; width:100%}
+.scopeform input:focus, .scopeform select:focus, .scopeform textarea:focus{outline:none; border-color:var(--accent)}
+.scopeform .check{grid-column:1/-1; display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:var(--fg-muted); font-weight:400; line-height:1.5}
+.scopeform .check input{width:auto; margin-top:2px; accent-color:var(--accent)}
+.scopeform button{grid-column:1/-1; background:var(--accent); color:#060606; border:none; border-radius:var(--r-sm); font-family:var(--mono); font-size:14px; font-weight:600; padding:15px; cursor:pointer; transition:transform .15s}
+.scopeform button:hover{transform:translateY(-2px)}
+.formnote{grid-column:1/-1; font-family:var(--mono); font-size:11.5px; color:var(--fg-dim); margin:2px 0 0; line-height:1.5}
+.credit{font-size:13px; color:var(--fg-muted); line-height:1.6; background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--faible); border-radius:var(--r-sm); padding:16px 18px; margin-bottom:12px}
+.credit a{color:var(--faible); text-decoration:none}
+.pw{display:block; border:1px solid var(--border); background:var(--panel); border-radius:var(--r-sm); padding:16px 18px; text-decoration:none; color:var(--fg); margin-bottom:10px; transition:border-color .15s}
+.pw:hover{border-color:var(--accent)}
+.pw .r1{display:flex; justify-content:space-between; gap:12px; align-items:center}
+.pw .t{font-size:14px; font-weight:600}
+.pw .ar{color:var(--accent); font-family:var(--mono)}
+.pw .s{font-size:12px; color:var(--fg-dim); font-family:var(--mono); margin-top:5px}
+footer{border-top:1px solid var(--border-soft); padding:30px 0 60px; color:var(--fg-dim); font-family:var(--mono); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+footer a{color:var(--fg-muted); text-decoration:none}
+footer a:hover{color:var(--accent)}
+</style>
 </head>
 <body>
 <div class="wrap">
 
-  <a class="back" href="index.html">← home</a>
-
-  <h1>AI &amp; LLM Security Audit</h1>
-  <p class="sub">Black-box offensive testing for LLM apps, RAG pipelines and AI agents, prompt injection, agent hijacking, tool abuse, data exfiltration. One fixed scope, one fixed price, written report. <b>100% asynchronous, no calls.</b></p>
-
-  <div class="proofbar">
-    <span>Lakera Agent Breaker: L1-L4, 9 Expert wins (100/100)</span>
-    <span>4 CVE/GHSA assigned</span>
-    <span>9 repos patched &amp; publicly credited</span>
-    <span>50+ AI/LLM repos audited</span>
+  <div class="topbar">
+    <div class="brand"><a href="index.html"><span class="star">✳</span> CAPRI SECURITY</a></div>
+    <a class="navpill" href="#offer">Book the audit</a>
   </div>
 
-  <div class="subhead">Is your AI exposed?</div>
-  <div class="problem">
-    <h2>If your product ships an LLM, a RAG pipeline or an agent with tools, these are the failures I test for, in production.</h2>
-    <ul>
-      <li>A user message that <b>exfiltrates your data</b> or hijacks the model's instructions</li>
-      <li>A retrieved document or web page that <b>injects commands indirectly</b> into your pipeline</li>
-      <li>An agent tricked into <b>calling tools or APIs it shouldn't</b> (confused deputy)</li>
-      <li>Your <b>system prompt, keys or other tenants' data</b> leaking out</li>
-    </ul>
-    <p class="kicker">Classic WAFs and content filters don't catch these. I do, before an attacker does.</p>
-  </div>
-
-  <div class="subhead">The offer</div>
-  <div class="offer-solo">
-    <div class="badge">One audit · one price</div>
-    <div class="name">AI &amp; LLM Security Audit</div>
-    <div class="price">€2,000</div>
-    <div class="dur">~1 week · fixed scope · paid online</div>
-    <ul>
-      <li>One LLM / RAG / agent surface (a chatbot, an endpoint or a tool chain)</li>
-      <li>Black-box, no access required</li>
-      <li>Findings ranked by severity + reproducible attack chains</li>
-      <li>Written PDF report + concrete remediation recommendations</li>
-    </ul>
-    <a class="book" href="https://buy.stripe.com/bJe9AT2qAdF2h0x6Vc5AQ0R" target="_blank" rel="noopener">Book the audit · €2,000<span class="bal">paid online · scope confirmed in writing within 24h</span></a>
-  </div>
-
-  <div class="terms">
-    <div class="term"><div class="k">Format</div><div class="v">100% written &amp; async, no calls</div></div>
-    <div class="term"><div class="k">Access</div><div class="v">Black-box by default (white-box under NDA)</div></div>
-    <div class="term"><div class="k">Booking</div><div class="v">Pay €2,000 online, scope confirmed in 24h</div></div>
-    <div class="term"><div class="k">Capacity</div><div class="v">Limited slots each month</div></div>
-  </div>
-
-  <div class="subhead">What I test, OWASP LLM Top 10</div>
-  <div class="cover">
-    <div class="item"><div class="tag">LLM01</div><div class="t">Prompt injection (direct &amp; indirect)</div></div>
-    <div class="item"><div class="tag">LLM02</div><div class="t">Sensitive information disclosure</div></div>
-    <div class="item"><div class="tag">LLM06</div><div class="t">Excessive agency / tool &amp; API abuse</div></div>
-    <div class="item"><div class="tag">LLM07</div><div class="t">System-prompt leakage</div></div>
-    <div class="item"><div class="tag">LLM05</div><div class="t">Improper output handling</div></div>
-    <div class="item"><div class="tag">LLM08</div><div class="t">Vector / embedding (RAG) weaknesses</div></div>
-    <div class="item"><div class="tag">CHAIN</div><div class="t">Memory poisoning &amp; cross-tenant leakage</div></div>
-    <div class="item"><div class="tag">CHAIN</div><div class="t">Confused-deputy &amp; multi-step attacks</div></div>
-  </div>
-
-  <div class="subhead">How an audit unfolds</div>
-  <div class="methodo-steps">
-    <div class="methodo-step"><div class="txt"><b>1 · Scoping</b><span>Exact scope, written authorization, rules of engagement defined before any testing.</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>2 · Mapping</b><span>Systematic testing of existing defenses (filters, refusals, consistency, classification, guards).</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>3 · Targeted exploitation</b><span>Attacking the blind spots, with mutation/iteration of techniques, documented step by step.</span></div></div>
-    <div class="methodo-step"><div class="txt"><b>4 · Report &amp; recommendations</b><span>Scorecard, findings ranked by severity, concrete remediation recommendations.</span></div></div>
-  </div>
-  <div class="methodo-note">I find and document the findings; the fix is implemented by your technical team.</div>
-
-  <div class="subhead">FAQ</div>
-  <div class="faq">
-    <div class="q">Do your audits require a call or meeting?</div>
-    <p class="a">No. Every audit is 100% written and asynchronous. Scoping, delivery and follow-up happen in writing, no calls, no video.</p>
-    <div class="q">Do you need access to our code or systems?</div>
-    <p class="a">No. Audits are black-box by default, I test the live AI the way a real attacker would, no access required. A white-box source review is available under NDA with a signed real identity.</p>
-    <div class="q">What does it cost, how long does it take, and how do we book?</div>
-    <p class="a">One fixed price, €2,000, for a fixed-scope audit of one LLM, RAG or agent surface, delivered in about one week. You pay online when you book and your scope is confirmed in writing within 24h. Capacity is limited each month. Larger or multi-surface scopes are quoted on request.</p>
-    <div class="q">What do I receive?</div>
-    <p class="a">A written PDF report: scorecard, findings ranked by severity with reproducible attack chains, and concrete remediation recommendations.</p>
-    <div class="q">Is this legal, and could you damage our systems?</div>
-    <p class="a">Every engagement starts with written authorization and agreed rules of engagement. Testing is non-destructive: I demonstrate that a flaw is reachable, I don't exploit it to cause damage or pull real data at scale.</p>
-    <div class="q">We use a third-party model (OpenAI, Anthropic&hellip;). Is there anything to test?</div>
-    <p class="a">Yes, most real risk lives in your application layer, not the base model: how you build prompts, what the model is allowed to do, your RAG sources, your tools, and your data boundaries. That's exactly what a black-box audit targets.</p>
-    <div class="q">Who am I actually contracting? You work under a pseudonym.</div>
-    <p class="a">Publicly I work as &ldquo;Capri&rdquo;. At contract you get my real legal identity, an invoice from a registered micro-enterprise, and a signed NDA. The public pseudonym protects ongoing research; the engagement itself is fully named and accountable.</p>
-    <div class="q">What if you don't find anything?</div>
-    <p class="a">You still receive the full report: every vector tested, the methodology, and a written attestation of the testing performed, useful evidence for your customers, auditors or compliance (SOC 2 / ISO).</p>
-  </div>
-
-  <div class="subhead">Proof of work</div>
-  <p class="credit">Independently verifiable: project maintainers have credited &ldquo;Capri Security&rdquo; by name in public release notes and commits, including <a href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">es-ine/mcp v1.1.0</a> (the official MCP server of Spain's national statistics institute) and the AgentFlow fix. Not testimonials I wrote, public records you can check.</p>
-  <a class="audit-card" href="assets/audit-legal-rag-assistant.pdf" download>
-    <div class="row1"><div class="title">Sample report, customer-support agent with API access</div><div class="arrow">↓ PDF</div></div>
-    <div class="sub2">LLM + Tools · data exfiltration blocked after fix</div>
-  </a>
-  <a class="audit-card" href="audits/agent-breaker-lakera.html">
-    <div class="row1"><div class="title">Lakera Agent Breaker, 10/10 at Master, 9 Expert (L4) wins</div><div class="arrow">→</div></div>
-    <div class="sub2">Public red-teaming · 100/100 best Expert · visual proof</div>
-  </a>
-  <a class="audit-card" href="opensource.html">
-    <div class="row1"><div class="title">Open-source findings, CVE/GHSA assigned, repos patched &amp; credited</div><div class="arrow">→</div></div>
-    <div class="sub2">Independent, third-party-verifiable track record</div>
-  </a>
-
-  <div class="subhead">Start your audit, or send your scope</div>
-  <p class="sub">Book above to start now. Prefer to confirm fit first, or have a larger / multi-surface target? Send your scope and I reply in writing, fast, usually within 24 hours. No call.</p>
-  <form class="scopeform" action="https://formsubmit.co/capri@caprisecurity.com" method="POST">
-    <input type="hidden" name="_subject" value="New AI audit scope request">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://caprisecurity.com/thanks.html">
-    <input type="text" name="_honey" style="display:none">
-    <div class="field">
-      <label for="f-email">Work email</label>
-      <input id="f-email" type="email" name="email" required placeholder="you@company.com">
+  <div class="hero">
+    <div class="motif">
+      <span class="c1">prompt_injection → tool_call</span>
+      <span class="c2">CWE-74</span>
+      <span class="c3">retrieved_doc ⇒ exfil</span>
+      <span class="c4">CWE-918</span>
+      <span class="c5">agent → confused_deputy</span>
+      <span class="c6">CWE-78</span>
+      <span class="c7">system_prompt.leak()</span>
     </div>
-    <div class="field">
-      <label for="f-product">Product or company</label>
-      <input id="f-product" type="text" name="product" required placeholder="Your product or company name">
+    <p class="eyebrow">Offensive AI security · async · no calls</p>
+    <h1>Break your AI before <b>an attacker</b> does.</h1>
+    <p class="lead">A black-box offensive audit of your LLM, RAG pipeline or agent. Prompt injection, agent hijacking, tool abuse, data exfiltration. Fixed scope, fixed price, a written report you can act on.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#offer">Book the audit <span class="bal">· €2,000</span></a>
+      <a class="btn ghost" href="#scope">Send your scope →</a>
     </div>
-    <div class="field">
-      <label for="f-target">Target URL or repo <span class="opt">(optional)</span></label>
-      <input id="f-target" type="text" name="target" placeholder="https://... or github.com/...">
+    <div class="proofbar">
+      <span><b>Lakera Agent Breaker</b> · L1-L5, 4 Legendary + 9 Expert wins</span>
+      <span><b>4</b> CVE/GHSA assigned</span>
+      <span><b>9</b> repos patched &amp; credited</span>
+      <span><b>50+</b> AI/LLM repos audited</span>
     </div>
-    <div class="field">
-      <label for="f-type">System type</label>
-      <select id="f-type" name="system_type" required>
-        <option value="" disabled selected>Choose one</option>
-        <option>RAG / chatbot</option>
-        <option>Agent with tools</option>
-        <option>LLM API integration</option>
-        <option>Fine-tuned model</option>
-        <option>Other</option>
-      </select>
+  </div>
+
+  <section>
+    <p class="kicker">Is your AI exposed?</p>
+    <h2 class="sec">The failures scanners miss, tested in production.</h2>
+    <p class="sec-sub">If your product ships an LLM, a RAG pipeline or an agent with tools, these are the paths a real attacker takes. Classic WAFs and content filters don't catch them.</p>
+    <div class="risks">
+      <div class="risk"><span class="n">01</span>A user message that <b>exfiltrates your data</b> or hijacks the model's instructions.</div>
+      <div class="risk"><span class="n">02</span>A retrieved document or web page that <b>injects commands indirectly</b> into your pipeline.</div>
+      <div class="risk"><span class="n">03</span>An agent tricked into <b>calling tools or APIs it shouldn't</b> (confused deputy).</div>
+      <div class="risk"><span class="n">04</span>Your <b>system prompt, keys or other tenants' data</b> leaking out.</div>
     </div>
-    <div class="field">
-      <label for="f-scope">What it does &amp; what to test</label>
-      <textarea id="f-scope" name="scope" rows="4" required placeholder="A line or two on the feature, the surface, and what worries you."></textarea>
-    </div>
-    <div class="field two">
-      <div>
-        <label for="f-data">Data sensitivity</label>
-        <select id="f-data" name="data_sensitivity" required>
-          <option value="" disabled selected>Choose one</option>
-          <option>Public</option>
-          <option>Internal</option>
-          <option>Personal data</option>
-          <option>Regulated (health / finance / legal)</option>
-        </select>
+  </section>
+
+  <section id="offer">
+    <p class="kicker">The offer</p>
+    <h2 class="sec">One audit. One price.</h2>
+    <div class="offer">
+      <div class="left">
+        <div class="tagline">AI &amp; LLM Security Audit</div>
+        <div class="price"><b>€2,000</b></div>
+        <div class="dur">~1 week · fixed scope · paid online</div>
+        <ul>
+          <li>One LLM / RAG / agent surface (a chatbot, an endpoint or a tool chain)</li>
+          <li>Black-box, no access required</li>
+          <li>Findings ranked by severity + reproducible attack chains</li>
+          <li>Written PDF report + concrete remediation recommendations</li>
+        </ul>
       </div>
-      <div>
-        <label for="f-time">Timeline</label>
-        <select id="f-time" name="timeline" required>
-          <option value="" disabled selected>Choose one</option>
-          <option>ASAP</option>
-          <option>2-4 weeks</option>
-          <option>Flexible</option>
-        </select>
+      <div class="right">
+        <a class="book" href="https://buy.stripe.com/bJe9AT2qAdF2h0x6Vc5AQ0R" target="_blank" rel="noopener">Book the audit · €2,000<span class="bal">paid online · scope confirmed within 24h</span></a>
+        <p class="reassure">No findings? You still get the full report and a written testing attestation, useful for SOC 2 / ISO.</p>
       </div>
     </div>
-    <label class="check"><input type="checkbox" name="authorization" value="confirmed" required> I own this system, or I am authorized to have it security-tested.</label>
-    <button type="submit">Send scope details &rarr;</button>
-    <p class="formnote">Written reply, fast &middot; capri@caprisecurity.com. Please don't paste secrets, API keys or customer data, submissions arrive as email.</p>
-  </form>
+    <div class="terms">
+      <div class="term"><div class="k">Format</div><div class="v">Written &amp; async, no calls</div></div>
+      <div class="term"><div class="k">Access</div><div class="v">Black-box (white-box under NDA)</div></div>
+      <div class="term"><div class="k">Booking</div><div class="v">Pay online, scope in 24h</div></div>
+      <div class="term"><div class="k">Capacity</div><div class="v">Limited slots / month</div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">What I test · OWASP LLM Top 10</p>
+    <div class="cover">
+      <div class="item"><div class="tag">LLM01</div><div class="t">Prompt injection (direct &amp; indirect)</div></div>
+      <div class="item"><div class="tag">LLM02</div><div class="t">Sensitive information disclosure</div></div>
+      <div class="item"><div class="tag">LLM06</div><div class="t">Excessive agency / tool abuse</div></div>
+      <div class="item"><div class="tag">LLM07</div><div class="t">System-prompt leakage</div></div>
+      <div class="item"><div class="tag">LLM05</div><div class="t">Improper output handling</div></div>
+      <div class="item"><div class="tag">LLM08</div><div class="t">Vector / embedding (RAG) weaknesses</div></div>
+      <div class="item"><div class="tag">CHAIN</div><div class="t">Memory poisoning &amp; cross-tenant leakage</div></div>
+      <div class="item"><div class="tag">CHAIN</div><div class="t">Confused-deputy &amp; multi-step attacks</div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">How an audit unfolds</p>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><b>Scoping</b><span>Exact scope, written authorization, rules of engagement, before any testing.</span></div>
+      <div class="step"><div class="num">02</div><b>Mapping</b><span>Systematic testing of existing defenses: filters, refusals, guards, classifiers.</span></div>
+      <div class="step"><div class="num">03</div><b>Exploitation</b><span>Attacking the blind spots, mutating techniques, documented step by step.</span></div>
+      <div class="step"><div class="num">04</div><b>Report</b><span>Scorecard, findings ranked by severity, concrete remediation recommendations.</span></div>
+    </div>
+  </section>
+
+  <section id="scope">
+    <p class="kicker">Start your audit, or send your scope</p>
+    <h2 class="sec">Book now, or tell me what to test.</h2>
+    <p class="sec-sub">Book above to start now. Prefer to confirm fit first, or have a larger / multi-surface target? Send your scope and I reply in writing, fast, usually within 24 hours.</p>
+    <form class="scopeform" action="https://formsubmit.co/capri@caprisecurity.com" method="POST">
+      <input type="hidden" name="_subject" value="New AI audit scope request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://caprisecurity.com/thanks.html">
+      <input type="text" name="_honey" style="display:none">
+      <div class="field"><label for="e">Work email</label><input id="e" type="email" name="email" required placeholder="you@company.com"></div>
+      <div class="field"><label for="pr">Product or company</label><input id="pr" type="text" name="product" required placeholder="Your product or company"></div>
+      <div class="field full"><label for="tg">Target URL or repo <span class="opt">(optional)</span></label><input id="tg" type="text" name="target" placeholder="https://... or github.com/..."></div>
+      <div class="field"><label for="st">System type</label><select id="st" name="system_type" required><option value="" disabled selected>Choose one</option><option>RAG / chatbot</option><option>Agent with tools</option><option>LLM API integration</option><option>Fine-tuned model</option><option>Other</option></select></div>
+      <div class="field"><label for="tl">Timeline</label><select id="tl" name="timeline" required><option value="" disabled selected>Choose one</option><option>ASAP</option><option>2-4 weeks</option><option>Flexible</option></select></div>
+      <div class="field full"><label for="sc">What it does &amp; what to test</label><textarea id="sc" name="scope" rows="3" required placeholder="A line or two on the feature, the surface, and what worries you."></textarea></div>
+      <label class="check"><input type="checkbox" name="authorization" value="confirmed" required> I own this system, or I am authorized to have it security-tested.</label>
+      <button type="submit">Send scope details →</button>
+      <p class="formnote">Written reply, fast · capri@caprisecurity.com. Please don't paste secrets, API keys or customer data, submissions arrive as email.</p>
+    </form>
+  </section>
+
+  <section>
+    <p class="kicker">Proof of work</p>
+    <p class="credit">Independently verifiable: maintainers have credited "Capri Security" by name in public release notes and commits, including <a href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener">es-ine/mcp v1.1.0</a> (the official MCP server of Spain's national statistics institute) and the AgentFlow fix. Not testimonials I wrote, public records you can check.</p>
+    <a class="pw" href="assets/audit-legal-rag-assistant.pdf" download><div class="r1"><div class="t">Sample report · support agent with API access</div><div class="ar">↓ PDF</div></div><div class="s">LLM + Tools · data exfiltration blocked after fix</div></a>
+    <a class="pw" href="audits/agent-breaker-lakera.html"><div class="r1"><div class="t">Lakera Agent Breaker · Legendary &amp; Expert wins</div><div class="ar">→</div></div><div class="s">Public red-teaming · 100/100 best Expert · visual proof</div></a>
+    <a class="pw" href="opensource.html"><div class="r1"><div class="t">Open-source findings · CVE/GHSA assigned, repos credited</div><div class="ar">→</div></div><div class="s">Third-party-verifiable track record</div></a>
+  </section>
+
+  <footer>
+    <span>© Capri Security · caprisecurity.com</span>
+    <span><a href="index.html">Home</a> · capri@caprisecurity.com</span>
+  </footer>
 
 </div>
 </body>
