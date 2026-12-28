@@ -69,6 +69,16 @@ a{color:inherit}
 .motif .a5{top:258px; right:50px; color:var(--accent); opacity:.5}
 .motif .a6{top:320px; right:160px}
 @media(max-width:860px){.motif{display:none}}
+.motif span{animation:drift 7s ease-in-out infinite}
+.motif .a2{animation-duration:9s; animation-delay:.6s}
+.motif .a3{animation-duration:8s; animation-delay:1.1s}
+.motif .a4{animation-duration:10s; animation-delay:.3s}
+.motif .a5{animation-duration:7.5s; animation-delay:1.4s}
+.motif .a6{animation-duration:9.5s; animation-delay:.9s}
+@keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1; transform:none}
+@media(prefers-reduced-motion:reduce){.motif span{animation:none}.reveal{opacity:1; transform:none; transition:none}}
 
 .statrow{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--border); border-radius:var(--r); overflow:hidden; margin-top:44px}
 @media(max-width:720px){.statrow{grid-template-columns:1fr 1fr}}
@@ -192,7 +202,7 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
     <h1>I break AI systems <b>before attackers do.</b></h1>
     <p class="lead">Offensive security for LLM apps, RAG pipelines and AI agents. Prompt injection, agent hijacking, tool abuse, data exfiltration, found, proven with reproducible attack chains, and written up so your team can fix it.</p>
     <div class="hero-cta">
-      <a class="btn primary" href="audit.html">Get an audit →</a>
+      <a class="btn primary" href="audit.html#scope">Get a free scope review →</a>
       <a class="btn ghost" href="#proof">See the proof</a>
     </div>
   </div>
@@ -246,12 +256,12 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
   <section id="offer">
     <p class="kicker">03 · The service · the audit</p>
     <h2 class="sec">One audit. One price. <b>No calls.</b></h2>
-    <p class="sec-sub">A fixed-scope black-box audit of one LLM, RAG or agent surface, delivered in about a week, entirely in writing. For bigger or multi-surface scopes, send your details and I quote.</p>
+    <p class="sec-sub">A fixed-scope black-box audit of one LLM, RAG or agent surface, delivered in about a week, entirely in writing. It starts with a free scope review, no commitment: you tell me what to test, I reply with go / no-go and an exact scope.</p>
     <div class="offerstrip">
       <div class="l">
         <div class="tagline">AI &amp; LLM Security Audit</div>
         <div class="price"><b>€2,000</b></div>
-        <div class="dur">~1 week · fixed scope · paid online</div>
+        <div class="dur">~1 week · fixed scope · written report</div>
         <ul>
           <li>One LLM / RAG / agent surface</li>
           <li>Black-box, no access required</li>
@@ -260,8 +270,8 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
         </ul>
       </div>
       <div class="r">
-        <a class="book" href="audit.html">See the audit →</a>
-        <div class="sub2">No findings? You still get the full report and a testing attestation.</div>
+        <a class="book" href="audit.html#scope">Start with a free scope →</a>
+        <div class="sub2">Scope agreed first, then a fixed quote and a private payment link. No upfront commitment.</div>
       </div>
     </div>
   </section>
@@ -295,10 +305,10 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
   <section>
     <div class="finalcta">
       <h2>Find the hole <b>before someone else does.</b></h2>
-      <p>Book a fixed-scope audit, or send your scope and I reply in writing, fast.</p>
+      <p>Send your scope and I reply in writing, fast, with go / no-go and an exact scope. No call, no commitment.</p>
       <div class="row">
-        <a class="btn primary" href="audit.html">Get an audit · €2,000 →</a>
-        <a class="btn ghost" href="audit.html#scope">Send your scope</a>
+        <a class="btn primary" href="audit.html#scope">Get a free scope review →</a>
+        <a class="btn ghost" href="audit.html">See the audit</a>
       </div>
     </div>
   </section>
@@ -318,5 +328,14 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
   </footer>
 
 </div>
+<script>
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('section').forEach(function(s){ s.classList.add('reveal'); io.observe(s); });
+})();
+</script>
 </body>
 </html>
