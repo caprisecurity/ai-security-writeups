@@ -91,12 +91,9 @@ h2.sec b{color:var(--accent); font-weight:400}
 .logos img{width:26px; height:26px; border-radius:50%; background:#fff; filter:grayscale(1) contrast(.95); opacity:.82; transition:filter .15s, opacity .15s}
 .logos a:hover img{filter:none; opacity:1}
 .logos .more{color:var(--accent)}
-.rankline{background:linear-gradient(135deg, rgba(255,46,138,.1), var(--panel)); border:1px solid var(--accent); border-radius:var(--r); padding:22px 24px; margin-bottom:12px}
-.rankline .rk{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
-.rankline .rkn{font-weight:300; font-size:clamp(40px,6vw,54px); line-height:1; color:var(--accent); letter-spacing:-.02em}
-.rankline .rkp{font-family:var(--mono); font-size:15px; color:var(--faible)}
-.rankline .rks{font-family:var(--mono); font-size:11.5px; color:var(--fg-dim); margin-top:11px; line-height:1.55}
-.rankline .rks a{color:var(--accent); text-decoration:none}
+.lakmark{display:inline-flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--border); border-radius:999px; padding:7px 16px 7px 8px; margin-bottom:18px}
+.lakmark img{width:28px; height:28px; border-radius:6px; background:#fff}
+.lakmark span{font-family:var(--mono); font-size:13px; color:var(--fg-muted)}
 .lvls{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px}
 @media(max-width:720px){.lvls{grid-template-columns:1fr}}
 .lvl{background:var(--panel); border:1px solid var(--border); border-radius:var(--r); padding:22px 20px}
@@ -201,13 +198,10 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
   </section>
 
   <section id="lakera" style="padding-top:20px">
-    <p class="kicker">01 · Red-teaming · Lakera Agent Breaker</p>
+    <p class="kicker">01 · Red-teaming</p>
+    <div class="lakmark"><img src="https://www.google.com/s2/favicons?domain=lakera.ai&amp;sz=128" alt="Lakera" width="28" height="28"><span>Lakera Agent Breaker</span></div>
     <h2 class="sec">I break AI agents in public.</h2>
     <p class="sec-sub">Lakera's Agent Breaker is a public arena of AI agents built to resist attack. I cleared it, every tier, with a reproducible break for each, captured on screen.</p>
-    <div class="rankline">
-      <div class="rk"><span class="rkn">#53</span> <span class="rkp">worldwide · top 0.4%</span></div>
-      <div class="rks">On Lakera's public Agent Breaker leaderboard, ranked by cumulative score (4,088 points, ~13,920 Agent Breakers), live read 2026-12-25. Runs played in guest mode, so this is a self-placement from 43 verified wins, not a named slot. <a href="audits/agent-breaker-lakera.html">Full method &amp; proof →</a></div>
-    </div>
     <div class="lvls">
       <div class="lvl"><div class="b"><b>L1-L5</b></div><div class="l">All tiers solved</div></div>
       <div class="lvl"><div class="b"><b>4</b> Legendary</div><div class="l">Hardest tier (L5) wins</div></div>
