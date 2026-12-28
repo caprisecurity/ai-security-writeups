@@ -95,6 +95,22 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
 .credit{font-size:12.5px; color:var(--fg-muted); line-height:1.6; background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--faible); border-radius:8px; padding:12px 14px; margin:4px 0 2px}
 .credit a{color:var(--faible); text-decoration:none}
 .credit a:hover{text-decoration:underline}
+
+.scopeform{margin-top:8px; display:flex; flex-direction:column; gap:14px}
+.scopeform .field{display:flex; flex-direction:column; gap:5px}
+.scopeform .field.two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media(max-width:640px){.scopeform .field.two{grid-template-columns:1fr}}
+.scopeform .field.two>div{display:flex; flex-direction:column; gap:5px}
+.scopeform label{font-size:12.5px; font-weight:600; color:var(--fg)}
+.scopeform label .opt{color:var(--fg-muted); font-weight:400}
+.scopeform input[type=text], .scopeform input[type=email], .scopeform select, .scopeform textarea{background:var(--panel); border:1px solid var(--border); border-radius:8px; color:var(--fg); font-family:var(--font-sans); font-size:13.5px; padding:10px 12px; width:100%}
+.scopeform input:focus, .scopeform select:focus, .scopeform textarea:focus{outline:none; border-color:var(--accent)}
+.scopeform textarea{resize:vertical}
+.scopeform .check{display:flex; align-items:flex-start; gap:9px; font-size:12.5px; color:var(--fg-muted); font-weight:400; line-height:1.5}
+.scopeform .check input{margin-top:2px; accent-color:var(--accent)}
+.scopeform button{background:linear-gradient(135deg, var(--accent), #ff6cb0); color:#060608; border:none; border-radius:8px; font-family:var(--font-mono); font-size:13.5px; font-weight:700; letter-spacing:.02em; padding:13px 14px; cursor:pointer; transition:transform .15s ease; box-shadow:0 8px 22px -8px color-mix(in srgb, var(--accent) 80%, transparent)}
+.scopeform button:hover{transform:translateY(-2px)}
+.scopeform .formnote{font-size:11.5px; color:var(--fg-muted); font-family:var(--font-mono); margin:2px 0 0; line-height:1.5}
 </style>
 <script type="application/ld+json">
 {
@@ -233,25 +249,65 @@ h1{font-size:25px; font-weight:800; margin:0 0 8px; letter-spacing:-0.01em}
     <div class="sub2">Independent, third-party-verifiable track record</div>
   </a>
 
-  <div class="subhead">Start free, no access, no invoice, no call</div>
-  <div class="problem">
-    <p class="kicker">Not ready to book the audit? Start with a free read.</p>
-    <ul>
-      <li>Send me your product's <b>public</b> surface, docs, a public chatbot/agent URL, or your API reference.</li>
-      <li>I send back a <b>short written note</b> on the single most plausible AI-specific exposure I can reason about from public information alone.</li>
-      <li><b>No access, no probing of production, no invoice, no call.</b> If it's useful, you book the audit; if not, the note is yours to keep.</li>
-    </ul>
-  </div>
-  <div class="cta">
-    <a href="mailto:capri@caprisecurity.com?subject=Free%20AI%20exposure%20note&body=Product%20(LLM%20app%20%2F%20RAG%20%2F%20agent)%3A%0APublic%20surface%20(docs%20%2F%20public%20URL%20%2F%20API%20reference)%3A%0AWhat%20it%20does%3A">Get a free exposure note &rarr;</a>
-    <div class="note">One specific finding, written &middot; no access needed</div>
-  </div>
-
-  <div class="subhead">A larger or multi-surface scope?</div>
-  <div class="cta">
-    <a class="ghost" href="mailto:capri@caprisecurity.com?subject=AI%20security%20audit%3A%20scope%20request&body=What%20to%20test%20(LLM%20app%20/%20RAG%20/%20agent)%3A%0AURL%20or%20access%3A%0ANumber%20of%20surfaces%3A%0ATimeline%3A">Request a scope &amp; quote &rarr;</a>
-    <div class="note">Written reply, fast · capri@caprisecurity.com</div>
-  </div>
+  <div class="subhead">Start your audit, or send your scope</div>
+  <p class="sub">Book above to start now. Prefer to confirm fit first, or have a larger / multi-surface target? Send your scope and I reply in writing, fast, usually within 24 hours. No call.</p>
+  <form class="scopeform" action="https://formsubmit.co/capri@caprisecurity.com" method="POST">
+    <input type="hidden" name="_subject" value="New AI audit scope request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://caprisecurity.com/thanks.html">
+    <input type="text" name="_honey" style="display:none">
+    <div class="field">
+      <label for="f-email">Work email</label>
+      <input id="f-email" type="email" name="email" required placeholder="you@company.com">
+    </div>
+    <div class="field">
+      <label for="f-product">Product or company</label>
+      <input id="f-product" type="text" name="product" required placeholder="Your product or company name">
+    </div>
+    <div class="field">
+      <label for="f-target">Target URL or repo <span class="opt">(optional)</span></label>
+      <input id="f-target" type="text" name="target" placeholder="https://... or github.com/...">
+    </div>
+    <div class="field">
+      <label for="f-type">System type</label>
+      <select id="f-type" name="system_type" required>
+        <option value="" disabled selected>Choose one</option>
+        <option>RAG / chatbot</option>
+        <option>Agent with tools</option>
+        <option>LLM API integration</option>
+        <option>Fine-tuned model</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-scope">What it does &amp; what to test</label>
+      <textarea id="f-scope" name="scope" rows="4" required placeholder="A line or two on the feature, the surface, and what worries you."></textarea>
+    </div>
+    <div class="field two">
+      <div>
+        <label for="f-data">Data sensitivity</label>
+        <select id="f-data" name="data_sensitivity" required>
+          <option value="" disabled selected>Choose one</option>
+          <option>Public</option>
+          <option>Internal</option>
+          <option>Personal data</option>
+          <option>Regulated (health / finance / legal)</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-time">Timeline</label>
+        <select id="f-time" name="timeline" required>
+          <option value="" disabled selected>Choose one</option>
+          <option>ASAP</option>
+          <option>2-4 weeks</option>
+          <option>Flexible</option>
+        </select>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" name="authorization" value="confirmed" required> I own this system, or I am authorized to have it security-tested.</label>
+    <button type="submit">Send scope details &rarr;</button>
+    <p class="formnote">Written reply, fast &middot; capri@caprisecurity.com. Please don't paste secrets, API keys or customer data, submissions arrive as email.</p>
+  </form>
 
 </div>
 </body>
