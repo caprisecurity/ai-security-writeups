@@ -61,6 +61,10 @@ a{color:inherit}
 .brand{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-weight:600; font-size:15px; letter-spacing:.04em}
 .brand a{text-decoration:none; display:flex; align-items:center; gap:10px}
 .brand .star{color:var(--accent); font-size:18px}
+.brand .mark{width:28px; height:28px; border-radius:50%; object-fit:cover; display:block; border:1px solid var(--border); animation:logopop .7s cubic-bezier(.22,1,.36,1) both, logoglow 3.8s ease-in-out 1.1s infinite}
+@keyframes logopop{0%{opacity:0; transform:scale(.55) rotate(-10deg)}100%{opacity:1; transform:scale(1) rotate(0)}}
+@keyframes logoglow{0%,100%{box-shadow:0 0 0 0 rgba(255,46,138,0)}50%{box-shadow:0 0 13px 1px rgba(255,46,138,.5)}}
+@media(prefers-reduced-motion:reduce){.brand .mark{animation:none}}
 .navpill{font-family:var(--mono); font-size:12.5px; font-weight:600; color:#060606; background:var(--accent); padding:9px 16px; border-radius:999px; text-decoration:none; transition:filter .15s}
 .navpill:hover{filter:brightness(1.1)}
 .hero{position:relative; padding:80px 0 50px}
@@ -224,7 +228,7 @@ footer a:hover{color:var(--accent)}
 <div class="sticky" id="sticky">
   <div class="wrap">
     <div class="topbar">
-      <div class="brand"><a href="index.html"><span class="star">✳</span> CAPRI SECURITY</a></div>
+      <div class="brand"><a href="index.html"><img class="mark" src="assets/logo-mark.jpg" alt="Capri" width="28" height="28"> CAPRI SECURITY</a></div>
       <a class="navpill" href="#scope">Get a free scope</a>
     </div>
   </div>
