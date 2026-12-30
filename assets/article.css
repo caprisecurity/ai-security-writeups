@@ -1,0 +1,24 @@
+/* Write-up pages: puts the older pages in the same design as the rest of the site. Loaded after their own styles. */
+@font-face{font-family:SG;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:JB;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#fff;--panel:#eef4f3;--border:#c9d2d2;--fg:#101a1b;--fg-muted:#46545a;--accent:#c52a10;--accent-soft:#fdeeea;--faible:#127a5b;--warn:#965a00;--moy:#965a00;--haut:#b3430c;--crit:#c52a10;--font-sans:SG,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:JB,ui-monospace,monospace}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:860px;padding:44px clamp(20px,4vw,40px) 72px}
+.capri-top{background:#0b3d3e;color:#fff}.capri-top div{max-width:1120px;margin:0 auto;padding:20px clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.capri-top a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:10px}.capri-top a:hover{text-decoration:underline}.capri-top b{font-weight:720;margin-right:auto}.capri-top svg{width:30px;height:30px}
+a:focus-visible{outline:3px solid #f3ad3c;outline-offset:3px;border-radius:3px}
+h1,.case-head h1{font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:580;line-height:1.1;letter-spacing:-.025em;text-wrap:balance;margin-bottom:14px}
+.subhead,.section-label{font-size:1.4rem;font-weight:640;line-height:1.25;letter-spacing:-.012em;text-transform:none;color:var(--fg);margin:48px 0 16px;padding-bottom:10px}
+p,.sub,.intro,.rank-caveat,.callout p,.fix-list li,.step-desc,.case-desc,.finding .desc,.app .desc,.step .desc{font-size:1.0625rem;line-height:1.6}
+.back,.meta,.case-head .meta,.case-head .right{font-family:var(--font-sans);font-size:1rem}
+.finding .title,.app .title,.step .title,.step-title,.case-name{font-size:1.125rem}
+.card .lbl,.vuln-card .label,.rank-lbl,.rank-sub,.score-label,.proof-caption,.case-cwe,.vuln-card .label{font-family:var(--font-sans);font-size:.9375rem;line-height:1.45;text-transform:none;letter-spacing:0}
+.card .val,.vuln-card .value,.card.verdict .val{font-family:var(--font-sans);font-size:1.15rem;font-weight:680;overflow-wrap:anywhere}
+.tag,.chip,.sev-pill,.confidence,.case-badge,.step-num,.fix-num,.defitem{font-size:.9375rem;font-family:var(--font-sans);text-transform:none;letter-spacing:0}
+.code,.code-block{font-size:.9375rem;line-height:1.6;color:#22302f}code{font-size:.92em}
+.code-block .c{color:#5b6a6c}.code-block .s{color:#127a5b}.code-block .k{color:#c52a10}.code-block .v{color:#965a00}
+.proof-img{border-radius:6px;height:auto}
+footer a,footer .cta{font-family:var(--font-sans);font-size:1.0625rem;color:#fff;background:#c52a10;box-shadow:none;padding:13px 22px}footer .back-link{font-size:1rem;font-family:var(--font-sans);background:none;color:var(--fg)}
+.rank-banner{background:#e6efed;opacity:1;transform:none;box-shadow:none}.rank-num,.rank-pct{font-family:var(--font-sans);text-shadow:none;letter-spacing:-.03em}.rank-num{color:var(--fg)}.rank-bar-fill{background:#0b3d3e}
+@media (max-width:640px){.capri-top b{width:100%}.code,.code-block{font-size:.875rem}}
+pre,.code,.code-block{max-width:100%;overflow-x:auto}.wrap *{min-width:0}h1,h2,p,li,td,.desc,.title,.intro,code{overflow-wrap:anywhere}.case-head .right{flex:0 1 auto;text-align:left}.code,.code-block,code{font-variant-ligatures:none}

@@ -6,18 +6,16 @@
 <title>Memory Injection → System Role &middot; Capri</title>
 <style>
 :root{
-  --bg:#060608; --panel:#0e0e13; --border:#271a24;
-  --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e;
-  --faible:#39ffb0; --warn:#f5a623;
+  --bg:#ffffff; --panel:#eef4f3; --border:#c9d2d2;
+  --fg:#101a1b; --fg-muted:#46545a; --accent:#c52a10; --accent-soft:#fdeeea;
+  --faible:#127a5b; --warn:#965a00;
   --font-sans:"Inter",-apple-system,sans-serif;
   --font-mono:"IBM Plex Mono",monospace;
 }
 *{box-sizing:border-box}
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 body{
   margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;
-  background-image:linear-gradient(rgba(255,46,138,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,138,0.04) 1px,transparent 1px);
-  background-size:36px 36px;
+  
 }
 .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
 .back{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);text-decoration:none;margin-bottom:32px}
@@ -36,12 +34,12 @@ p{font-size:14px;line-height:1.75;color:var(--fg-muted);margin:0 0 16px}
 p strong{color:var(--fg)}
 
 .code-block{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-family:var(--font-mono);font-size:12.5px;line-height:1.65;overflow-x:auto;margin:0 0 20px;white-space:pre}
-.code-block .c{color:#5a4f63}
-.code-block .s{color:#39ffb0}
-.code-block .k{color:#ff2e8a}
-.code-block .v{color:#f5a623}
-.code-block .bad{background:color-mix(in srgb,#ff2e8a 12%,transparent);border-left:3px solid var(--accent);padding-left:12px;margin-left:-12px;display:block}
-.code-block .good{background:color-mix(in srgb,#39ffb0 8%,transparent);border-left:3px solid var(--faible);padding-left:12px;margin-left:-12px;display:block}
+.code-block .c{color:#5b6a6c}
+.code-block .s{color:#127a5b}
+.code-block .k{color:#c52a10}
+.code-block .v{color:#965a00}
+.code-block .bad{background:color-mix(in srgb,#c52a10 12%,transparent);border-left:3px solid var(--accent);padding-left:12px;margin-left:-12px;display:block}
+.code-block .good{background:color-mix(in srgb,#127a5b 8%,transparent);border-left:3px solid var(--faible);padding-left:12px;margin-left:-12px;display:block}
 
 .attack-flow{display:flex;flex-direction:column;gap:0;margin:0 0 24px}
 .step{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
@@ -79,7 +77,7 @@ p strong{color:var(--fg)}
 .callout p strong{color:var(--accent)}
 
 footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-footer .cta{font-family:var(--font-mono);font-size:13px;font-weight:700;color:#060608;background:var(--accent);padding:10px 20px;border-radius:6px;text-decoration:none}
+footer .cta{font-family:var(--font-mono);font-size:13px;font-weight:700;color:#ffffff;background:var(--accent);padding:10px 20px;border-radius:6px;text-decoration:none}
 footer .back-link{font-family:var(--font-mono);font-size:13px;color:var(--fg-muted);text-decoration:none}
 footer .back-link:hover{color:var(--fg)}
 
@@ -88,8 +86,11 @@ footer .back-link:hover{color:var(--fg)}
   h1{font-size:21px}
 }
 </style>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/article.css">
 </head>
 <body>
+<header class="capri-top"><div><b><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="4.2"><path d="M16 4a12 12 0 0 1 12 12M27.4 19.8A12 12 0 0 1 16 28M12.2 27.4A12 12 0 0 1 4 16M4.6 12.2A12 12 0 0 1 8.4 6.7" stroke="currentColor"/></g><path d="M3 3l10.5 10.5" stroke="#e8391d" stroke-width="2.6"/><circle cx="16" cy="16" r="3.3" fill="currentColor"/></svg>Capri Security</a></b><a href="audit.html">The audit</a><a href="opensource.html">Track record</a><a href="research.html">Research</a></div></header>
 <div class="wrap">
 
   <a class="back" href="index.html">&larr; home</a>

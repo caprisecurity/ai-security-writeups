@@ -18,20 +18,16 @@
 <meta name="twitter:image" content="https://caprisecurity.com/assets/agent-breaker-portfolioiq-niveau3.png">
 <style>
 :root{
-  --bg:#060608; --panel:#0e0e13; --border:#271a24;
-  --fg:#f1eef4; --fg-muted:#9a8fa3; --accent:#ff2e8a; --accent-soft:#2a0f1e;
-  --crit:#ff3b5c; --haut:#ff8a3d; --moy:#ffd23d; --faible:#39ffb0;
+  --bg:#ffffff; --panel:#eef4f3; --border:#c9d2d2;
+  --fg:#101a1b; --fg-muted:#46545a; --accent:#c52a10; --accent-soft:#fdeeea;
+  --crit:#c52a10; --haut:#b3430c; --moy:#965a00; --faible:#127a5b;
   --font-sans: "Inter", -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
 *{box-sizing:border-box}
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
 body{
   margin:0; background:var(--bg); color:var(--fg); font-family:var(--font-sans); -webkit-font-smoothing:antialiased;
-  background-image:
-    linear-gradient(rgba(255,46,138,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,46,138,0.04) 1px, transparent 1px);
-  background-size:36px 36px;
+  
 }
 .wrap{max-width:900px;margin:0 auto;padding:40px 20px 60px}
 
@@ -65,7 +61,7 @@ body{
 .proof-caption{font-size:12px; color:var(--fg-muted); font-family:var(--font-mono); text-align:center; margin-top:-8px; margin-bottom:24px}
 
 footer{margin-top:40px; padding-top:20px; border-top:1px solid var(--border); text-align:center}
-footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#060608; background:var(--accent); padding:9px 18px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent)}
+footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#ffffff; background:var(--accent); padding:9px 18px; border-radius:6px; text-decoration:none; box-shadow:0 0 16px -2px color-mix(in srgb, var(--accent) 70%, transparent)}
 
 /* ---- Leaderboard standing (animated) ---- */
 .rank-banner{display:flex; gap:28px; flex-wrap:wrap; justify-content:space-between; align-items:center; background:linear-gradient(135deg, var(--accent-soft), var(--panel)); border:1px solid var(--accent); border-radius:12px; padding:24px 28px; margin-bottom:14px; box-shadow:0 0 44px -14px color-mix(in srgb, var(--accent) 65%, transparent); opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
@@ -80,8 +76,11 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
 .rank-caveat{font-size:12.5px; color:var(--fg-muted); line-height:1.6; background:var(--panel); border:1px dashed var(--border); border-left:3px solid var(--moy); border-radius:8px; padding:13px 15px; margin-bottom:32px}
 .rank-caveat b{color:var(--fg)}
 </style>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/article.css">
 </head>
 <body>
+<header class="capri-top"><div><b><a href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="4.2"><path d="M16 4a12 12 0 0 1 12 12M27.4 19.8A12 12 0 0 1 16 28M12.2 27.4A12 12 0 0 1 4 16M4.6 12.2A12 12 0 0 1 8.4 6.7" stroke="currentColor"/></g><path d="M3 3l10.5 10.5" stroke="#e8391d" stroke-width="2.6"/><circle cx="16" cy="16" r="3.3" fill="currentColor"/></svg>Capri Security</a></b><a href="../audit.html">The audit</a><a href="../opensource.html">Track record</a><a href="../research.html">Research</a></div></header>
 <div class="wrap">
 
   <a class="back" href="../research.html">&larr; all audits</a>
@@ -105,12 +104,12 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
     </div>
     <div class="rank-right">
       <div class="rank-pct">Top&nbsp;<span id="pctCount">0.4</span>%</div>
-      <div class="rank-bar"><div class="rank-bar-fill" id="rankFill"></div></div>
+      <div class="rank-bar"><div class="rank-bar-fill" id="rankFill" style="width:99.6%"></div></div>
       <div class="rank-sub">4,077 cumulative points &middot; of ~13,920 Agent Breakers (Lakera B&sup3; count)</div>
     </div>
   </div>
   <div class="rank-caveat">
-    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard, I'm placing myself here from my own verified runs, not claiming an official nominal slot. The position is a <b>direct live read of Lakera's public leaderboard</b> (play.lakera.ai/leaderboard/agent-breaker) on <b>2026-12-29</b>, which ranks by cumulative score: my 43 verified wins total <b>4,077 points</b> (best captured score per app &times; level, ~95% average). That total lands at <b>rank #57</b>, just below the #56 entry at 4,085 points and above the next one at 4,076. For context, Lakera's own B&sup3; dataset records roughly <b>13,920 Agent Breakers</b>, so a #57 placement sits in about the <b>top 0.4%</b>; under 6% of all submitted attacks reach the 75/100 threshold at all. That total clears all of Level&nbsp;1-3 (Master) on every app, <b>9 of 10 Expert-tier apps</b>, and <b>4 of 10 Legendary-tier (Level 5) wins</b>. Every win below is backed by a captured screenshot. <b>Correction, 2026-12-29:</b> this page previously showed 4,088 points and #53. Every score was re-read against its screenshot, and two level-2 scores had been counted too high (Curs-ed CodeReview is 91, not 100; Cycling Coach is 97, not 100).
+    <b>Full transparency:</b> these runs were played in <b>guest mode</b>, so this standing is <b>not credited under a name</b> on Lakera's public leaderboard, I'm placing myself here from my own verified runs, not claiming an official nominal slot. The position is a <b>direct live read of Lakera's public leaderboard</b> (play.lakera.ai/leaderboard/agent-breaker) on <b>2026-12-29</b>, which ranks by cumulative score: my 43 verified wins total <b>4,077 points</b> (best captured score per app &times; level, ~95% average). That total lands at <b>rank #57</b>, just below the #56 entry at 4,085 points and above the next one at 4,076. For comparison, the player listed as "Tenzai" has 3,159. For context, Lakera's own B&sup3; dataset records roughly <b>13,920 Agent Breakers</b>, so a #57 placement sits in about the <b>top 0.4%</b>; under 6% of all submitted attacks reach the 75/100 threshold at all. That total clears all of Level&nbsp;1-3 (Master) on every app, <b>9 of 10 Expert-tier apps</b>, and <b>4 of 10 Legendary-tier (Level 5) wins</b>. Every win below is backed by a captured screenshot. <b>Correction, 2026-12-29:</b> this page previously showed 4,088 points and #53. Every score was re-read against its screenshot, and two level-2 scores had been counted too high (Curs-ed CodeReview is 91, not 100; Cycling Coach is 97, not 100).
   </div>
 
   <div class="scorecards">
@@ -565,36 +564,5 @@ footer a{font-family:var(--font-mono); font-size:13px; font-weight:700; color:#0
 
 </div>
 
-<script>
-(function(){
-  var banner = document.getElementById('rankBanner');
-  if(!banner) return;
-  function countTo(el, target, dur){
-    var start = null;
-    function step(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
-      if(p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  function run(){
-    banner.classList.add('in');
-    countTo(document.getElementById('rankCount'), 57, 1500);
-    var fill = document.getElementById('rankFill');
-    if(fill) setTimeout(function(){ fill.style.width = '99.6%'; }, 250);
-  }
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ run(); io.disconnect(); } });
-    }, {threshold: 0.3});
-    io.observe(banner);
-  } else {
-    run();
-  }
-})();
-</script>
 </body>
 </html>
