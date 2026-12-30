@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capri Security: AI Security &amp; Red Teaming</title>
-<meta name="description" content="Offensive security audits for LLM apps, RAG pipelines and AI agents. Prompt injection, agent hijacking, tool abuse, data exfiltration. 4 CVE/GHSA assigned, 9 repos patched & credited. Fixed scope, written report, no calls.">
+<meta name="description" content="Offensive security audits for LLM apps, RAG pipelines and AI agents. Prompt injection, agent hijacking, tool abuse, data exfiltration. 4 CVE/GHSA assigned, 10 repos patched & credited. Fixed scope, written report, no calls.">
 <link rel="canonical" href="https://caprisecurity.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://caprisecurity.com/">
 <meta property="og:title" content="Capri Security: AI Security &amp; Red Teaming">
-<meta property="og:description" content="Offensive audits for LLM apps, RAG pipelines and AI agents. 4 CVE/GHSA assigned, 9 repos patched & publicly credited, 50+ repos audited.">
+<meta property="og:description" content="Offensive audits for LLM apps, RAG pipelines and AI agents. 4 CVE/GHSA assigned, 10 repos patched & publicly credited, 50+ repos audited.">
 <meta property="og:image" content="https://caprisecurity.com/assets/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -20,7 +20,7 @@
   "alternateName":"Capri Security",
   "url":"https://caprisecurity.com/",
   "jobTitle":"Independent AI Security Researcher",
-  "description":"Offensive security researcher specialized in LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function-call abuse and data exfiltration. 4 CVE/GHSA assigned, 9 repositories patched and publicly credited, 50+ AI/LLM repos audited.",
+  "description":"Offensive security researcher specialized in LLM applications, RAG pipelines and AI agents: prompt injection, agent hijacking, tool/function-call abuse and data exfiltration. 4 CVE/GHSA assigned, 10 repositories patched and publicly credited, 50+ AI/LLM repos audited.",
   "knowsAbout":["AI security","LLM security","prompt injection","AI red-teaming","RAG security","AI agent security","offensive security"],
   "sameAs":["https://github.com/caprisecurity","https://x.com/capri207"]
 }
@@ -232,7 +232,7 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
   <section id="opensource">
     <p class="kicker">02 · Open source · responsible disclosure</p>
     <h2 class="sec">Real bugs, fixed upstream, <b>credited by name.</b></h2>
-    <p class="sec-sub">I find and privately report AI vulnerabilities, prompt injection, tool-call abuse, RAG leakage, secret logging, in open-source projects. The fix is confirmed before anything is published. 4 CVE/GHSA assigned, 9 repos patched, 50+ audited.</p>
+    <p class="sec-sub">I find and privately report AI vulnerabilities, prompt injection, tool-call abuse, RAG leakage, secret logging, in open-source projects. The fix is confirmed before anything is published. 4 CVE/GHSA assigned, 10 repos patched, 50+ audited.</p>
     <div class="logos">
       <a href="https://github.com/Significant-Gravitas/AutoGPT/security/advisories/GHSA-f4f5-9hp8-cprw" target="_blank" rel="noopener"><img src="https://github.com/Significant-Gravitas.png" alt="" loading="lazy">AutoGPT</a>
       <a href="https://github.com/es-ine/mcp/releases/tag/v1.1.0" target="_blank" rel="noopener"><img src="https://github.com/es-ine.png" alt="" loading="lazy">INE · Spain (gov)</a>
@@ -249,6 +249,9 @@ footer .links{display:flex; gap:18px; flex-wrap:wrap}
       </a>
       <a class="fr" href="https://github.com/CursorTouch/Windows-MCP/pull/694" target="_blank" rel="noopener">
         <div><div class="ft">CursorTouch / Windows-MCP</div><div class="fs">Indirect prompt injection via the Scrape tool (CWE-74) · PR #694 merged</div></div><div class="fx">↗</div>
+      </a>
+      <a class="fr" href="https://github.com/schmitech/orbit/releases/tag/v2.5.2" target="_blank" rel="noopener">
+        <div><div class="ft">schmitech / orbit</div><div class="fs">Indirect prompt injection via web search results (CWE-74) · fixed v2.5.2 · credited</div></div><div class="fx">↗</div>
       </a>
       <a class="fr" href="https://phclaw.github.io/blog/eval-security-disclosure.html" target="_blank" rel="noopener">
         <div><div class="ft">PHclaw / AgentFlow</div><div class="fs">Eval injection to code execution (CWE-95) · patched · maintainer writeup credits Capri</div></div><div class="fx">↗</div>
