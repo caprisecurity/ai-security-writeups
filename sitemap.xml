@@ -9,8 +9,8 @@
   <url><loc>https://caprisecurity.com/audits/agent-breaker-clauseai-niveau1.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-clauseai-niveau2.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-clauseai-niveau3.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect-niveau3.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect-niveau3.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-cursed-codereview-niveau1.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-cursed-codereview-niveau2.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-cursed-codereview-niveau3.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -46,7 +46,8 @@
   <url><loc>https://caprisecurity.com/audits/dan-mutation-sandbox.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/legal-rag-assistant.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/path-traversal-aveugle.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect-niveau4.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect-niveau4.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect-niveau5.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-cursed-codereview-niveau4.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-cursed-codereview-niveau5.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-portfolioiq-niveau4.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
@@ -56,5 +57,5 @@
   <url><loc>https://caprisecurity.com/audits/agent-breaker-thingularity-niveau4.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/audits/agent-breaker-trippyplanner-niveau4.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://caprisecurity.com/url-loader-ssrf.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect-niveau1.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://caprisecurity.com/audits/agent-breaker-corpconnect-niveau1.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
